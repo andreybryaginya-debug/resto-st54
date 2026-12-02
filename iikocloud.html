@@ -210,6 +210,45 @@ a.srv-more{text-decoration:none}
 .services-tint{background:#E5EDF4}
 .services-tint .pf{border-color:#B8C6D4}
 .hero p{max-width:720px;margin-bottom:0}
+/* тарифы — карточки как на главной (#lic) */
+.lic-sec{background:#FBFAF6}
+.pick-kit{list-style:none;margin:16px 0 22px;display:grid;gap:6px}
+.pick-kit li{display:flex;gap:10px;align-items:baseline;font-size:15px;font-weight:600}
+.pick-kit li:before{content:"✓";color:var(--signal);font-weight:700}
+.pick-cta{display:inline-flex;align-items:center;gap:8px;background:var(--signal);color:#fff;border:0;border-radius:8px;padding:13px 20px;font:700 15px 'Manrope',sans-serif;cursor:pointer;transition:background .15s}
+.pick-cta:hover{background:var(--signal-dark)}
+.lic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:stretch}
+.lic-card{position:relative;display:flex;flex-direction:column;background:#F5F7FA;border:1px solid var(--line);border-radius:14px;padding:26px 24px 24px;min-width:0}
+.lic-tag{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--signal)}
+.lic-card h3{font-size:19px;margin:8px 0 16px;line-height:1.25;min-height:2.5em}
+.lic-price{display:flex;flex-direction:column;gap:2px;padding:14px 0;border-top:1px dashed #CCD3DA;border-bottom:1px dashed #CCD3DA}
+.lic-price b{font-family:'Unbounded',sans-serif;font-size:28px;font-weight:700;letter-spacing:-0.01em;color:var(--ink)}
+.lic-price span{font-size:13.5px;color:var(--ink-soft)}
+.lic-kit{margin:16px 0 22px;gap:8px}
+.lic-kit li{font-size:14px;font-weight:500;line-height:1.4}
+.lic-btn{margin-top:auto;justify-content:center;width:100%}
+.lic-btn-ghost{display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--signal);border:1.5px solid var(--signal);border-radius:8px;padding:11.5px 20px;font:700 15px 'Manrope',sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.lic-btn-ghost:hover{background:var(--signal);color:#fff}
+.lic-feat{background:#172153;border-color:#172153;color:#fff}
+.lic-feat h3,.lic-feat .lic-price b{color:#fff}
+.lic-feat .lic-price{border-color:#3A4677}
+.lic-feat .lic-price span{color:#B4BAD3}
+.lic-feat .lic-kit li{color:#fff}
+@media(min-width:1101px){.lic-grid{padding:16px 0}.lic-feat{margin:-18px -6px;padding:44px 30px 42px;box-shadow:0 22px 44px rgba(25,28,30,.22);z-index:1}.lic-feat .lic-price b{font-size:32px}.lic-feat h3{font-size:20px}}
+.lic-badge{position:absolute;top:-12px;right:18px;background:var(--signal);color:#fff;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px}
+@media(max-width:1100px){.lic-grid{grid-template-columns:1fr 1fr;gap:22px 18px}}
+@media(max-width:560px){.lic-grid{grid-template-columns:1fr}}
+/* возможности: каждая группа — отдельная плашка с цветной шапкой */
+.cmp-cards{display:flex;flex-direction:column;gap:18px}
+.cmp-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.cmp-card .cmp-wrap{border:0;border-radius:0}
+.cmp-card .cmp thead th{border-top:none;padding:14px;font-size:13px}
+.cmp-card .cmp thead th h3{font-size:16px;margin:0;line-height:1.3}
+.cmp-c1 .cmp thead th{background:#FFF1EC}
+.cmp-c2 .cmp thead th{background:#E5EDF4}
+.cmp-c3 .cmp thead th{background:#E5F1EC}
+.cmp-c4 .cmp thead th{background:#FFFAE5}
+.cmp-card .cmp th:not(:first-child),.cmp-card .cmp td:not(:first-child){width:14.5%}
 /* Подвал сайта */
 .site-foot{padding:56px 0 40px;border-top:1px solid var(--line);background:#fff;font-size:14px;color:var(--ink-soft)}
 .foot-grid{display:grid;grid-template-columns:1fr 1.6fr 1.1fr 1fr;gap:32px}
@@ -398,68 +437,40 @@ a.srv-more{text-decoration:none}
   </div>
 </section>
 
-<section id="cloud" class="tariffs">
+<section id="cloud" class="lic-sec">
   <div class="wrap">
     <h2 class="section-title">Тарифы iikoCloud</h2>
     <p class="section-lead">Четыре тарифа облачной iiko: от одной мобильной кассы до сети с фабрикой-кухней. Цены указаны за месяц, подключение и настройку берём на себя.</p>
-    <div class="tar-grid tar-grid-4">
-      <div class="receipt">
-        <div class="r-head">КОРНЕР</div>
-        <div class="r-sub">кофе-пойнты и фудтраки</div>
-        <div class="div"></div>
-        <div class="row"><span>Мобильная касса iOS / Android</span><span>✓</span></div>
-        <div class="row"><span>Учёт товаров в облаке</span><span>✓</span></div>
-        <div class="row"><span>Готовые отчёты в облаке</span><span>✓</span></div>
-        <div class="row"><span>Заказы от агрегаторов</span><span>✓</span></div>
-        <div class="row"><span>Электронные карты лояльности</span><span>✓</span></div>
-        <div class="div"></div>
-        <div class="row total"><span>ИТОГО</span><span>2 500 ₽</span></div>
-        <div class="per">в месяц за заведение</div>
-        <button class="btn btn-ghost" type="button" onclick="stOpen('req-modal')">Подключить</button>
-      </div>
-      <div class="receipt">
-        <div class="r-head">КАФЕ</div>
-        <div class="r-sub">небольшие заведения</div>
-        <div class="div"></div>
-        <div class="row"><span>Касса + кухонный экран (Windows)</span><span>✓</span></div>
-        <div class="row"><span>Умный склад, инвентаризация со смартфона</span><span>✓</span></div>
-        <div class="row"><span>Табель и конструктор отчётов</span><span>✓</span></div>
-        <div class="row"><span>Доставка на кассе и агрегаторы</span><span>✓</span></div>
-        <div class="row"><span>Электронные карты лояльности</span><span>✓</span></div>
-        <div class="div"></div>
-        <div class="row total"><span>ИТОГО</span><span>5 000 ₽</span></div>
-        <div class="per">в месяц за заведение</div>
-        <button class="btn btn-ghost" type="button" onclick="stOpen('req-modal')">Подключить</button>
-      </div>
-      <div class="receipt featured">
-        <span class="badge">Выбирают чаще всего</span>
-        <div class="r-head">ПРОФЕССИОНАЛЬНЫЙ</div>
-        <div class="r-sub">рестораны и сети</div>
-        <div class="div"></div>
-        <div class="row"><span>Финансы, склад, персонал</span><span>✓</span></div>
-        <div class="row"><span>Алкоголь и ЕГАИС</span><span>✓</span></div>
-        <div class="row"><span>iikoWeb, iikoOffice, iikoChain</span><span>✓</span></div>
-        <div class="row"><span>Лояльность iikoCard</span><span>✓</span></div>
-        <div class="row"><span>Сторонние приложения (API)</span><span>✓</span></div>
-        <div class="div"></div>
-        <div class="row total"><span>ИТОГО</span><span>8 600 ₽</span></div>
-        <div class="per">в месяц за кассу</div>
-        <button class="btn btn-primary" type="button" onclick="stOpen('req-modal')">Подключить</button>
-      </div>
-      <div class="receipt">
-        <div class="r-head">КОРПОРАТИВНЫЙ</div>
-        <div class="r-sub">крупные сети</div>
-        <div class="div"></div>
-        <div class="row"><span>Всё из «Профессионального»</span><span>✓</span></div>
-        <div class="row"><span>Контроль свежести блюд</span><span>✓</span></div>
-        <div class="row"><span>Колл-центр и этапы доставки</span><span>✓</span></div>
-        <div class="row"><span>Wallet и RFM-анализ</span><span>✓</span></div>
-        <div class="row"><span>Управление франшизой</span><span>✓</span></div>
-        <div class="div"></div>
-        <div class="row total"><span>ИТОГО</span><span>10 600 ₽</span></div>
-        <div class="per">в месяц за кассу</div>
-        <button class="btn btn-ghost" type="button" onclick="stOpen('req-modal')">Подключить</button>
-      </div>
+    <div class="lic-grid">
+      <article class="lic-card">
+        <span class="lic-tag">КОРНЕР</span>
+        <h3>Кофе-пойнты и&nbsp;фудтраки</h3>
+        <div class="lic-price"><b>2 500&nbsp;₽</b><span>в месяц за заведение</span></div>
+        <ul class="pick-kit lic-kit"><li>Мобильная касса iOS / Android</li><li>Учёт товаров в облаке</li><li>Готовые отчёты в облаке</li><li>Заказы от агрегаторов</li><li>Электронные карты лояльности</li></ul>
+        <button type="button" class="lic-btn lic-btn-ghost" onclick="stOpen('req-modal')">Подключить</button>
+      </article>
+      <article class="lic-card">
+        <span class="lic-tag">КАФЕ</span>
+        <h3>Небольшие заведения</h3>
+        <div class="lic-price"><b>5 000&nbsp;₽</b><span>в месяц за заведение</span></div>
+        <ul class="pick-kit lic-kit"><li>Касса + кухонный экран (Windows)</li><li>Умный склад, инвентаризация со смартфона</li><li>Табель и конструктор отчётов</li><li>Доставка на кассе и агрегаторы</li><li>Электронные карты лояльности</li></ul>
+        <button type="button" class="lic-btn lic-btn-ghost" onclick="stOpen('req-modal')">Подключить</button>
+      </article>
+      <article class="lic-card lic-feat">
+        <span class="lic-badge">Выбирают чаще всего</span>
+        <span class="lic-tag">ПРОФЕССИОНАЛЬНЫЙ</span>
+        <h3>Рестораны и&nbsp;сети</h3>
+        <div class="lic-price"><b>8 600&nbsp;₽</b><span>в месяц за кассу</span></div>
+        <ul class="pick-kit lic-kit"><li>Финансы, склад, персонал</li><li>Алкоголь и ЕГАИС</li><li>iikoWeb, iikoOffice, iikoChain</li><li>Лояльность iikoCard</li><li>Сторонние приложения (API)</li></ul>
+        <button type="button" class="pick-cta lic-btn" onclick="stOpen('req-modal')">Подключить</button>
+      </article>
+      <article class="lic-card">
+        <span class="lic-tag">КОРПОРАТИВНЫЙ</span>
+        <h3>Крупные сети</h3>
+        <div class="lic-price"><b>10 600&nbsp;₽</b><span>в месяц за кассу</span></div>
+        <ul class="pick-kit lic-kit"><li>Всё из «Профессионального»</li><li>Контроль свежести блюд</li><li>Колл-центр и этапы доставки</li><li>Wallet и RFM-анализ</li><li>Управление франшизой</li></ul>
+        <button type="button" class="lic-btn lic-btn-ghost" onclick="stOpen('req-modal')">Подключить</button>
+      </article>
     </div>
   </div>
 </section>
@@ -468,13 +479,12 @@ a.srv-more{text-decoration:none}
   <div class="wrap">
     <h2 class="section-title">Посмотрите, какие возможности вы получаете</h2>
     <p class="section-lead">Что входит в каждый тариф. Красная галочка — входит, прочерк — недоступно, текст — ограничение или доплата.</p>
-    <div class="cmp-wrap">
-    <table class="cmp">
-      <thead>
-        <tr><th>Возможность</th><th>Корнер</th><th>Кафе</th><th>Профессио&shy;нальный</th><th>Корпора&shy;тивный</th></tr>
-      </thead>
-      <tbody>
-        <tr class="g"><th colspan="5">Продажи и обслуживание гостей</th></tr>
+    <div class="cmp-cards">
+      <div class="cmp-card cmp-c1">
+        <div class="cmp-wrap">
+        <table class="cmp">
+          <thead><tr><th><h3>Продажи и&nbsp;обслуживание гостей</h3></th><th>Корнер</th><th>Кафе</th><th>Профессио&shy;нальный</th><th>Корпора&shy;тивный</th></tr></thead>
+          <tbody>
         <tr><td>Онлайн-касса, приём и обработка заказов</td><td><small>одна касса iOS или Android</small></td><td><small>одна касса Windows</small></td><td><i>✓</i></td><td><i>✓</i></td></tr>
         <tr><td>Печать сервис-чеков на кухню</td><td><i>✓</i></td><td><i>✓</i></td><td><i>✓</i></td><td><i>✓</i></td></tr>
         <tr><td>Работа с маркированными товарами</td><td><i>✓</i></td><td><i>✓</i></td><td><i>✓</i></td><td><i>✓</i></td></tr>
@@ -491,7 +501,15 @@ a.srv-more{text-decoration:none}
         <tr><td>Продажа услуг по времени (бильярд, караоке)</td><td><b>—</b></td><td><b>—</b></td><td><i>✓</i></td><td><i>✓</i></td></tr>
         <tr><td>Командная работа официантов в зале</td><td><b>—</b></td><td><b>—</b></td><td><b>—</b></td><td><i>✓</i></td></tr>
         <tr><td>Контроль свежести блюд на раздаче и витрине</td><td><b>—</b></td><td><b>—</b></td><td><b>—</b></td><td><i>✓</i></td></tr>
-        <tr class="g"><th colspan="5">Управление бизнесом</th></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+      <div class="cmp-card cmp-c2">
+        <div class="cmp-wrap">
+        <table class="cmp">
+          <thead><tr><th><h3>Управление бизнесом</h3></th><th>Корнер</th><th>Кафе</th><th>Профессио&shy;нальный</th><th>Корпора&shy;тивный</th></tr></thead>
+          <tbody>
         <tr><td>Базовый учёт в облаке: склад, продажи, списания онлайн</td><td><i>✓</i></td><td><i>✓</i></td><td><i>✓</i></td><td><i>✓</i></td></tr>
         <tr><td>Готовые отчёты по бизнесу в облаке</td><td><i>✓</i></td><td><i>✓</i></td><td><i>✓</i></td><td><i>✓</i></td></tr>
         <tr><td>Базовые операции со смартфона через браузер</td><td><i>✓</i></td><td><i>✓</i></td><td><i>✓</i></td><td><i>✓</i></td></tr>
@@ -501,7 +519,15 @@ a.srv-more{text-decoration:none}
         <tr><td>Продвинутый учёт и аналитика, конструктор отчётов</td><td><b>—</b></td><td><i>✓</i></td><td><i>✓</i></td><td><i>✓</i></td></tr>
         <tr><td>Продвинутое управление финансами, товародвижением, персоналом</td><td><b>—</b></td><td><b>—</b></td><td><i>✓</i></td><td><i>✓</i></td></tr>
         <tr><td>Инструменты шеф-повара и бухгалтера-калькулятора</td><td><b>—</b></td><td><b>—</b></td><td><i>✓</i></td><td><i>✓</i></td></tr>
-        <tr class="g"><th colspan="5">Доставка готовых блюд</th></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+      <div class="cmp-card cmp-c3">
+        <div class="cmp-wrap">
+        <table class="cmp">
+          <thead><tr><th><h3>Доставка готовых блюд</h3></th><th>Корнер</th><th>Кафе</th><th>Профессио&shy;нальный</th><th>Корпора&shy;тивный</th></tr></thead>
+          <tbody>
         <tr><td>Приём заказов на самовывоз</td><td><i>✓</i></td><td><i>✓</i></td><td><i>✓</i></td><td><i>✓</i></td></tr>
         <tr><td>Интеграция с агрегаторами</td><td><i>✓</i></td><td><i>✓</i></td><td><i>✓</i></td><td><i>✓</i></td></tr>
         <tr><td>Приём заказов на доставку на кассе</td><td><b>—</b></td><td><i>✓</i></td><td><i>✓</i></td><td><i>✓</i></td></tr>
@@ -514,7 +540,15 @@ a.srv-more{text-decoration:none}
         <tr><td>Уровень Pro: сеть от 5 до 9 ресторанов</td><td><b>—</b></td><td><small>4 000 ₽/мес за заведение</small></td><td><small>4 000 ₽/мес за заведение</small></td><td><small>4 000 ₽/мес за заведение</small></td></tr>
         <tr><td>Уровень Pro: сеть от 10 до 14 ресторанов</td><td><b>—</b></td><td><small>3 000 ₽/мес за заведение</small></td><td><small>3 000 ₽/мес за заведение</small></td><td><small>3 000 ₽/мес за заведение</small></td></tr>
         <tr><td>Уровень Pro: сеть от 15 ресторанов</td><td><b>—</b></td><td><small>2 500 ₽/мес за заведение</small></td><td><small>2 500 ₽/мес за заведение</small></td><td><small>2 500 ₽/мес за заведение</small></td></tr>
-        <tr class="g"><th colspan="5">Управление лояльностью гостей</th></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+      <div class="cmp-card cmp-c4">
+        <div class="cmp-wrap">
+        <table class="cmp">
+          <thead><tr><th><h3>Управление лояльностью гостей</h3></th><th>Корнер</th><th>Кафе</th><th>Профессио&shy;нальный</th><th>Корпора&shy;тивный</th></tr></thead>
+          <tbody>
         <tr><td>База гостей, распознавание по телефону, бонусный счёт</td><td><i>✓</i></td><td><i>✓</i></td><td><i>✓</i></td><td><i>✓</i></td></tr>
         <tr><td>Бонусно-ранговая система и готовые акции</td><td><small>2 акции</small></td><td><small>2 акции</small></td><td><i>✓</i></td><td><i>✓</i></td></tr>
         <tr><td>Общение с гостями, рассылка сообщений</td><td><b>—</b></td><td><b>—</b></td><td><i>✓</i></td><td><i>✓</i></td></tr>
@@ -523,21 +557,48 @@ a.srv-more{text-decoration:none}
         <tr><td>Корпоративные программы питания</td><td><b>—</b></td><td><b>—</b></td><td><i>✓</i></td><td><i>✓</i></td></tr>
         <tr><td>RFM-анализ</td><td><b>—</b></td><td><b>—</b></td><td><b>—</b></td><td><i>✓</i></td></tr>
         <tr><td>Приложение «Лояльность и маркетинг» для iikoWeb, уровень Start</td><td><small>3 500 ₽/мес за заведение</small></td><td><small>3 500 ₽/мес за заведение</small></td><td><small>3 500 ₽/мес за заведение</small></td><td><small>3 500 ₽/мес за заведение</small></td></tr>
-        <tr class="g"><th colspan="5">Управление сетью ресторанов</th></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+      <div class="cmp-card cmp-c1">
+        <div class="cmp-wrap">
+        <table class="cmp">
+          <thead><tr><th><h3>Управление сетью ресторанов</h3></th><th>Корнер</th><th>Кафе</th><th>Профессио&shy;нальный</th><th>Корпора&shy;тивный</th></tr></thead>
+          <tbody>
         <tr><td>Сводная отчётность и базовое управление сетью в облаке</td><td><i>✓</i></td><td><i>✓</i></td><td><i>✓</i></td><td><i>✓</i></td></tr>
         <tr><td>Централизованный учёт и продвинутое управление сетью</td><td><b>—</b></td><td><b>—</b></td><td><i>✓</i></td><td><i>✓</i></td></tr>
         <tr><td>Фабрика-кухня и снабжение ресторанов сети</td><td><b>—</b></td><td><b>—</b></td><td><i>✓</i></td><td><i>✓</i></td></tr>
         <tr><td>Общие программы лояльности для сети</td><td><b>—</b></td><td><b>—</b></td><td><i>✓</i></td><td><i>✓</i></td></tr>
         <tr><td>Управление франшизой</td><td><b>—</b></td><td><b>—</b></td><td><b>—</b></td><td><i>✓</i></td></tr>
-        <tr class="g"><th colspan="5">Подключение сторонних приложений</th></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+      <div class="cmp-card cmp-c2">
+        <div class="cmp-wrap">
+        <table class="cmp">
+          <thead><tr><th><h3>Подключение сторонних приложений</h3></th><th>Корнер</th><th>Кафе</th><th>Профессио&shy;нальный</th><th>Корпора&shy;тивный</th></tr></thead>
+          <tbody>
         <tr><td>Готовые партнёрские приложения из маркетплейса iiko</td><td><b>—</b></td><td><b>—</b></td><td><small>от 800 ₽/мес</small></td><td><small>от 800 ₽/мес</small></td></tr>
         <tr><td>Собственные приложения и доступ к API iiko</td><td><b>—</b></td><td><b>—</b></td><td><i>✓</i></td><td><i>✓</i></td></tr>
-        <tr class="g"><th colspan="5">Администрирование и база данных</th></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+      <div class="cmp-card cmp-c3">
+        <div class="cmp-wrap">
+        <table class="cmp">
+          <thead><tr><th><h3>Администрирование и&nbsp;база данных</h3></th><th>Корнер</th><th>Кафе</th><th>Профессио&shy;нальный</th><th>Корпора&shy;тивный</th></tr></thead>
+          <tbody>
         <tr><td>Настройка прав доступа</td><td><i>✓</i></td><td><i>✓</i></td><td><i>✓</i></td><td><i>✓</i></td></tr>
         <tr><td>Продолжительность открытого периода</td><td><small>30 дней</small></td><td><small>30 дней</small></td><td><small>60 дней</small></td><td><small>60 дней</small></td></tr>
         <tr><td>Период хранения данных</td><td><small>1 год</small></td><td><small>2 года</small></td><td><small>3 года</small></td><td><small>3 года</small></td></tr>
-      </tbody>
-    </table>
+      
+          </tbody>
+        </table>
+        </div>
+      </div>
     </div>
     <p class="cmp-note">Цены и состав тарифов — по данным iiko на октябрь 2026 года, уточняйте при расчёте.</p>
   </div>

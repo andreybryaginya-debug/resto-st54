@@ -219,6 +219,52 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
 .services-tint{background:#E5EDF4}
 .services-tint .pf{border-color:#B8C6D4}
 .hero p{max-width:720px;margin-bottom:0}
+/* тарифы — карточки как на главной (#lic) */
+.lic-sec{background:#FBFAF6}
+.pick-kit{list-style:none;margin:16px 0 22px;display:grid;gap:6px}
+.pick-kit li{display:flex;gap:10px;align-items:baseline;font-size:15px;font-weight:600}
+.pick-kit li:before{content:"✓";color:var(--signal);font-weight:700}
+.pick-cta{display:inline-flex;align-items:center;gap:8px;background:var(--signal);color:#fff;border:0;border-radius:8px;padding:13px 20px;font:700 15px 'Manrope',sans-serif;cursor:pointer;transition:background .15s}
+.pick-cta:hover{background:var(--signal-dark)}
+.lic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:stretch}
+.lic-card{position:relative;display:flex;flex-direction:column;background:#F5F7FA;border:1px solid var(--line);border-radius:14px;padding:26px 24px 24px;min-width:0}
+.lic-tag{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--signal)}
+.lic-card h3{font-size:19px;margin:8px 0 16px;line-height:1.25;min-height:2.5em}
+.lic-price{display:flex;flex-direction:column;gap:2px;padding:14px 0;border-top:1px dashed #CCD3DA;border-bottom:1px dashed #CCD3DA}
+.lic-price b{font-family:'Unbounded',sans-serif;font-size:28px;font-weight:700;letter-spacing:-0.01em;color:var(--ink)}
+.lic-price span{font-size:13.5px;color:var(--ink-soft)}
+.lic-kit{margin:16px 0 22px;gap:8px}
+.lic-kit li{font-size:14px;font-weight:500;line-height:1.4}
+.lic-btn{margin-top:auto;justify-content:center;width:100%}
+.lic-btn-ghost{display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--signal);border:1.5px solid var(--signal);border-radius:8px;padding:11.5px 20px;font:700 15px 'Manrope',sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.lic-btn-ghost:hover{background:var(--signal);color:#fff}
+.lic-feat{background:#172153;border-color:#172153;color:#fff}
+.lic-feat h3,.lic-feat .lic-price b{color:#fff}
+.lic-feat .lic-price{border-color:#3A4677}
+.lic-feat .lic-price span{color:#B4BAD3}
+.lic-feat .lic-kit li{color:#fff}
+@media(min-width:1101px){.lic-grid{padding:16px 0}.lic-feat{margin:-18px -6px;padding:44px 30px 42px;box-shadow:0 22px 44px rgba(25,28,30,.22);z-index:1}.lic-feat .lic-price b{font-size:32px}.lic-feat h3{font-size:20px}}
+.lic-badge{position:absolute;top:-12px;right:18px;background:var(--signal);color:#fff;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px}
+@media(max-width:1100px){.lic-grid{grid-template-columns:1fr 1fr;gap:22px 18px}}
+@media(max-width:560px){.lic-grid{grid-template-columns:1fr}}
+.lic-grid-3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.lic-grid-3{grid-template-columns:1fr}}
+.lic-sec .cmp-note{margin-top:22px}
+/* «Что такое сопровождение»: плашки как «Из чего состоит» на страницах форматов, шапка и пункты разделены */
+.sv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sv-card{display:flex;flex-direction:column;background:#fff;border:1px solid #B8C6D4;border-radius:14px;overflow:hidden}
+.sv-top{position:relative;padding:26px 24px 22px}
+.sv-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;color:var(--signal);letter-spacing:.05em;margin-bottom:10px;text-transform:uppercase;padding-right:56px}
+.sv-top h3{font-size:19px;margin-bottom:10px;padding-right:56px}
+.sv-top p{color:var(--ink-soft);font-size:15px;line-height:1.55}
+.sv-card a:not(.srv-more){color:var(--signal)}
+.tag-ico{position:absolute;top:22px;right:22px;width:46px;height:46px;border-radius:10px;background:#FCEBE6;display:grid;place-items:center}
+.tag-ico svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tag-ico .ac{stroke:var(--signal)}
+.sv-list{list-style:none;margin:0;padding:18px 24px 22px;background:#F5F7FA;border-top:1px dashed #B8C6D4;flex:1}
+.sv-list li{font-size:15px;color:var(--ink-soft);padding:4px 0 4px 18px;position:relative;line-height:1.5}
+.sv-list li:before{content:"";position:absolute;left:0;top:12px;width:6px;height:6px;border-radius:50%;background:var(--signal)}
+@media(max-width:900px){.sv-grid{grid-template-columns:1fr}}
 /* Подвал сайта */
 .site-foot{padding:56px 0 40px;border-top:1px solid var(--line);background:#fff;font-size:14px;color:var(--ink-soft)}
 .foot-grid{display:grid;grid-template-columns:1fr 1.6fr 1.1fr 1fr;gap:32px}
@@ -407,116 +453,94 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
   </div>
 </section>
 
+<section id="tariffs" class="lic-sec">
+  <div class="wrap">
+    <h2 class="section-title">Тарифы сопровождения</h2>
+    <p class="section-lead">Честные цены сразу на сайте — без «оставьте телефон, и менеджер всё расскажет».</p>
+    <div class="lic-grid lic-grid-3">
+      <article class="lic-card">
+        <span class="lic-tag">БАЗОВЫЙ</span>
+        <h3>Для&nbsp;небольших заведений</h3>
+        <div class="lic-price"><b>Бесплатно</b><span>в месяц за точку</span></div>
+        <ul class="pick-kit lic-kit"><li>Удалённая поддержка</li><li>Часы работы: ежедневно 8–23</li><li>Обновления iiko</li><li>Обеспечение работоспособности</li><li>Консультации: по тарифу</li><li>Выезд инженера: по тарифу</li></ul>
+        <button type="button" class="lic-btn lic-btn-ghost" onclick="stOpen('req-modal')">Подключить</button>
+      </article>
+      <article class="lic-card lic-feat">
+        <span class="lic-badge">Выбирают чаще всего</span>
+        <span class="lic-tag">СТАНДАРТ</span>
+        <h3>Для&nbsp;активных заведений</h3>
+        <div class="lic-price"><b>от 3 000 ₽</b><span>в месяц за точку</span></div>
+        <ul class="pick-kit lic-kit"><li>Удалённая поддержка</li><li>Часы работы: 24/7</li><li>Обновления iiko</li><li>Приоритет заявок</li><li>Выезды инженера: по тарифу</li><li>ЕГАИС, ЧЗ: по тарифу</li><li>Консультации</li></ul>
+        <button type="button" class="pick-cta lic-btn" onclick="stOpen('req-modal')">Подключить</button>
+      </article>
+      <article class="lic-card">
+        <span class="lic-tag">КОРПОРАТИВНЫЙ</span>
+        <h3>Для&nbsp;сетей и&nbsp;фабрик-кухонь</h3>
+        <div class="lic-price"><b>от 5 000 ₽</b><span>в месяц за точку · рассчитаем под ваше заведение</span></div>
+        <ul class="pick-kit lic-kit"><li>Поддержка: 24/7</li><li>Персональный инженер</li><li>Выезды: безлимит</li><li>Подменное оборудование</li><li>Обучение новичков</li><li>Аудит учёта: ежеквартально</li><li>SLA по договору</li></ul>
+        <button type="button" class="lic-btn lic-btn-ghost" onclick="stOpen('req-modal')">Обсудить</button>
+      </article>
+    </div>
+    <p class="cmp-note">Цены ориентировочные: итоговая стоимость зависит от числа касс и точек. Разовые работы по кассам — на странице <a href="cto.html">«ЦТО кассы и сервис»</a>.</p>
+  </div>
+</section>
+
 <section id="why" class="services-tint">
   <div class="wrap">
     <h2 class="section-title">Что такое сопровождение</h2>
     <p class="section-lead">Заведение не может ждать: если касса встала, гости уходят. Сопровождение — это инженер на связи, который решает вопросы по iiko и кассам, пока вы работаете.</p>
-    <div class="pf-grid">
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">Поддержка</span>
-          <h3>Удалённо и на выезде</h3>
-          <p class="pf-lead">Большинство вопросов решаем удалённо за минуты, без визита в заведение.</p>
-          <ul>
+    <div class="sv-grid">
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path class="ac" d="M19 19c0 1.700-2 2.500-5 2.500"/></svg></i>
+          <span class="sv-tag">Поддержка</span>
+          <h3>Удалённо и&nbsp;на&nbsp;выезде</h3>
+          <p>Большинство вопросов решаем удалённо за минуты, без визита в заведение.</p>
+        </div>
+        <ul class="sv-list">
             <li>Сбои кассы, принтеров, кухонного экрана и обмена с облаком.</li>
             <li>Настройки iiko: меню, цены, права, отчёты.</li>
             <li>Если без выезда не обойтись, приедет инженер; в «Корпоративном» выезды без ограничений.</li>
           </ul>
-        </div>
       </article>
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">Обновления и закон</span>
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6z"/><path class="ac" d="M8.500 12l2.500 2.500 4.500-5"/></svg></i>
+          <span class="sv-tag">Обновления и закон</span>
           <h3>iiko всегда актуальна</h3>
-          <p class="pf-lead">Обновляем систему и следим, чтобы касса соответствовала требованиям.</p>
-          <ul>
+          <p>Обновляем систему и следим, чтобы касса соответствовала требованиям.</p>
+        </div>
+        <ul class="sv-list">
             <li>Обновления iiko и плагинов без простоя заведения.</li>
             <li>ЕГАИС, «Честный знак», ОФД: настройка и контроль обмена.</li>
             <li>Фискальный накопитель и прошивки ККТ вовремя.</li>
           </ul>
-        </div>
       </article>
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">Для сетей</span>
-          <h3>Персональный инженер и SLA</h3>
-          <p class="pf-lead">Для сетей и фабрик-кухонь — свой инженер, который знает ваши точки.</p>
-          <ul>
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M6.500 20a5.500 5.500 0 0 1 11 0"/><path class="ac" d="M3 11h3M18 11h3M4.500 8.500L6 9.500M19.500 8.500L18 9.500"/></svg></i>
+          <span class="sv-tag">Для сетей</span>
+          <h3>Персональный инженер и&nbsp;SLA</h3>
+          <p>Для сетей и фабрик-кухонь — свой инженер, который знает ваши точки.</p>
+        </div>
+        <ul class="sv-list">
             <li>Время реакции и решения закреплены в договоре.</li>
             <li>Подменное оборудование на время ремонта.</li>
             <li>Обучение новых сотрудников и аудит учёта раз в квартал.</li>
           </ul>
-        </div>
       </article>
     </div>
   </div>
 </section>
 
-<section id="tariffs" class="tariffs">
-  <div class="wrap">
-    <h2 class="section-title">Тарифы сопровождения</h2>
-    <p class="section-lead">Честные цены сразу на сайте — без «оставьте телефон, и менеджер всё расскажет».</p>
-    <div class="tar-grid">
-      <div class="receipt">
-        <div class="r-head">БАЗОВЫЙ</div>
-        <div class="r-sub">для небольших заведений</div>
-        <div class="div"></div>
-        <div class="row"><span>Удалённая поддержка</span><span>✓</span></div>
-        <div class="row"><span>Часы работы</span><span>ежедневно 8–23</span></div>
-        <div class="row"><span>Обновления iiko</span><span>✓</span></div>
-        <div class="row"><span>Обеспечение работоспособности</span><span>✓</span></div>
-        <div class="row"><span>Консультации</span><span>по тарифу</span></div>
-        <div class="row"><span>Выезд инженера</span><span>по тарифу</span></div>
-        <div class="div"></div>
-        <div class="row total"><span>ИТОГО</span><span>бесплатно</span></div>
-        <div class="per">в месяц за точку</div>
-        <button class="btn btn-ghost" type="button" onclick="stOpen('req-modal')">Подключить</button>
-      </div>
-      <div class="receipt featured">
-        <span class="badge">Выбирают чаще всего</span>
-        <div class="r-head">СТАНДАРТ</div>
-        <div class="r-sub">для активных заведений</div>
-        <div class="div"></div>
-        <div class="row"><span>Удалённая поддержка</span><span>✓</span></div>
-        <div class="row"><span>Часы работы</span><span>24/7</span></div>
-        <div class="row"><span>Обновления iiko</span><span>✓</span></div>
-        <div class="row"><span>Приоритет заявок</span><span>✓</span></div>
-        <div class="row"><span>Выезды инженера</span><span>по тарифу</span></div>
-        <div class="row"><span>ЕГАИС, ЧЗ</span><span>по тарифу</span></div>
-        <div class="row"><span>Консультации</span><span>✓</span></div>
-        <div class="div"></div>
-        <div class="row total"><span>ИТОГО</span><span>от 3 000 ₽</span></div>
-        <div class="per">в месяц за точку</div>
-        <button class="btn btn-primary" type="button" onclick="stOpen('req-modal')">Подключить</button>
-      </div>
-      <div class="receipt">
-        <div class="r-head">КОРПОРАТИВНЫЙ</div>
-        <div class="r-sub">для сетей и фабрик-кухонь</div>
-        <div class="div"></div>
-        <div class="row"><span>Поддержка</span><span>24/7</span></div>
-        <div class="row"><span>Персональный инженер</span><span>✓</span></div>
-        <div class="row"><span>Выезды</span><span>безлимит</span></div>
-        <div class="row"><span>Подменное оборудование</span><span>✓</span></div>
-        <div class="row"><span>Обучение новичков</span><span>✓</span></div>
-        <div class="row"><span>Аудит учёта</span><span>ежеквартально</span></div>
-        <div class="row"><span>SLA по договору</span><span>✓</span></div>
-        <div class="div"></div>
-        <div class="row total"><span>ИТОГО</span><span>от 5 000 ₽</span></div>
-        <div class="per">в месяц за точку</div>
-        <div class="per">рассчитаем под ваше заведение</div>
-        <button class="btn btn-ghost" type="button" onclick="stOpen('req-modal')">Обсудить</button>
-      </div>
-    </div>
-    <p class="cmp-note">Цены ориентировочные: итоговая стоимость зависит от числа касс и точек. Разовые работы по кассам — на странице <a href="cto.html">«ЦТО кассы и сервис»</a>.</p>
-  </div>
-</section>
+
 
 
 
 <section class="cta">
   <div class="wrap inner">
     <div>
-      <h2>Не знаете, какой тариф подойдёт?</h2>
+      <h2>Не&nbsp;знаете, какой тариф подойдёт?</h2>
       <p>Расскажите о заведении и числе касс — подскажем тариф и посчитаем стоимость.</p>
     </div>
     <button class="btn btn-primary" type="button" onclick="stOpen('req-modal')">Оставить заявку</button>

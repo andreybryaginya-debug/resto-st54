@@ -199,6 +199,65 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
 .fmt-chips svg .ac{stroke:var(--signal);transition:stroke .15s}
 .fmt-chips button:hover{background:var(--ink);border-color:var(--ink);color:#fff}
 .fmt-chips button:hover svg,.fmt-chips button:hover svg .ac{stroke:#fff}
+/* «Инструменты»: список слева, содержимое выбранного справа (как на products.html) */
+.px{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.px-list{display:flex;flex-direction:column;gap:10px;position:sticky;top:104px}
+.px-item{display:flex;align-items:center;gap:14px;width:100%;padding:10px 16px 10px 10px;background:#fff;border:1px solid #B8C6D4;border-radius:14px;font-family:inherit;text-align:left;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .15s}
+.px-item:hover{border-color:var(--ink);transform:translateX(3px)}
+.px-item img{width:56px;height:46px;flex:none;object-fit:cover;border-radius:8px}
+.px-name{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.px-name b{font-size:15px;font-weight:700}
+.px-name small{font-size:13px;color:var(--ink-soft)}
+.px-num{font-family:'Unbounded',sans-serif;font-size:15px;font-weight:600;color:#B8C6D4}
+.px-item.on{background:var(--ink);border-color:var(--ink);color:#fff;transform:none}
+.px-item.on .px-name small{color:rgba(255,255,255,.7)}
+.px-item.on .px-num{color:var(--signal)}
+.px-panel{background:#fff;border:1px solid #B8C6D4;border-radius:20px;overflow:hidden}
+.px-panel.px-anim{animation:pxIn .4s cubic-bezier(.2,.7,.3,1)}
+@keyframes pxIn{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
+.px-head{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.px-media{background:#F5F7FA;padding:16px;display:flex}
+.px-head .px-photo{flex:1}
+.px-head .px-photo img{height:100%;min-height:260px;aspect-ratio:auto}
+.px-photo{position:relative}
+.px-photo img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:14px}
+.px-badge{position:absolute;left:12px;top:12px;background:var(--signal);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.04em;padding:6px 12px;border-radius:999px}
+.px-g{display:grid;grid-template-columns:272px minmax(0,1fr);gap:32px;align-items:start;padding:22px 0;border-top:1px dashed var(--line)}
+.px-g figure{margin:0;order:-1}
+.px-g img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+.px-g figcaption{font-size:12.5px;line-height:1.4;color:var(--ink-soft);margin-top:6px}
+.px-body{padding:28px 30px 30px}
+.px-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.px-tag{display:inline-block;white-space:nowrap;background:#FCEBE6;color:var(--signal);font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.px-ctrl{display:flex;align-items:center;gap:8px;flex:none;white-space:nowrap}
+.px-count{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink-soft);margin-right:4px}
+.px-count b{color:var(--ink);font-size:15px}
+.px-arr{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:16px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.px-arr:hover{border-color:var(--ink)}
+.px-arr-dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.px-arr-dark:hover{background:var(--signal);border-color:var(--signal)}
+.px-title{font-size:clamp(24px,2.4vw,30px);margin-bottom:10px}
+.px-lead{font-size:17px;font-weight:600;color:var(--signal);line-height:1.45;margin-bottom:12px}
+.px-intro{color:var(--ink-soft);font-size:15.5px;line-height:1.6;margin-bottom:8px}
+.px-groups{padding:4px 30px 8px}
+.px-groups h4{font-size:15px;margin:0 0 8px}
+.px-groups ul{list-style:none;margin:0;padding:0}
+.px-groups li{position:relative;padding:4px 0 4px 26px;font-size:15px;line-height:1.5;color:var(--ink-soft)}
+.px-groups li:before{content:"✓";position:absolute;left:0;top:4px;color:var(--signal);font-weight:800}
+.px-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+@media(max-width:1000px){.px-head{grid-template-columns:1fr}.px-head .px-photo img{height:auto;aspect-ratio:5/4}.px-g{grid-template-columns:220px minmax(0,1fr);gap:20px}}
+@media(max-width:900px){.px{grid-template-columns:1fr}.px-list{position:static;display:grid;grid-template-columns:1fr 1fr;gap:8px}.px-item:hover{transform:none}}
+@media(max-width:560px){.px-list{grid-template-columns:1fr}.px-body{padding:22px 18px 24px}.px-groups{padding:0 18px}.px-g{grid-template-columns:1fr}}
+/* увеличение картинок в панели */
+.px-g img.zm{cursor:zoom-in;transition:transform .2s,box-shadow .2s}
+.px-g img.zm:hover{transform:scale(1.02);box-shadow:0 8px 22px rgba(25,28,30,.16)}
+.px-zoom{position:fixed;inset:0;z-index:200;background:rgba(25,28,30,.82);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.px-zoom.open{display:flex}
+.px-zoom figure{margin:0;max-width:min(1000px,94vw);text-align:center}
+.px-zoom img{display:block;max-width:100%;max-height:82vh;width:auto;height:auto;margin:0 auto;border-radius:12px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.4);image-rendering:auto}
+.px-zoom figcaption{color:#fff;font-size:14.5px;margin-top:12px}
+.px-zoom-x{position:absolute;top:16px;right:18px;width:42px;height:42px;border-radius:50%;border:none;background:#fff;color:var(--ink);font-size:18px;cursor:pointer}
+.px-zoom-x:hover{background:var(--signal);color:#fff}
 /* Подвал сайта */
 .site-foot{padding:56px 0 40px;border-top:1px solid var(--line);background:#fff;font-size:14px;color:var(--ink-soft)}
 .foot-grid{display:grid;grid-template-columns:1fr 1.6fr 1.1fr 1fr;gap:32px}
@@ -385,129 +444,76 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
     <h1>Всё, чтобы заведение <span class="accent">зарабатывало</span></h1>
     <p>Собираем систему из модулей iiko под задачи вашего заведения — платите только за то, что действительно нужно.</p>
     <nav class="fmt-chips" aria-label="Инструменты">
-      <button type="button" onclick="stOpen('mod-loyalty')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.300-7-9.500A3.800 3.800 0 0 1 12 8.300a3.800 3.800 0 0 1 7 2.200C19 15.700 12 20 12 20z"/><path class="ac" d="M3 4.500l1.500 1.500M21 4.500L19.500 6M12 2.500v2"/></svg>Лояльность и маркетинг</button>
-      <button type="button" onclick="stOpen('mod-kds')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.500"/><path d="M9 20h6M12 16v4"/><path class="ac" d="M6.500 7.500h3v5h-3zM11 7.500h3v5h-3zM15.500 7.500h2"/></svg>Кухонный экран</button>
-      <button type="button" onclick="stOpen('mod-kiosk')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.500" width="12" height="14" rx="1.500"/><path d="M9 16.500v4.500h6v-4.500M7 21h10"/><path class="ac" d="M9 6.500h6M9 9.500h6M9 12.500h3"/></svg>Киоск самообслуживания</button>
-      <button type="button" onclick="stOpen('mod-site')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8.500h18"/><path class="ac" d="M8 12h8l-1 5H9z"/></svg>Сайт доставки</button>
-      <button type="button" onclick="stOpen('mod-screen')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.500" width="16" height="11" rx="1.500"/><path d="M8 20h8M12 14.500V20"/><path class="ac" d="M8 7.500h5M8 10.500h3M15 10.500h1.500"/></svg>Экран покупателя</button>
-      <button type="button" onclick="stOpen('mod-board')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="4.500" width="19" height="12" rx="1.500"/><path d="M8 20h8M12 16.500V20M12 4.500v12"/><path class="ac" d="M5.500 8.500h3.500M5.500 12h3.500M15 8.500h3.500M15 12h3.500"/></svg>Табло заказов</button>
+      <button type="button" onclick="pxShow('loyalty')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.300-7-9.500A3.800 3.800 0 0 1 12 8.300a3.800 3.800 0 0 1 7 2.200C19 15.700 12 20 12 20z"/><path class="ac" d="M3 4.500l1.500 1.500M21 4.500L19.500 6M12 2.500v2"/></svg>Лояльность и&nbsp;маркетинг</button>
+      <button type="button" onclick="pxShow('kds')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.500"/><path d="M9 20h6M12 16v4"/><path class="ac" d="M6.500 7.500h3v5h-3zM11 7.500h3v5h-3zM15.500 7.500h2"/></svg>Кухонный экран</button>
+      <button type="button" onclick="pxShow('kiosk')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.500" width="12" height="14" rx="1.500"/><path d="M9 16.500v4.500h6v-4.500M7 21h10"/><path class="ac" d="M9 6.500h6M9 9.500h6M9 12.500h3"/></svg>Киоск самообслуживания</button>
+      <button type="button" onclick="pxShow('site')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8.500h18"/><path class="ac" d="M8 12h8l-1 5H9z"/></svg>Сайт доставки</button>
+      <button type="button" onclick="pxShow('screen')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.500" width="16" height="11" rx="1.500"/><path d="M8 20h8M12 14.500V20"/><path class="ac" d="M8 7.500h5M8 10.500h3M15 10.500h1.500"/></svg>Экран покупателя</button>
+      <button type="button" onclick="pxShow('board')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="4.500" width="19" height="12" rx="1.500"/><path d="M8 20h8M12 16.500V20M12 4.500v12"/><path class="ac" d="M5.500 8.500h3.500M5.500 12h3.500M15 8.500h3.500M15 12h3.500"/></svg>Табло заказов</button>
     </nav>
   </div>
 </section>
 
 <section id="profit" class="services-tint">
   <div class="wrap">
-    <div class="pf-grid">
-      <article class="pf pf-photo bg-loyalty">
-        <div class="pf-face">
-          <h3>Лояльность и маркетинг</h3>
-          <button class="srv-more" type="button" onclick="stOpen('mod-loyalty')">Подробнее →</button>
+    <div class="px">
+      <div class="px-list" role="tablist" aria-label="Инструменты">
+        <button class="px-item on" type="button" data-k="loyalty" data-desc="Облачный сервис, который возвращает гостей." role="tab" aria-selected="true">
+          <img src="img/tool-loyalty-card.jpg" alt="" loading="lazy">
+          <span class="px-name"><b>Лояльность и&nbsp;маркетинг</b></span>
+          <span class="px-num">01</span>
+        </button>
+        <button class="px-item" type="button" data-k="kds" data-desc="Порядок на кухне без бумажных «бегунков»." role="tab" aria-selected="false">
+          <img src="img/tool-kds-card.jpg" alt="" loading="lazy">
+          <span class="px-name"><b>Кухонный экран</b></span>
+          <span class="px-num">02</span>
+        </button>
+        <button class="px-item" type="button" data-k="kiosk" data-desc="Меньше нагрузки на кассиров, больше выручка." role="tab" aria-selected="false">
+          <img src="img/tool-kiosk-card.jpg" alt="" loading="lazy">
+          <span class="px-name"><b>Киоск самообслуживания</b></span>
+          <span class="px-num">03</span>
+        </button>
+        <button class="px-item" type="button" data-k="site" data-desc="Свой сайт заказов за несколько минут." role="tab" aria-selected="false">
+          <img src="img/tool-site-card.jpg" alt="" loading="lazy">
+          <span class="px-name"><b>Сайт доставки</b></span>
+          <span class="px-num">04</span>
+        </button>
+        <button class="px-item" type="button" data-k="screen" data-desc="Умные допродажи у кассы." role="tab" aria-selected="false">
+          <img src="img/tool-screen-card.jpg" alt="" loading="lazy">
+          <span class="px-name"><b>Экран покупателя</b></span>
+          <span class="px-num">05</span>
+        </button>
+        <button class="px-item" type="button" data-k="board" data-desc="Электронная очередь, менюборд и реклама на одном экране." role="tab" aria-selected="false">
+          <img src="img/tool-board-card.jpg" alt="" loading="lazy">
+          <span class="px-name"><b>Табло заказов</b></span>
+          <span class="px-num">06</span>
+        </button>
+      </div>
+      <article class="px-panel" id="px-panel" aria-live="polite">
+        <div class="px-head">
+        <div class="px-media">
+          <div class="px-photo"><img id="px-photo" src="img/tool-loyalty-card.jpg" alt=""></div>
         </div>
-        <div class="pf-body pf-detail">
-          <h3>Лояльность и маркетинг</h3>
-          <p class="pf-lead">Облачный сервис, который возвращает гостей.</p>
-          <ul>
-            <li>Электронная карта гостя в телефоне, без пластика.</li>
-            <li>Бонусы и уровни: чем чаще гость приходит, тем ему выгоднее.</li>
-            <li>База гостей с историей заказов.</li>
-            <li>Готовые сценарии акций и конструктор своих с подсказками.</li>
-            <li>Деление базы на сегменты и персональные предложения.</li>
-            <li>Скоро — ИИ-маркетолог внутри сервиса.</li>
-          </ul>
-          <button class="srv-more" type="button" onclick="stOpen('mod-loyalty')">Подробнее →</button>
+        <div class="px-body">
+          <div class="px-top">
+            <span class="px-tag" id="px-tag">Лояльность и маркетинг</span>
+            <div class="px-ctrl"><span class="px-count"><b id="px-cur">01</b> / 06</span><button type="button" class="px-arr" id="px-prev" aria-label="Предыдущий инструмент">&#8592;</button><button type="button" class="px-arr px-arr-dark" id="px-next" aria-label="Следующий инструмент">&#8594;</button></div>
+          </div>
+          <h2 class="px-title" id="px-title"></h2>
+          <p class="px-lead" id="px-lead">Облачный сервис, который возвращает гостей.</p>
+          <p class="px-intro" id="px-intro"></p>
+          <div class="px-acts">
+            <button class="btn btn-primary" type="button" onclick="stOpen('req-modal')">Консультация</button>
+            <button class="btn btn-ghost" type="button" id="px-more">Подробнее</button>
+          </div>
         </div>
+        </div>
+        <div class="px-groups" id="px-groups"></div>
       </article>
-      <article class="pf pf-photo bg-kds">
-        <div class="pf-face">
-          <h3>Кухонный экран</h3>
-          <button class="srv-more" type="button" onclick="stOpen('mod-kds')">Подробнее →</button>
-        </div>
-        <div class="pf-body pf-detail">
-          <h3>Кухонный экран</h3>
-          <p class="pf-lead">Порядок на кухне без бумажных «бегунков».</p>
-          <ul>
-            <li>Работает на любом планшете и даже на телефоне.</li>
-            <li>Поэтапное приготовление и сборка заказа.</li>
-            <li>Каждый повар настраивает экран под себя.</li>
-            <li>Звуковые уведомления о новых заказах.</li>
-            <li>Быстро подключается, просто осваивается.</li>
-          </ul>
-          <button class="srv-more" type="button" onclick="stOpen('mod-kds')">Подробнее →</button>
-        </div>
-      </article>
-      <article class="pf pf-photo bg-kiosk">
-        <div class="pf-face">
-          <h3>Киоск самообслуживания</h3>
-          <button class="srv-more" type="button" onclick="stOpen('mod-kiosk')">Подробнее →</button>
-        </div>
-        <div class="pf-body pf-detail">
-          <h3>Киоск самообслуживания</h3>
-          <p class="pf-lead">Меньше нагрузки на кассиров, больше выручка.</p>
-          <ul>
-            <li>Подсказки и допродажи прямо на экране.</li>
-            <li>Акции и программа лояльности.</li>
-            <li>Меню с конструктором блюд.</li>
-            <li>Общение с гостем на нескольких языках.</li>
-            <li>Продажа маркированных товаров.</li>
-            <li>Приём заказов на доставку.</li>
-            <li>Работает на разных устройствах.</li>
-          </ul>
-          <button class="srv-more" type="button" onclick="stOpen('mod-kiosk')">Подробнее →</button>
-        </div>
-      </article>
-      <article class="pf pf-photo bg-site">
-        <div class="pf-face">
-          <h3>Сайт доставки</h3>
-          <button class="srv-more" type="button" onclick="stOpen('mod-site')">Подробнее →</button>
-        </div>
-        <div class="pf-body pf-detail">
-          <h3>Сайт доставки</h3>
-          <p class="pf-lead">Свой сайт заказов за несколько минут.</p>
-          <ul>
-            <li>Собирается в веб-офисе iiko, программист не нужен.</li>
-            <li>Ваш логотип и цвета.</li>
-            <li>Зоны доставки и часы работы.</li>
-            <li>Рекомендации к блюдам и в корзине.</li>
-            <li>Оплата любым удобным способом.</li>
-            <li>Подключение метрик для аналитики.</li>
-          </ul>
-          <button class="srv-more" type="button" onclick="stOpen('mod-site')">Подробнее →</button>
-        </div>
-      </article>
-      <article class="pf pf-photo bg-screen">
-        <div class="pf-face">
-          <h3>Экран покупателя</h3>
-          <button class="srv-more" type="button" onclick="stOpen('mod-screen')">Подробнее →</button>
-        </div>
-        <div class="pf-body pf-detail">
-          <h3>Экран покупателя</h3>
-          <p class="pf-lead">Умные допродажи у кассы.</p>
-          <ul>
-            <li>Гость видит состав заказа и сумму.</li>
-            <li>Рекомендации к блюдам в чеке.</li>
-            <li>Напоминание о действующих акциях.</li>
-            <li>Звук и видео по событиям на кассе.</li>
-          </ul>
-          <button class="srv-more" type="button" onclick="stOpen('mod-screen')">Подробнее →</button>
-        </div>
-      </article>
-      <article class="pf pf-photo bg-board">
-        <div class="pf-face">
-          <h3>Табло заказов</h3>
-          <button class="srv-more" type="button" onclick="stOpen('mod-board')">Подробнее →</button>
-        </div>
-        <div class="pf-body pf-detail">
-          <h3>Табло заказов</h3>
-          <p class="pf-lead">Электронная очередь, менюборд и реклама на одном экране.</p>
-          <ul>
-            <li>Номера готовых заказов и голосовые оповещения.</li>
-            <li>Показ заказов, которые готовы частично.</li>
-            <li>Меню с ценами и фото блюд.</li>
-            <li>Рекламные ролики и механики допродаж.</li>
-          </ul>
-          <button class="srv-more" type="button" onclick="stOpen('mod-board')">Подробнее →</button>
-        </div>
-      </article>
+      <div class="px-zoom" id="px-zoom" role="dialog" aria-modal="true" aria-label="Картинка крупно">
+        <button class="px-zoom-x" type="button" aria-label="Закрыть">&#10005;</button>
+        <figure><img id="px-zoom-img" src="" alt=""><figcaption id="px-zoom-cap"></figcaption></figure>
+      </div>
     </div>
   </div>
 </section>
@@ -517,7 +523,7 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
 <section class="cta">
   <div class="wrap inner">
     <div>
-      <h2>Подберём инструменты под ваше заведение</h2>
+      <h2>Подберём инструменты под&nbsp;ваше заведение</h2>
       <p>Расскажем, что из этого окупится именно у вас, подключим и настроим, обучим команду и возьмём заведение на сопровождение.</p>
     </div>
     <button class="btn btn-primary" type="button" onclick="stOpen('req-modal')">Оставить заявку</button>
@@ -642,7 +648,7 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
       <li>Карта живёт в телефоне гостя, в Telegram- и MAX-боте: всегда под рукой, с уведомлениями о бонусах и статусе доставки.</li>
       <li>Войти в программу просто: несколько способов регистрации и готовый QR-код для кассы и соцсетей.</li>
     </ul>
-    <h4>Бонусы и уровни</h4>
+    <h4>Бонусы и&nbsp;уровни</h4>
     <ul>
       <li>Бонусно-ранговая система: чем больше гость тратит, тем выше уровень и процент начисления.</li>
       <li>По данным iiko, такая схема даёт заметный рост повторных визитов, среднего чека и частоты посещений.</li>
@@ -654,7 +660,7 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
       <li>Конструктор акций под свои задачи: сегменты, триггеры, хештеги.</li>
       <li>Результат виден по дням: понятно, когда акция отработала лучше всего.</li>
     </ul>
-    <h4>База гостей и персонализация</h4>
+    <h4>База гостей и&nbsp;персонализация</h4>
     <ul>
       <li>По каждому гостю видно, как часто он ходит, сколько заказывает и что любит.</li>
       <li>Сегменты пересчитываются автоматически, отдельным гостям можно назначать хештеги.</li>
@@ -663,15 +669,15 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
     </div>
     <div class="mod-pics">
       <figure>
-        <img src="img/loyalty-templates.jpg" alt="Галерея шаблонов электронной карты гостя" loading="lazy">
+        <img class="zm" src="img/loyalty-templates.jpg" alt="Галерея шаблонов электронной карты гостя" loading="lazy">
         <figcaption>Готовые шаблоны электронной карты гостя</figcaption>
       </figure>
       <figure>
-        <img src="img/loyalty-ranks.jpg" alt="Настройка бонусно-ранговой системы" loading="lazy">
+        <img class="zm" src="img/loyalty-ranks.jpg" alt="Настройка бонусно-ранговой системы" loading="lazy">
         <figcaption>Уровни гостей и проценты начисления бонусов</figcaption>
       </figure>
       <figure>
-        <img src="img/loyalty-dashboard.jpg" alt="Дашборд лояльности" loading="lazy">
+        <img class="zm" src="img/loyalty-dashboard.jpg" alt="Дашборд лояльности" loading="lazy">
         <figcaption>Дашборд: выручка от акций, бонусы, новые гости</figcaption>
       </figure>
     </div>
@@ -683,7 +689,7 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
   <div class="cb-card cb-wide cb-split" role="dialog" aria-modal="true" aria-labelledby="mod-kds-title">
     <button class="cb-close" type="button" aria-label="Закрыть" onclick="stClose('mod-kds')">&#10005;</button>
     <span class="tag">Кухонный экран</span>
-    <h3 id="mod-kds-title">Порядок на кухне вместо бумажных чеков</h3>
+    <h3 id="mod-kds-title">Порядок на&nbsp;кухне вместо бумажных чеков</h3>
     <p>Кухонный экран iiko работает в браузере: ставить и обновлять Windows не нужно, дорогой POS-терминал тоже. Хватит обычного планшета, а повар может открыть экран даже на своём телефоне. Экран можно использовать вместе с iikoSousChef.</p>
     <div class="mod-body">
     <div class="mod-text">
@@ -693,7 +699,7 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
       <li>На экране статусы блюд и заказов обновляются мгновенно, таймеры подсвечивают просрочку.</li>
       <li>Меньше ошибок и переделок: по оценке iiko, экономия до 1 % выручки.</li>
     </ul>
-    <h4>Роли, цеха и несколько экранов</h4>
+    <h4>Роли, цеха и&nbsp;несколько экранов</h4>
     <ul>
       <li>В одном заведении может быть несколько экранов: в каждом цехе, на сборке и на выдаче. Каждый видит только своё.</li>
       <li>Длинный заказ делится на части, и видно, что есть продолжение.</li>
@@ -714,15 +720,15 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
     </div>
     <div class="mod-pics">
       <figure>
-        <img src="img/kds-desktop.jpg" alt="Кухонный экран iiko на планшете" loading="lazy">
+        <img class="zm" src="img/kds-desktop.jpg" alt="Кухонный экран iiko на планшете" loading="lazy">
         <figcaption>Очередь заказов с таймерами и статусами</figcaption>
       </figure>
       <figure>
-        <img src="img/kds-phones.jpg" alt="Кухонный экран в телефоне, тёмная и светлая тема" loading="lazy">
+        <img class="zm" src="img/kds-phones.jpg" alt="Кухонный экран в телефоне, тёмная и светлая тема" loading="lazy">
         <figcaption>Тот же экран в телефоне повара, тёмная и светлая тема</figcaption>
       </figure>
       <figure>
-        <img src="img/kds-roles.jpg" alt="Настройка роли и экран цеха" loading="lazy">
+        <img class="zm" src="img/kds-roles.jpg" alt="Настройка роли и экран цеха" loading="lazy">
         <figcaption>Для каждого цеха своя роль и свой вид карточек</figcaption>
       </figure>
     </div>
@@ -751,14 +757,14 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
       <li>Общение на восьми языках.</li>
       <li>Оплата картой, по СБП, бонусами или наличными; чек на бумаге или на e-mail.</li>
     </ul>
-    <h4>Маркетинг и учёт</h4>
+    <h4>Маркетинг и&nbsp;учёт</h4>
     <ul>
       <li>Программа лояльности из iiko и сторонние системы лояльности.</li>
       <li>Оформление в вашем стиле и реклама на экране в режиме ожидания.</li>
       <li>Фискализация, маркировка «Честный знак», продажа алкоголя, приём доставочных заказов.</li>
       <li>Админ-панель: управление заказами, отчёты, возвраты. Есть режим микромаркета.</li>
     </ul>
-    <h4>Версии и цена</h4>
+    <h4>Версии и&nbsp;цена</h4>
     <ul>
       <li>Две версии: iikoKiosk Lite и полная iikoKiosk с расширенным набором функций.</li>
       <li>Лицензия от 7 600 ₽ в месяц за одно устройство. Подберём подходящий терминал со склада.</li>
@@ -766,7 +772,7 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
     </div>
     <div class="mod-pics">
       <figure>
-        <img src="img/kiosk-screen.jpg" alt="Экран киоска самообслуживания с меню" loading="lazy">
+        <img class="zm" src="img/kiosk-screen.jpg" alt="Экран киоска самообслуживания с меню" loading="lazy">
         <figcaption>Экран киоска: меню с фото и ценами</figcaption>
       </figure>
       <figure>
@@ -786,7 +792,7 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
   <div class="cb-card cb-wide cb-split" role="dialog" aria-modal="true" aria-labelledby="mod-site-title">
     <button class="cb-close" type="button" aria-label="Закрыть" onclick="stClose('mod-site')">&#10005;</button>
     <span class="tag">Сайт доставки</span>
-    <h3 id="mod-site-title">Свой сайт заказов за несколько минут</h3>
+    <h3 id="mod-site-title">Свой сайт заказов за&nbsp;несколько минут</h3>
     <p>Сайт доставки разворачивается прямо из iiko: не нужно нанимать разработчика и платить за поддержку. Меню, цены и стоп-лист берутся из вашей системы, поэтому на сайте всегда актуальные данные, а заказы попадают сразу в iiko.</p>
     <div class="mod-body">
     <div class="mod-text">
@@ -796,13 +802,13 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
       <li>Если блюдо встало в стоп или подорожало, на сайте это видно сразу.</li>
       <li>Новый канал продаж по простой подписке вместо дорогой разработки.</li>
     </ul>
-    <h4>Ваш стиль и ваши правила</h4>
+    <h4>Ваш стиль и&nbsp;ваши правила</h4>
     <ul>
       <li>Свой домен, фирменные цвета, логотип и баннеры с акциями.</li>
       <li>Зоны доставки, график работы точек и условия заказа настраиваются под каждое заведение.</li>
       <li>Заказ на доставку уходит в нужную точку сети автоматически, при самовывозе гость выбирает заведение сам.</li>
     </ul>
-    <h4>Больше заказов и выше чек</h4>
+    <h4>Больше заказов и&nbsp;выше чек</h4>
     <ul>
       <li>Электронные карты и бонусно-ранговая лояльность растят базу постоянных гостей.</li>
       <li>Рекомендации к каждому блюду и в корзине поднимают средний чек.</li>
@@ -825,7 +831,7 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
         <figcaption>Каталог блюд с фото и кнопкой «В корзину»</figcaption>
       </figure>
       <figure>
-        <img src="img/site-dish.jpg" alt="Карточка блюда с дополнениями" loading="lazy">
+        <img class="zm" src="img/site-dish.jpg" alt="Карточка блюда с дополнениями" loading="lazy">
         <figcaption>Карточка блюда: дополнения и рекомендации</figcaption>
       </figure>
     </div>
@@ -837,7 +843,7 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
   <div class="cb-card cb-wide cb-split" role="dialog" aria-modal="true" aria-labelledby="mod-screen-title">
     <button class="cb-close" type="button" aria-label="Закрыть" onclick="stClose('mod-screen')">&#10005;</button>
     <span class="tag">Экран покупателя</span>
-    <h3 id="mod-screen-title">Второй экран у кассы, который продаёт</h3>
+    <h3 id="mod-screen-title">Второй экран у&nbsp;кассы, который продаёт</h3>
     <p>Экран покупателя — дисплей, развёрнутый к гостю. Пока кассир собирает заказ, гость видит его состав и сумму, а в паузах — ваши акции, рекомендации и ролики. Приложение входит в решение iiko «Экраны и звуки» и настраивается в веб-офисе.</p>
     <div class="mod-body">
     <div class="mod-text">
@@ -847,13 +853,13 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
       <li>Рекомендации к блюдам из чека: напиток к бургеру, десерт к кофе.</li>
       <li>Действующие акции и программу лояльности.</li>
     </ul>
-    <h4>Реклама по расписанию</h4>
+    <h4>Реклама по&nbsp;расписанию</h4>
     <ul>
       <li>Картинки и видео загружаются в галерею веб-офиса.</li>
       <li>Рекламные кампании задаются на период и время суток, для режима заказа и режима ожидания отдельно.</li>
       <li>Звуковые и видеоэффекты запускаются по событиям на кассе.</li>
     </ul>
-    <h4>Настройка и оборудование</h4>
+    <h4>Настройка и&nbsp;оборудование</h4>
     <ul>
       <li>Готовые темы под разные размеры экранов, своя тема и кампания для каждой кассы.</li>
       <li>Подходит любой второй монитор или планшет, подключённый к кассе.</li>
@@ -866,11 +872,11 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
         <figcaption>Гость видит заказ и рекомендации, пока кассир пробивает чек</figcaption>
       </figure>
       <figure>
-        <img src="img/screen-gallery.jpg" alt="Галерея рекламных материалов в веб-офисе" loading="lazy">
+        <img class="zm" src="img/screen-gallery.jpg" alt="Галерея рекламных материалов в веб-офисе" loading="lazy">
         <figcaption>Галерея картинок и видео для экрана в веб-офисе</figcaption>
       </figure>
       <figure>
-        <img src="img/screen-weboffice.jpg" alt="Раздел «Экраны и звуки» в веб-офисе iiko" loading="lazy">
+        <img class="zm" src="img/screen-weboffice.jpg" alt="Раздел «Экраны и звуки» в веб-офисе iiko" loading="lazy">
         <figcaption>Раздел «Экраны и звуки» в веб-офисе iiko</figcaption>
       </figure>
     </div>
@@ -882,7 +888,7 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
   <div class="cb-card cb-wide cb-split" role="dialog" aria-modal="true" aria-labelledby="mod-board-title">
     <button class="cb-close" type="button" aria-label="Закрыть" onclick="stClose('mod-board')">&#10005;</button>
     <span class="tag">Табло заказов</span>
-    <h3 id="mod-board-title">Электронная очередь, меню и реклама на одном экране</h3>
+    <h3 id="mod-board-title">Электронная очередь, меню и&nbsp;реклама на&nbsp;одном экране</h3>
     <p>Табло заказов (iikoArrivals) показывает гостям, какие заказы готовятся, а какие уже можно забирать. На том же экране можно крутить меню с ценами и рекламные ролики. Гости не толпятся у стойки, а сотрудники не выкрикивают номера.</p>
     <div class="mod-body">
     <div class="mod-text">
@@ -892,13 +898,13 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
       <li>Видно и частично готовые заказы: гость понимает, что его уже собирают.</li>
       <li>Голосовое оповещение по событию: номер заказа озвучивается, когда он готов.</li>
     </ul>
-    <h4>Менюборд и реклама</h4>
+    <h4>Менюборд и&nbsp;реклама</h4>
     <ul>
       <li>Меню с фото и ценами на том же экране над кассой или выдачей.</li>
       <li>Рекламные кампании и ролики по расписанию, баннеры с акциями и допродажами.</li>
       <li>Заказы с киоска самообслуживания попадают в ту же очередь.</li>
     </ul>
-    <h4>Оформление под вас</h4>
+    <h4>Оформление под&nbsp;вас</h4>
     <ul>
       <li>Готовые темы и редактор: логотип, цвета, расположение блоков, чередование строк.</li>
       <li>Отдельные настройки для каждого терминала и источника заказов: зал, доставка, самовывоз.</li>
@@ -907,11 +913,11 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
     </div>
     <div class="mod-pics">
       <figure>
-        <img src="img/board-theme.jpg" alt="Тема табло заказов: колонки «Готовятся» и «Готовы»" loading="lazy">
+        <img class="zm" src="img/board-theme.jpg" alt="Тема табло заказов: колонки «Готовятся» и «Готовы»" loading="lazy">
         <figcaption>Табло: заказы готовятся и готовы к выдаче</figcaption>
       </figure>
       <figure>
-        <img src="img/board-colors.jpg" alt="Настройка цветов табло в веб-офисе" loading="lazy">
+        <img class="zm" src="img/board-colors.jpg" alt="Настройка цветов табло в веб-офисе" loading="lazy">
         <figcaption>Цвета и чередование строк настраиваются в веб-офисе</figcaption>
       </figure>
       <figure>
@@ -987,6 +993,57 @@ function stPhoneMask(el){
 stPhoneMask(document.getElementById('cb-phone'));
 stPhoneMask(document.getElementById('req-phone'));
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.cb-overlay.open').forEach(function(m){m.classList.remove('open');});document.body.classList.remove('modal-open');}});
+</script>
+<script>
+/* «Инструменты»: переключение пунктов; содержимое берётся из окон «Подробнее» */
+(function(){
+  var items=[].slice.call(document.querySelectorAll('.px-item'));if(!items.length)return;
+  var $=function(id){return document.getElementById(id);},cur=0,panel=$('px-panel');
+  function show(i,scroll){
+    cur=(i+items.length)%items.length;var it=items[cur],k=it.dataset.k,m=$('mod-'+k);
+    items.forEach(function(x,j){x.classList.toggle('on',j===cur);x.setAttribute('aria-selected',j===cur?'true':'false');});
+    var tag=m.querySelector('.tag').textContent;
+    $('px-photo').src='img/tool-'+k+'-card.jpg';$('px-photo').alt=tag;
+    $('px-tag').textContent=tag;
+    $('px-cur').textContent='0'+(cur+1);
+    $('px-title').textContent=m.querySelector('h3').textContent;
+    $('px-lead').textContent=it.dataset.desc;
+    $('px-intro').textContent=m.querySelector('.cb-card>p').textContent;
+    /* пункты по группам, рядом с каждой группой — своя картинка по порядку, как в окне */
+    var figs=m.querySelectorAll('.mod-pics figure'),html='';
+    m.querySelectorAll('.mod-text h4').forEach(function(h,j){
+      var ul=h.nextElementSibling;
+      html+='<div class="px-g"><div>'+h.outerHTML+(ul?ul.outerHTML:'')+'</div>'+(figs[j]?figs[j].outerHTML:'<span></span>')+'</div>';
+    });
+    $('px-groups').innerHTML=html;
+    $('px-more').onclick=function(){stOpen('mod-'+k);};
+    panel.classList.remove('px-anim');void panel.offsetWidth;panel.classList.add('px-anim');
+    if(scroll&&window.innerWidth<=900)panel.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  items.forEach(function(x,j){x.addEventListener('click',function(){show(j,true);});});
+  $('px-prev').addEventListener('click',function(){show(cur-1);});
+  $('px-next').addEventListener('click',function(){show(cur+1);});
+  show(0);panel.classList.remove('px-anim');
+  /* скриншоты программы (класс zm) открываются крупно по нажатию, фото — нет; закрыть — клик, крестик или Esc */
+  var z=$('px-zoom');
+  panel.addEventListener('click',function(e){
+    var im=e.target.closest('.px-g img.zm');if(!im)return;
+    var f=im.closest('figure'),cap=f&&f.querySelector('figcaption');
+    var w=im.naturalWidth||640;
+    $('px-zoom-img').src=im.src;$('px-zoom-img').alt=im.alt;
+    $('px-zoom-img').style.width=Math.min(w*1.6,1000)+'px';
+    $('px-zoom-cap').textContent=cap?cap.textContent:'';
+    z.classList.add('open');document.body.classList.add('modal-open');
+  });
+  function zClose(){z.classList.remove('open');document.body.classList.remove('modal-open');}
+  z.addEventListener('click',zClose);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&z.classList.contains('open'))zClose();});
+  /* кнопки вверху страницы: переключают модуль без прокрутки */
+  window.pxShow=function(k){
+    var j=items.findIndex(function(x){return x.dataset.k===k;});if(j<0)return;
+    show(j);
+  };
+})();
 </script>
 <script>
 /* Мобильное меню: собирается из пунктов шапки */

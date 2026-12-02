@@ -219,6 +219,62 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
 .services-tint{background:#E5EDF4}
 .services-tint .pf{border-color:#B8C6D4}
 .hero p{max-width:720px;margin-bottom:0}
+/* тарифы — карточки как на главной (#lic) */
+.lic-sec{background:#FBFAF6}
+.pick-kit{list-style:none;margin:16px 0 22px;display:grid;gap:6px}
+.pick-kit li{display:flex;gap:10px;align-items:baseline;font-size:15px;font-weight:600}
+.pick-kit li:before{content:"✓";color:var(--signal);font-weight:700}
+.pick-cta{display:inline-flex;align-items:center;gap:8px;background:var(--signal);color:#fff;border:0;border-radius:8px;padding:13px 20px;font:700 15px 'Manrope',sans-serif;cursor:pointer;transition:background .15s}
+.pick-cta:hover{background:var(--signal-dark)}
+.lic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:stretch}
+.lic-card{position:relative;display:flex;flex-direction:column;background:#F5F7FA;border:1px solid var(--line);border-radius:14px;padding:26px 24px 24px;min-width:0}
+.lic-tag{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--signal)}
+.lic-card h3{font-size:19px;margin:8px 0 16px;line-height:1.25;min-height:2.5em}
+.lic-price{display:flex;flex-direction:column;gap:2px;padding:14px 0;border-top:1px dashed #CCD3DA;border-bottom:1px dashed #CCD3DA}
+.lic-price b{font-family:'Unbounded',sans-serif;font-size:28px;font-weight:700;letter-spacing:-0.01em;color:var(--ink)}
+.lic-price span{font-size:13.5px;color:var(--ink-soft)}
+.lic-kit{margin:16px 0 22px;gap:8px}
+.lic-kit li{font-size:14px;font-weight:500;line-height:1.4}
+.lic-btn{margin-top:auto;justify-content:center;width:100%}
+.lic-btn-ghost{display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--signal);border:1.5px solid var(--signal);border-radius:8px;padding:11.5px 20px;font:700 15px 'Manrope',sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.lic-btn-ghost:hover{background:var(--signal);color:#fff}
+.lic-feat{background:#172153;border-color:#172153;color:#fff}
+.lic-feat h3,.lic-feat .lic-price b{color:#fff}
+.lic-feat .lic-price{border-color:#3A4677}
+.lic-feat .lic-price span{color:#B4BAD3}
+.lic-feat .lic-kit li{color:#fff}
+@media(min-width:1101px){.lic-grid{padding:16px 0}.lic-feat{margin:-18px -6px;padding:44px 30px 42px;box-shadow:0 22px 44px rgba(25,28,30,.22);z-index:1}.lic-feat .lic-price b{font-size:32px}.lic-feat h3{font-size:20px}}
+.lic-badge{position:absolute;top:-12px;right:18px;background:var(--signal);color:#fff;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px}
+@media(max-width:1100px){.lic-grid{grid-template-columns:1fr 1fr;gap:22px 18px}}
+@media(max-width:560px){.lic-grid{grid-template-columns:1fr}}
+.lic-grid-2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.lic-grid-2{grid-template-columns:1fr}}
+.lic-sec .cmp-note{margin-top:22px}
+.lic-rows li{justify-content:space-between;gap:14px}
+.lic-rows li span{flex:1}
+.lic-rows li b{font-family:'JetBrains Mono',monospace;font-size:13.5px;font-weight:700;white-space:nowrap;color:var(--ink)}
+.lic-rows li b a{color:var(--signal)}
+.lic-card .lic-rows+.lic-btn{margin-top:auto}
+/* плашки как «Из чего состоит» на страницах форматов, шапка и пункты разделены */
+.sv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sv-card{display:flex;flex-direction:column;background:#fff;border:1px solid #B8C6D4;border-radius:14px;overflow:hidden}
+.sv-top{position:relative;padding:26px 24px 22px}
+.sv-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;color:var(--signal);letter-spacing:.05em;margin-bottom:10px;text-transform:uppercase;padding-right:56px}
+.sv-top h3{font-size:19px;margin-bottom:10px;padding-right:56px}
+.sv-top p{color:var(--ink-soft);font-size:15px;line-height:1.55}
+.sv-card a:not(.srv-more){color:var(--signal)}
+.tag-ico{position:absolute;top:22px;right:22px;width:46px;height:46px;border-radius:10px;background:#FCEBE6;display:grid;place-items:center}
+.tag-ico svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tag-ico .ac{stroke:var(--signal)}
+.sv-list{margin:0;padding:18px 24px 22px;background:#F5F7FA;border-top:1px dashed #B8C6D4;flex:1}
+.sv-list li{font-size:15px;color:var(--ink-soft);padding:4px 0 4px 18px;position:relative;line-height:1.5}
+.sv-list li:before{content:"";position:absolute;left:0;top:12px;width:6px;height:6px;border-radius:50%;background:var(--signal)}
+@media(max-width:900px){.sv-grid{grid-template-columns:1fr}}
+.sv-sub{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);margin:0 0 4px}
+.sv-list ul+.sv-sub{margin-top:14px}
+.sv-list ul{list-style:none;margin:0;padding:0}
+.sv-list .srv-more{display:block;margin-top:12px;padding:0}
+.sv-top:last-child{flex:1}
 /* Подвал сайта */
 .site-foot{padding:56px 0 40px;border-top:1px solid var(--line);background:#fff;font-size:14px;color:var(--ink-soft)}
 .foot-grid{display:grid;grid-template-columns:1fr 1.6fr 1.1fr 1fr;gap:32px}
@@ -402,8 +458,30 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
 
 <section class="hero">
   <div class="wrap">
-    <h1>ЦТО кассы <span class="accent">и сервис</span></h1>
+    <h1>ЦТО кассы <span class="accent">и&nbsp;сервис</span></h1>
     <p>Центр технического обслуживания контрольно-кассовой техники. Продаём кассы, регистрируем их в налоговой, обслуживаем и ремонтируем. Наши инженеры помогут на любом этапе: от выбора модели до замены фискального накопителя.</p>
+  </div>
+</section>
+
+<section id="prices" class="lic-sec">
+  <div class="wrap">
+    <h2 class="section-title">Основные услуги</h2>
+    <p class="section-lead">Цены на типовые работы. Если нужна нестандартная задача, посчитаем отдельно.</p>
+    <div class="lic-grid lic-grid-2">
+      <article class="lic-card">
+        <span class="lic-tag">КАССЫ И ОФД</span>
+        <h3>Регистрация, обслуживание, обновления</h3>
+        <ul class="pick-kit lic-kit lic-rows"><li><span>Регистрация кассового аппарата</span><b>3 000&nbsp;₽</b></li><li><span>Замена фискального накопителя</span><b>2 900&nbsp;₽</b></li><li><span>Договор с ОФД на 15 месяцев / продление</span><b>3 500&nbsp;₽</b></li><li><span>Договор с ОФД на 36 месяцев / продление</span><b>6 900&nbsp;₽</b></li><li><span>Снятие кассы с учёта</span><b>1 900&nbsp;₽</b></li><li><span>Обновление ПО / прошивки</span><b>5 300&nbsp;₽</b></li><li><span>Установка / продление лицензии ККТ</span><b>5 300&nbsp;₽</b></li><li><span>Выезд инженера к заказчику</span><b>2 000&nbsp;₽</b></li></ul>
+        <button type="button" class="pick-cta lic-btn" onclick="stOpen('req-modal')">Заказать услугу</button>
+      </article>
+      <article class="lic-card">
+        <span class="lic-tag">ПОДПИСИ, ЕГАИС, ЛИЦЕНЗИИ</span>
+        <h3>Электронные подписи и&nbsp;разрешительные документы</h3>
+        <ul class="pick-kit lic-kit lic-rows"><li><span>Изготовление УКЭП</span><b>5 000&nbsp;₽</b></li><li><span>УКЭП для ЕГАИС и настройка УТМ</span><b>15 000&nbsp;₽</b></li><li><span>Продление сертификата УКЭП / ЕГАИС</span><b>6 500&nbsp;₽</b></li><li><span>Открытие обособленного подразделения</span><b>3 000&nbsp;₽</b></li><li><span>Помощь в получении алкогольной лицензии</span><b>10 000&nbsp;₽</b></li></ul>
+        <button type="button" class="lic-btn lic-btn-ghost" onclick="stOpen('req-modal')">Заказать услугу</button>
+      </article>
+    </div>
+    <p class="cmp-note">Цены ориентировочные, уточняйте при обращении. Абонентское сопровождение касс — в разделе <a href="support.html">«Тарифы сопровождения»</a>.</p>
   </div>
 </section>
 
@@ -411,40 +489,49 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
   <div class="wrap">
     <h2 class="section-title">Почему мы</h2>
     <p class="section-lead">Обслуживаем кассы официально: с аккредитацией производителей, своим складом запчастей и инженерами, которые знают iiko.</p>
-    <div class="pf-grid">
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">Аккредитация</span>
-          <h3>Сервис от производителей</h3>
-          <p class="pf-lead">Аккредитованы на обслуживание касс ведущих российских марок: АТОЛ, ШТРИХ-М и других.</p>
+    <div class="sv-grid">
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13.500L7.500 21l4.500-2.500L16.500 21 15 13.500"/><path class="ac" d="M10 9l1.500 1.500L14.500 7.500"/></svg></i>
+          <span class="sv-tag">Аккредитация</span>
+          <h3>Сервис от&nbsp;производителей</h3>
+          <p>Аккредитованы на обслуживание касс ведущих российских марок: АТОЛ, ШТРИХ-М и других.</p>
+        </div>
+        <div class="sv-list">
           <ul>
-            <li>Сертифицированный партнёр АТОЛ и POScenter.</li>
-            <li>Переаккредитация каждый год.</li>
-            <li>Аккредитация ТС ПИоТ.</li>
+          <li>Сертифицированный партнёр АТОЛ и POScenter.</li>
+          <li>Переаккредитация каждый год.</li>
+          <li>Аккредитация ТС ПИоТ.</li>
           </ul>
         </div>
       </article>
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">Запчасти</span>
-          <h3>Ремонт без долгого ожидания</h3>
-          <p class="pf-lead">Запчасти на популярные модели ККТ всегда на складе, поэтому ремонт занимает минимум времени.</p>
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M5.600 18.400l2.100-2.100M16.300 7.700l2.100-2.100"/><circle class="ac" cx="12" cy="12" r="3.500"/></svg></i>
+          <span class="sv-tag">Запчасти</span>
+          <h3>Ремонт без&nbsp;долгого ожидания</h3>
+          <p>Запчасти на популярные модели ККТ всегда на складе, поэтому ремонт занимает минимум времени.</p>
+        </div>
+        <div class="sv-list">
           <ul>
-            <li>Механический ремонт кассовых аппаратов.</li>
-            <li>Замена печатающих механизмов и блоков питания.</li>
-            <li>Подменная касса на время ремонта по договору сопровождения.</li>
+          <li>Механический ремонт кассовых аппаратов.</li>
+          <li>Замена печатающих механизмов и блоков питания.</li>
+          <li>Подменная касса на время ремонта по договору сопровождения.</li>
           </ul>
         </div>
       </article>
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">Программные задачи</span>
-          <h3>Касса настроена и передаёт данные</h3>
-          <p class="pf-lead">Решаем задачи, которые возникают при работе с ККТ, и консультируем по любым вопросам.</p>
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="10" rx="1.500"/><path d="M12 13v4M8 20h8M9.500 17h5"/><path class="ac" d="M8 7.500h6"/></svg></i>
+          <span class="sv-tag">Программные задачи</span>
+          <h3>Касса настроена и&nbsp;передаёт данные</h3>
+          <p>Решаем задачи, которые возникают при работе с ККТ, и консультируем по любым вопросам.</p>
+        </div>
+        <div class="sv-list">
           <ul>
-            <li>Чек коррекции, настройка выгрузки и передачи данных в ОФД.</li>
-            <li>Редактирование данных и реквизитов на кассе.</li>
-            <li>Подключение кассы к iiko и проверка обмена.</li>
+          <li>Чек коррекции, настройка выгрузки и передачи данных в ОФД.</li>
+          <li>Редактирование данных и реквизитов на кассе.</li>
+          <li>Подключение кассы к iiko и проверка обмена.</li>
           </ul>
         </div>
       </article>
@@ -452,49 +539,14 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
   </div>
 </section>
 
-<section id="prices" class="tariffs">
-  <div class="wrap">
-    <h2 class="section-title">Основные услуги</h2>
-    <p class="section-lead">Цены на типовые работы. Если нужна нестандартная задача, посчитаем отдельно.</p>
-    <div class="tar-grid tar-grid-2">
-      <div class="receipt">
-        <div class="r-head">КАССЫ И ОФД</div>
-        <div class="r-sub">регистрация, обслуживание, обновления</div>
-        <div class="div"></div>
-        <div class="row"><span>Регистрация кассового аппарата</span><span>3 000 ₽</span></div>
-        <div class="row"><span>Замена фискального накопителя</span><span>2 900 ₽</span></div>
-        <div class="row"><span>Договор с ОФД на 15 месяцев / продление</span><span>3 500 ₽</span></div>
-        <div class="row"><span>Договор с ОФД на 36 месяцев / продление</span><span>6 900 ₽</span></div>
-        <div class="row"><span>Снятие кассы с учёта</span><span>1 900 ₽</span></div>
-        <div class="row"><span>Обновление ПО / прошивки</span><span>5 300 ₽</span></div>
-        <div class="row"><span>Установка / продление лицензии ККТ</span><span>5 300 ₽</span></div>
-        <div class="row"><span>Выезд инженера к заказчику</span><span>2 000 ₽</span></div>
-        <div class="div"></div>
-        <button class="btn btn-primary" type="button" onclick="stOpen('req-modal')">Заказать услугу</button>
-      </div>
-      <div class="receipt">
-        <div class="r-head">ПОДПИСИ, ЕГАИС, ЛИЦЕНЗИИ</div>
-        <div class="r-sub">электронные подписи и разрешительные документы</div>
-        <div class="div"></div>
-        <div class="row"><span>Изготовление УКЭП</span><span>5 000 ₽</span></div>
-        <div class="row"><span>УКЭП для ЕГАИС и настройка УТМ</span><span>15 000 ₽</span></div>
-        <div class="row"><span>Продление сертификата УКЭП / ЕГАИС</span><span>6 500 ₽</span></div>
-        <div class="row"><span>Открытие обособленного подразделения</span><span>3 000 ₽</span></div>
-        <div class="row"><span>Помощь в получении алкогольной лицензии</span><span>10 000 ₽</span></div>
-        <div class="div"></div>
-        <button class="btn btn-ghost" type="button" onclick="stOpen('req-modal')">Заказать услугу</button>
-      </div>
-    </div>
-    <p class="cmp-note">Цены ориентировочные, уточняйте при обращении. Абонентское сопровождение касс — в разделе <a href="support.html">«Тарифы сопровождения»</a>.</p>
-  </div>
-</section>
+
 
 
 
 <section class="cta">
   <div class="wrap inner">
     <div>
-      <h2>Вопрос по кассовой технике?</h2>
+      <h2>Вопрос по&nbsp;кассовой технике?</h2>
       <p>Оставьте контакты: подскажем, что нужно именно вашей кассе, и назовём точную стоимость.</p>
     </div>
     <button class="btn btn-primary" type="button" onclick="stOpen('req-modal')">Оставить заявку</button>

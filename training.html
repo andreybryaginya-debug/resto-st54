@@ -181,6 +181,28 @@ a.srv-more{text-decoration:none}
 .services-tint{background:#E5EDF4}
 .services-tint .pf{border-color:#B8C6D4}
 .hero p{max-width:720px;margin-bottom:0}
+/* плашки как «Из чего состоит» на страницах форматов, шапка и пункты разделены */
+.sv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sv-card{display:flex;flex-direction:column;background:#fff;border:1px solid #B8C6D4;border-radius:14px;overflow:hidden}
+.sv-top{position:relative;padding:26px 24px 22px}
+.sv-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;color:var(--signal);letter-spacing:.05em;margin-bottom:10px;text-transform:uppercase;padding-right:56px}
+.sv-top h3{font-size:19px;margin-bottom:10px;padding-right:56px}
+.sv-top p{color:var(--ink-soft);font-size:15px;line-height:1.55}
+.sv-card a:not(.srv-more){color:var(--signal)}
+.tag-ico{position:absolute;top:22px;right:22px;width:46px;height:46px;border-radius:10px;background:#FCEBE6;display:grid;place-items:center}
+.tag-ico svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tag-ico .ac{stroke:var(--signal)}
+.sv-list{margin:0;padding:18px 24px 22px;background:#F5F7FA;border-top:1px dashed #B8C6D4;flex:1}
+.sv-list li{font-size:15px;color:var(--ink-soft);padding:4px 0 4px 18px;position:relative;line-height:1.5}
+.sv-list li:before{content:"";position:absolute;left:0;top:12px;width:6px;height:6px;border-radius:50%;background:var(--signal)}
+@media(max-width:900px){.sv-grid{grid-template-columns:1fr}}
+.sv-sub{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);margin:0 0 4px}
+.sv-list ul+.sv-sub{margin-top:14px}
+.sv-list ul{list-style:none;margin:0;padding:0}
+.sv-list .srv-more{display:block;margin-top:12px;padding:0}
+.sv-top:last-child{flex:1}
+.sv-cta{display:flex;justify-content:flex-end;margin-top:24px}
+@media(max-width:560px){.sv-cta .btn{width:100%;justify-content:center}}
 /* Подвал сайта */
 .site-foot{padding:56px 0 40px;border-top:1px solid var(--line);background:#fff;font-size:14px;color:var(--ink-soft)}
 .foot-grid{display:grid;grid-template-columns:1fr 1.6fr 1.1fr 1fr;gap:32px}
@@ -364,7 +386,7 @@ a.srv-more{text-decoration:none}
 
 <section class="hero">
   <div class="wrap">
-    <h1>Обучение <span class="accent">работе в iiko</span></h1>
+    <h1>Обучение <span class="accent">работе в&nbsp;iiko</span></h1>
     <p>iiko помогает зарабатывать больше и тратить меньше, но только в руках людей, которые её знают. Обучим кассиров, калькуляторов и управляющих тому, что нужно именно им, и в удобном формате.</p>
   </div>
 </section>
@@ -373,77 +395,95 @@ a.srv-more{text-decoration:none}
   <div class="wrap">
     <h2 class="section-title">Чему учим</h2>
     <p class="section-lead">Система приносит пользу, только когда команда умеет ею пользоваться. Четыре типовых задачи, формат занятий и список программ.</p>
-    <div class="pf-grid">
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">Знакомство</span>
+    <div class="sv-grid">
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.500 10.900V16h7v-2.100A6 6 0 0 0 12 3z"/><path class="ac" d="M12 7v4"/></svg></i>
+          <span class="sv-tag">Знакомство</span>
           <h3>Понять, что умеет iiko</h3>
-          <p class="pf-lead">Для тех, кто только выбирает систему или получил её «в наследство».</p>
+          <p>Для тех, кто только выбирает систему или получил её «в наследство».</p>
+        </div>
+        <div class="sv-list">
           <ul>
-            <li>Из чего состоит iiko: касса iikoFront, бэк-офис iikoOffice, облачный iikoWeb.</li>
-            <li>Какие задачи закрывает каждый модуль и что подключать первым.</li>
+          <li>Из чего состоит iiko: касса iikoFront, бэк-офис iikoOffice, облачный iikoWeb.</li>
+          <li>Какие задачи закрывает каждый модуль и что подключать первым.</li>
           </ul>
         </div>
       </article>
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">Запуск</span>
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path class="ac" d="M5 4h11l-2 4 2 4H5"/></svg></i>
+          <span class="sv-tag">Запуск</span>
           <h3>Открываете заведение</h3>
-          <p class="pf-lead">Базовые настройки, без которых не начать работу.</p>
+          <p>Базовые настройки, без которых не начать работу.</p>
+        </div>
+        <div class="sv-list">
           <ul>
-            <li>Схема зала, сотрудники и права доступа, типы оплат, скидки.</li>
-            <li>Номенклатура и меню, складские документы, работа на кассе.</li>
+          <li>Схема зала, сотрудники и права доступа, типы оплат, скидки.</li>
+          <li>Номенклатура и меню, складские документы, работа на кассе.</li>
           </ul>
         </div>
       </article>
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">Контроль</span>
-          <h3>Навести порядок в учёте</h3>
-          <p class="pf-lead">Когда цифры в отчётах не сходятся, а процессы идут «как получится».</p>
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 17v-4M12 17V9M17 17v-6"/><path class="ac" d="M5 10l5-4 3 2 6-4"/></svg></i>
+          <span class="sv-tag">Контроль</span>
+          <h3>Навести порядок в&nbsp;учёте</h3>
+          <p>Когда цифры в отчётах не сходятся, а процессы идут «как получится».</p>
+        </div>
+        <div class="sv-list">
           <ul>
-            <li>Откуда берутся недостачи и как их искать в отчётах.</li>
-            <li>Себестоимость блюд, анализ меню, признаки воровства.</li>
+          <li>Откуда берутся недостачи и как их искать в отчётах.</li>
+          <li>Себестоимость блюд, анализ меню, признаки воровства.</li>
           </ul>
         </div>
       </article>
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">Сеть</span>
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.500"/><circle cx="5" cy="19" r="2.500"/><circle cx="19" cy="19" r="2.500"/><path class="ac" d="M12 7.500v4M12 11.500l-5.200 5.500M12 11.500l5.200 5.500"/></svg></i>
+          <span class="sv-tag">Сеть</span>
           <h3>Запускаете сеть</h3>
-          <p class="pf-lead">Особенности работы с несколькими точками в iikoChain.</p>
+          <p>Особенности работы с несколькими точками в iikoChain.</p>
+        </div>
+        <div class="sv-list">
           <ul>
-            <li>Корпоративная структура, версии техкарт, единые прайс-листы.</li>
-            <li>Отчёты с разбивкой по ресторанам, фабрика-кухня.</li>
+          <li>Корпоративная структура, версии техкарт, единые прайс-листы.</li>
+          <li>Отчёты с разбивкой по ресторанам, фабрика-кухня.</li>
           </ul>
         </div>
       </article>
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">Как проходит</span>
-          <h3>Практика, а не лекции</h3>
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/><path class="ac" d="M9 15l2 2 4-4"/></svg></i>
+          <span class="sv-tag">Как проходит</span>
+          <h3>Практика, а&nbsp;не&nbsp;лекции</h3>
+        </div>
+        <div class="sv-list">
           <ul>
-            <li>Расписание под вас: онлайн или у вас в заведении.</li>
-            <li>Программа под ваши процессы, без домашних заданий и экзаменов.</li>
-            <li>Материалы обновляем вместе с обновлениями iiko.</li>
-            <li>Подходит и тем, кого обслуживает другой дилер.</li>
+          <li>Расписание под вас: онлайн или у вас в заведении.</li>
+          <li>Программа под ваши процессы, без домашних заданий и экзаменов.</li>
+          <li>Материалы обновляем вместе с обновлениями iiko.</li>
+          <li>Подходит и тем, кого обслуживает другой дилер.</li>
           </ul>
         </div>
       </article>
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">Программы</span>
-          <h3>Темы, по которым учим</h3>
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.500A1.500 1.500 0 0 1 5.500 4H11v15H5.500A1.500 1.500 0 0 0 4 20.500zM20 5.500A1.500 1.500 0 0 0 18.500 4H13v15h5.500a1.500 1.500 0 0 1 1.500 1.500z"/><path class="ac" d="M6.500 8h2M15.500 8h2M6.500 11h2M15.500 11h2"/></svg></i>
+          <span class="sv-tag">Программы</span>
+          <h3>Темы, по&nbsp;которым учим</h3>
+        </div>
+        <div class="sv-list">
           <ul>
-            <li>iikoFront для ресторана и для фастфуда.</li>
-            <li>Склад, закупки, ЕГАИС, зарплата, аналитика.</li>
-            <li>iikoDelivery и колл-центр, iikoWeb на тарифах Корнер, Кафе и Pro.</li>
-            <li>Готовые маршруты: «запускаю ресторан», «запускаю сеть», «у меня всё под контролем».</li>
+          <li>iikoFront для ресторана и для фастфуда.</li>
+          <li>Склад, закупки, ЕГАИС, зарплата, аналитика.</li>
+          <li>iikoDelivery и колл-центр, iikoWeb на тарифах Корнер, Кафе и Pro.</li>
+          <li>Готовые маршруты: «запускаю ресторан», «запускаю сеть», «у меня всё под контролем».</li>
           </ul>
-          <button class="srv-more" type="button" onclick="stOpen('req-modal')">Записаться на обучение →</button>
         </div>
       </article>
     </div>
+    <div class="sv-cta"><button class="btn btn-primary" type="button" onclick="stOpen('req-modal')">Записаться на&nbsp;обучение</button></div>
   </div>
 </section>
 
@@ -451,40 +491,49 @@ a.srv-more{text-decoration:none}
   <div class="wrap">
     <h2 class="section-title">Углублённые курсы</h2>
     <p class="section-lead">Для тех, кому нужны не разовые консультации, а системные знания: живые уроки, практика на учебной базе iiko, чат с экспертом и сертификат по итогам.</p>
-    <div class="pf-grid">
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">Для калькуляторов</span>
-          <h3>Складской учёт с нуля</h3>
-          <p class="pf-lead">Если инвентаризация вызывает стресс, а недостачи больше 1 % оборота.</p>
+    <div class="sv-grid">
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/><path class="ac" d="M8 6l8 4"/></svg></i>
+          <span class="sv-tag">Для калькуляторов</span>
+          <h3>Складской учёт с&nbsp;нуля</h3>
+          <p>Если инвентаризация вызывает стресс, а недостачи больше 1 % оборота.</p>
+        </div>
+        <div class="sv-list">
           <ul>
-            <li>Номенклатура, техкарты, накладные, списания.</li>
-            <li>Инвентаризация без сюрпризов.</li>
-            <li>«Честный знак» и «Меркурий», права доступа, схема зала.</li>
+          <li>Номенклатура, техкарты, накладные, списания.</li>
+          <li>Инвентаризация без сюрпризов.</li>
+          <li>«Честный знак» и «Меркурий», права доступа, схема зала.</li>
           </ul>
         </div>
       </article>
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">Для управляющих</span>
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path class="ac" d="M10 17V7h3a2.500 2.500 0 0 1 0 5h-4.500M8.500 14.500h4.500"/></svg></i>
+          <span class="sv-tag">Для управляющих</span>
           <h3>Финансовый учёт</h3>
-          <p class="pf-lead">Уйти от таблиц в Excel и видеть деньги заведения онлайн.</p>
+          <p>Уйти от таблиц в Excel и видеть деньги заведения онлайн.</p>
+        </div>
+        <div class="sv-list">
           <ul>
-            <li>Зарплата и ФОТ, расчёты с поставщиками.</li>
-            <li>Кассовые разрывы: как предвидеть и не допускать.</li>
-            <li>Показатели, на которые можно влиять.</li>
+          <li>Зарплата и ФОТ, расчёты с поставщиками.</li>
+          <li>Кассовые разрывы: как предвидеть и не допускать.</li>
+          <li>Показатели, на которые можно влиять.</li>
           </ul>
         </div>
       </article>
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">Для аналитиков</span>
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L20 20"/><path class="ac" d="M7.500 12.500l2-2 1.500 1.500 2.500-3"/></svg></i>
+          <span class="sv-tag">Для аналитиков</span>
           <h3>Продвинутый учёт</h3>
-          <p class="pf-lead">Находить причины ошибок в учёте и закрывать месяц быстрее.</p>
+          <p>Находить причины ошибок в учёте и закрывать месяц быстрее.</p>
+        </div>
+        <div class="sv-list">
           <ul>
-            <li>Все возможности отчётов iiko.</li>
-            <li>Точность инвентаризации, фудкост по позициям.</li>
-            <li>Реальное состояние заведения в режиме онлайн.</li>
+          <li>Все возможности отчётов iiko.</li>
+          <li>Точность инвентаризации, фудкост по позициям.</li>
+          <li>Реальное состояние заведения в режиме онлайн.</li>
           </ul>
         </div>
       </article>
@@ -498,7 +547,7 @@ a.srv-more{text-decoration:none}
 <section class="cta">
   <div class="wrap inner">
     <div>
-      <h2>Подберём программу под вашу команду</h2>
+      <h2>Подберём программу под&nbsp;вашу команду</h2>
       <p>Расскажите, кого и чему нужно научить или что проверить. Предложим формат, сроки и стоимость.</p>
     </div>
     <button class="btn btn-primary" type="button" onclick="stOpen('req-modal')">Оставить заявку</button>

@@ -195,6 +195,65 @@ body.modal-open .srv-detail{opacity:0 !important;visibility:hidden !important}
 .fmt-chips svg .ac{stroke:var(--signal);transition:stroke .15s}
 .fmt-chips button:hover{background:var(--ink);border-color:var(--ink);color:#fff}
 .fmt-chips button:hover svg,.fmt-chips button:hover svg .ac{stroke:#fff}
+/* «Продукты iiko»: список модулей слева, содержимое выбранного справа */
+.px{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.px-list{display:flex;flex-direction:column;gap:10px;position:sticky;top:104px}
+.px-item{display:flex;align-items:center;gap:14px;width:100%;padding:10px 16px 10px 10px;background:#fff;border:1px solid #B8C6D4;border-radius:14px;font-family:inherit;text-align:left;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .15s}
+.px-item:hover{border-color:var(--ink);transform:translateX(3px)}
+.px-item img{width:56px;height:46px;flex:none;object-fit:cover;border-radius:8px}
+.px-name{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.px-name b{font-size:15px;font-weight:700}
+.px-name small{font-size:13px;color:var(--ink-soft)}
+.px-num{font-family:'Unbounded',sans-serif;font-size:15px;font-weight:600;color:#B8C6D4}
+.px-item.on{background:var(--ink);border-color:var(--ink);color:#fff;transform:none}
+.px-item.on .px-name small{color:rgba(255,255,255,.7)}
+.px-item.on .px-num{color:var(--signal)}
+.px-panel{background:#fff;border:1px solid #B8C6D4;border-radius:20px;overflow:hidden}
+.px-panel.px-anim{animation:pxIn .4s cubic-bezier(.2,.7,.3,1)}
+@keyframes pxIn{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
+.px-head{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.px-media{background:#F5F7FA;padding:16px;display:flex}
+.px-head .px-photo{flex:1}
+.px-head .px-photo img{height:100%;min-height:260px;aspect-ratio:auto}
+.px-photo{position:relative}
+.px-photo img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:14px}
+.px-badge{position:absolute;left:12px;top:12px;background:var(--signal);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.04em;padding:6px 12px;border-radius:999px}
+.px-g{display:grid;grid-template-columns:272px minmax(0,1fr);gap:32px;align-items:start;padding:22px 0;border-top:1px dashed var(--line)}
+.px-g figure{margin:0;order:-1}
+.px-g img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+.px-g figcaption{font-size:12.5px;line-height:1.4;color:var(--ink-soft);margin-top:6px}
+.px-body{padding:28px 30px 30px}
+.px-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.px-tag{display:inline-block;white-space:nowrap;background:#FCEBE6;color:var(--signal);font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.px-ctrl{display:flex;align-items:center;gap:8px;flex:none;white-space:nowrap}
+.px-count{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink-soft);margin-right:4px}
+.px-count b{color:var(--ink);font-size:15px}
+.px-arr{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:16px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.px-arr:hover{border-color:var(--ink)}
+.px-arr-dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.px-arr-dark:hover{background:var(--signal);border-color:var(--signal)}
+.px-title{font-size:clamp(24px,2.4vw,30px);margin-bottom:10px}
+.px-lead{font-size:17px;font-weight:600;color:var(--signal);line-height:1.45;margin-bottom:12px}
+.px-intro{color:var(--ink-soft);font-size:15.5px;line-height:1.6;margin-bottom:8px}
+.px-groups{padding:4px 30px 8px}
+.px-groups h4{font-size:15px;margin:0 0 8px}
+.px-groups ul{list-style:none;margin:0;padding:0}
+.px-groups li{position:relative;padding:4px 0 4px 26px;font-size:15px;line-height:1.5;color:var(--ink-soft)}
+.px-groups li:before{content:"✓";position:absolute;left:0;top:4px;color:var(--signal);font-weight:800}
+.px-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+@media(max-width:1000px){.px-head{grid-template-columns:1fr}.px-head .px-photo img{height:auto;aspect-ratio:5/4}.px-g{grid-template-columns:220px minmax(0,1fr);gap:20px}}
+@media(max-width:900px){.px{grid-template-columns:1fr}.px-list{position:static;display:grid;grid-template-columns:1fr 1fr;gap:8px}.px-item:hover{transform:none}}
+@media(max-width:560px){.px-list{grid-template-columns:1fr}.px-body{padding:22px 18px 24px}.px-groups{padding:0 18px}.px-g{grid-template-columns:1fr}}
+/* увеличение картинок в панели «Продукты iiko» */
+.px-g img.zm{cursor:zoom-in;transition:transform .2s,box-shadow .2s}
+.px-g img.zm:hover{transform:scale(1.02);box-shadow:0 8px 22px rgba(25,28,30,.16)}
+.px-zoom{position:fixed;inset:0;z-index:200;background:rgba(25,28,30,.82);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.px-zoom.open{display:flex}
+.px-zoom figure{margin:0;max-width:min(1000px,94vw);text-align:center}
+.px-zoom img{display:block;max-width:100%;max-height:82vh;width:auto;height:auto;margin:0 auto;border-radius:12px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.4);image-rendering:auto}
+.px-zoom figcaption{color:#fff;font-size:14.5px;margin-top:12px}
+.px-zoom-x{position:absolute;top:16px;right:18px;width:42px;height:42px;border-radius:50%;border:none;background:#fff;color:var(--ink);font-size:18px;cursor:pointer}
+.px-zoom-x:hover{background:var(--signal);color:#fff}
 /* Подвал сайта */
 .site-foot{padding:56px 0 40px;border-top:1px solid var(--line);background:#fff;font-size:14px;color:var(--ink-soft)}
 .foot-grid{display:grid;grid-template-columns:1fr 1.6fr 1.1fr 1fr;gap:32px}
@@ -378,123 +437,96 @@ body.modal-open .srv-detail{opacity:0 !important;visibility:hidden !important}
 
 <section class="hero">
   <div class="wrap">
-    <h1>Продукты <span class="accent">iiko</span> для вашего заведения</h1>
+    <h1>Продукты <span class="accent">iiko</span> для&nbsp;вашего заведения</h1>
     <p>Касса, склад, доставка, лояльность и отчёты — девять модулей, которые работают как одна система. Подключаем только те, что нужны именно вам.</p>
     <nav class="fmt-chips" aria-label="Модули iiko">
-      <button type="button" onclick="stOpen('mod-iikofront')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="11" rx="1.500"/><path d="M9 14l-1 4h8l-1-4M6 21h12"/><path class="ac" d="M8 7h5M8 10h8"/></svg>iikoFront</button>
-      <button type="button" onclick="stOpen('mod-iikooffice')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path class="ac" d="M8 16v-4M12 16V8M16 16v-6"/></svg>iikoOffice</button>
-      <button type="button" onclick="stOpen('mod-iikodelivery')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="17.500" cy="17.500" r="2.500"/><path d="M9 17.500h6M15 17.500l-2-7h-3M17.500 15l-2-6.500H13"/><path class="ac" d="M3 7h6v4H3z"/></svg>iikoDelivery</button>
-      <button type="button" onclick="stOpen('mod-iikocard')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="2"/><path d="M3 10h18"/><path class="ac" d="M7 14.500h4"/></svg>iikoCard</button>
-      <button type="button" onclick="stOpen('mod-iikochain')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L9.500 5.500V9h5V5.500zM6 14l-2.500 2.500V20h5v-3.500zM18 14l-2.500 2.500V20h5v-3.500z"/><path class="ac" d="M12 9v2.500M6 14v-2.500h12V14"/></svg>iikoChain</button>
-      <button type="button" onclick="stOpen('mod-iikosouschef')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14a4 4 0 0 1-.500-7.900A5 5 0 0 1 16 5.200a4 4 0 0 1 1 8.800V20H7z"/><path class="ac" d="M7 17h10"/></svg>iikoSousChef</button>
-      <button type="button" onclick="stOpen('mod-iikowaiter')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.500" y="2.500" width="11" height="19" rx="2"/><path d="M10.500 18.500h3"/><path class="ac" d="M9.500 7h5M9.500 10h5M9.500 13h3"/></svg>iikoWaiter</button>
-      <button type="button" onclick="stOpen('mod-iikodashboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 17a8.500 8.500 0 0 1 17 0M3.500 17h17"/><path class="ac" d="M12 17l4-5.500"/><circle class="ac" cx="12" cy="17" r="1"/></svg>iikoDashboard</button>
-      <button type="button" onclick="stOpen('mod-iikoweb')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8.500h18"/><path class="ac" d="M6 6.300h.01M8.500 6.300h.01M7 13h10M7 16h6"/></svg>iikoWeb</button>
+      <button type="button" onclick="pxShow('iikofront')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="11" rx="1.500"/><path d="M9 14l-1 4h8l-1-4M6 21h12"/><path class="ac" d="M8 7h5M8 10h8"/></svg>iikoFront</button>
+      <button type="button" onclick="pxShow('iikooffice')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path class="ac" d="M8 16v-4M12 16V8M16 16v-6"/></svg>iikoOffice</button>
+      <button type="button" onclick="pxShow('iikodelivery')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="17.500" cy="17.500" r="2.500"/><path d="M9 17.500h6M15 17.500l-2-7h-3M17.500 15l-2-6.500H13"/><path class="ac" d="M3 7h6v4H3z"/></svg>iikoDelivery</button>
+      <button type="button" onclick="pxShow('iikocard')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="2"/><path d="M3 10h18"/><path class="ac" d="M7 14.500h4"/></svg>iikoCard</button>
+      <button type="button" onclick="pxShow('iikochain')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L9.500 5.500V9h5V5.500zM6 14l-2.500 2.500V20h5v-3.500zM18 14l-2.500 2.500V20h5v-3.500z"/><path class="ac" d="M12 9v2.500M6 14v-2.500h12V14"/></svg>iikoChain</button>
+      <button type="button" onclick="pxShow('iikosouschef')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14a4 4 0 0 1-.500-7.900A5 5 0 0 1 16 5.200a4 4 0 0 1 1 8.800V20H7z"/><path class="ac" d="M7 17h10"/></svg>iikoSousChef</button>
+      <button type="button" onclick="pxShow('iikowaiter')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.500" y="2.500" width="11" height="19" rx="2"/><path d="M10.500 18.500h3"/><path class="ac" d="M9.500 7h5M9.500 10h5M9.500 13h3"/></svg>iikoWaiter</button>
+      <button type="button" onclick="pxShow('iikodashboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 17a8.500 8.500 0 0 1 17 0M3.500 17h17"/><path class="ac" d="M12 17l4-5.500"/><circle class="ac" cx="12" cy="17" r="1"/></svg>iikoDashboard</button>
+      <button type="button" onclick="pxShow('iikoweb')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8.500h18"/><path class="ac" d="M6 6.300h.01M8.500 6.300h.01M7 13h10M7 16h6"/></svg>iikoWeb</button>
     </nav>
   </div>
 </section>
 
 <section id="iiko" class="services-tint">
   <div class="wrap">
-    <div class="srv-grid">
-      <div class="srv srv-photo bg-iikofront">
-        <span class="tag">iikoFront</span>
-        <h3>Касса и зал</h3>
-        <button class="srv-more" type="button" onclick="stOpen('mod-iikofront')">Подробнее →</button>
-        <div class="srv-detail">
-          <span class="tag">iikoFront</span>
-          <h3>Касса и зал</h3>
-          <p>Рабочее место кассира и официанта: приём заказов, схема столов, оплаты любыми способами, работа даже при обрыве интернета.</p>
-          <button class="srv-more" type="button" onclick="stOpen('mod-iikofront')">Подробнее →</button>
-        </div>
+    <div class="px">
+      <div class="px-list" role="tablist" aria-label="Модули iiko">
+        <button class="px-item on" type="button" data-k="iikofront" data-desc="Рабочее место кассира и официанта: приём заказов, схема столов, оплаты любыми способами, работа даже при обрыве интернета." role="tab" aria-selected="true">
+          <img src="img/iikofront-card.jpg" alt="" loading="lazy">
+          <span class="px-name"><b>iikoFront</b><small>Касса и&nbsp;зал</small></span>
+          <span class="px-num">01</span>
+        </button>
+        <button class="px-item" type="button" data-k="iikooffice" data-desc="Бэк-офис заведения: складской учёт, техкарты, себестоимость, инвентаризации и отчёты о прибыли в реальном времени." role="tab" aria-selected="false">
+          <img src="img/iikooffice-card.jpg" alt="" loading="lazy">
+          <span class="px-name"><b>iikoOffice</b><small>Склад и&nbsp;учёт</small></span>
+          <span class="px-num">02</span>
+        </button>
+        <button class="px-item" type="button" data-k="iikodelivery" data-desc="Приём заказов с сайта, по телефону и из агрегаторов, распределение по курьерам и контроль времени доставки." role="tab" aria-selected="false">
+          <img src="img/iikodelivery-card.jpg" alt="" loading="lazy">
+          <span class="px-name"><b>iikoDelivery</b><small>Доставка</small></span>
+          <span class="px-num">03</span>
+        </button>
+        <button class="px-item" type="button" data-k="iikocard" data-desc="Бонусные программы, акции, скидки и гостевая база — чтобы гости возвращались чаще и оставляли больше." role="tab" aria-selected="false">
+          <img src="img/iikocard-card.jpg" alt="" loading="lazy">
+          <span class="px-name"><b>iikoCard</b><small>Лояльность гостей</small></span>
+          <span class="px-num">04</span>
+        </button>
+        <button class="px-item" type="button" data-k="iikochain" data-desc="Централизованное меню, цены, закупки и аналитика по всем точкам сети из одного офиса." role="tab" aria-selected="false">
+          <img src="img/iikochain-card.jpg" alt="" loading="lazy">
+          <span class="px-name"><b>iikoChain</b><small>Управление сетью</small></span>
+          <span class="px-num">05</span>
+        </button>
+        <button class="px-item" type="button" data-k="iikosouschef" data-desc="Заказы уходят на кухню без бумаги: повара видят очередь и время приготовления, зал — готовность блюд." role="tab" aria-selected="false">
+          <img src="img/iikosouschef-card.jpg" alt="" loading="lazy">
+          <span class="px-name"><b>iikoSousChef</b><small>Экран кухни</small></span>
+          <span class="px-num">06</span>
+        </button>
+        <button class="px-item" type="button" data-k="iikowaiter" data-desc="Официант принимает заказ у столика со смартфона: блюда сразу уходят на кухню, видны стоп-лист и готовность, рассчитать гостя можно не отходя от стола." role="tab" aria-selected="false">
+          <img src="img/iikowaiter-card.jpg" alt="" loading="lazy">
+          <span class="px-name"><b>iikoWaiter</b><small>Мобильный официант</small></span>
+          <span class="px-num">07</span>
+        </button>
+        <button class="px-item" type="button" data-k="iikodashboard" data-desc="Приложение для руководителя: выручка, средний чек, гости и себестоимость онлайн, сравнение периодов, рейтинги блюд и сотрудников, уведомления о выполнении плана." role="tab" aria-selected="false">
+          <img src="img/iikodashboard-card.jpg" alt="" loading="lazy">
+          <span class="px-name"><b>iikoDashboard</b><small>Показатели в&nbsp;телефоне</small></span>
+          <span class="px-num">08</span>
+        </button>
+        <button class="px-item" type="button" data-k="iikoweb" data-desc="Управление заведением из любой точки: настройки, отчёты, склад и персонал открываются с компьютера, планшета или смартфона без установки программ." role="tab" aria-selected="false">
+          <img src="img/iikoweb-card.jpg" alt="" loading="lazy">
+          <span class="px-name"><b>iikoWeb</b><small>Офис в&nbsp;браузере</small></span>
+          <span class="px-num">09</span>
+        </button>
       </div>
-      <div class="srv srv-photo bg-iikooffice">
-        <span class="tag">iikoOffice</span>
-        <h3>Склад и учёт</h3>
-        <button class="srv-more" type="button" onclick="stOpen('mod-iikooffice')">Подробнее →</button>
-        <div class="srv-detail">
-          <span class="tag">iikoOffice</span>
-          <h3>Склад и учёт</h3>
-          <p>Бэк-офис заведения: складской учёт, техкарты, себестоимость, инвентаризации и отчёты о прибыли в реальном времени.</p>
-          <button class="srv-more" type="button" onclick="stOpen('mod-iikooffice')">Подробнее →</button>
+      <article class="px-panel" id="px-panel" aria-live="polite">
+        <div class="px-head">
+        <div class="px-media">
+          <div class="px-photo"><img id="px-photo" src="img/iikofront-card.jpg" alt=""></div>
         </div>
-      </div>
-      <div class="srv srv-photo bg-iikodelivery">
-        <span class="tag">iikoDelivery</span>
-        <h3>Доставка</h3>
-        <button class="srv-more" type="button" onclick="stOpen('mod-iikodelivery')">Подробнее →</button>
-        <div class="srv-detail">
-          <span class="tag">iikoDelivery</span>
-          <h3>Доставка</h3>
-          <p>Приём заказов с сайта, по телефону и из агрегаторов, распределение по курьерам и контроль времени доставки.</p>
-          <button class="srv-more" type="button" onclick="stOpen('mod-iikodelivery')">Подробнее →</button>
+        <div class="px-body">
+          <div class="px-top">
+            <span class="px-tag" id="px-tag">iikoFront</span>
+            <div class="px-ctrl"><span class="px-count"><b id="px-cur">01</b> / 09</span><button type="button" class="px-arr" id="px-prev" aria-label="Предыдущий модуль">&#8592;</button><button type="button" class="px-arr px-arr-dark" id="px-next" aria-label="Следующий модуль">&#8594;</button></div>
+          </div>
+          <h2 class="px-title" id="px-title">Касса и&nbsp;зал</h2>
+          <p class="px-lead" id="px-lead">Рабочее место кассира и официанта: приём заказов, схема столов, оплаты любыми способами, работа даже при обрыве интернета.</p>
+          <p class="px-intro" id="px-intro"></p>
+          <div class="px-acts">
+            <button class="btn btn-primary" type="button" onclick="stOpen('req-modal')">Консультация</button>
+            <button class="btn btn-ghost" type="button" id="px-more">Подробнее</button>
+          </div>
         </div>
-      </div>
-      <div class="srv srv-photo bg-iikocard">
-        <span class="tag">iikoCard</span>
-        <h3>Лояльность гостей</h3>
-        <button class="srv-more" type="button" onclick="stOpen('mod-iikocard')">Подробнее →</button>
-        <div class="srv-detail">
-          <span class="tag">iikoCard</span>
-          <h3>Лояльность гостей</h3>
-          <p>Бонусные программы, акции, скидки и гостевая база — чтобы гости возвращались чаще и оставляли больше.</p>
-          <button class="srv-more" type="button" onclick="stOpen('mod-iikocard')">Подробнее →</button>
         </div>
-      </div>
-      <div class="srv srv-photo bg-iikochain">
-        <span class="tag">iikoChain</span>
-        <h3>Управление сетью</h3>
-        <button class="srv-more" type="button" onclick="stOpen('mod-iikochain')">Подробнее →</button>
-        <div class="srv-detail">
-          <span class="tag">iikoChain</span>
-          <h3>Управление сетью</h3>
-          <p>Централизованное меню, цены, закупки и аналитика по всем точкам сети из одного офиса.</p>
-          <button class="srv-more" type="button" onclick="stOpen('mod-iikochain')">Подробнее →</button>
-        </div>
-      </div>
-      <div class="srv srv-photo bg-iikosouschef">
-        <span class="tag">iikoSousChef</span>
-        <h3>Экран кухни</h3>
-        <button class="srv-more" type="button" onclick="stOpen('mod-iikosouschef')">Подробнее →</button>
-        <div class="srv-detail">
-          <span class="tag">iikoSousChef</span>
-          <h3>Экран кухни</h3>
-          <p>Заказы уходят на кухню без бумаги: повара видят очередь и время приготовления, зал — готовность блюд.</p>
-          <button class="srv-more" type="button" onclick="stOpen('mod-iikosouschef')">Подробнее →</button>
-        </div>
-      </div>
-      <div class="srv srv-photo bg-iikowaiter">
-        <span class="tag">iikoWaiter</span>
-        <h3>Мобильный официант</h3>
-        <button class="srv-more" type="button" onclick="stOpen('mod-iikowaiter')">Подробнее →</button>
-        <div class="srv-detail">
-          <span class="tag">iikoWaiter</span>
-          <h3>Мобильный официант</h3>
-          <p>Официант принимает заказ у столика со смартфона: блюда сразу уходят на кухню, видны стоп-лист и готовность, рассчитать гостя можно не отходя от стола.</p>
-          <button class="srv-more" type="button" onclick="stOpen('mod-iikowaiter')">Подробнее →</button>
-        </div>
-      </div>
-      <div class="srv srv-photo bg-iikodashboard">
-        <span class="tag">iikoDashboard</span>
-        <h3>Показатели в телефоне</h3>
-        <button class="srv-more" type="button" onclick="stOpen('mod-iikodashboard')">Подробнее →</button>
-        <div class="srv-detail">
-          <span class="tag">iikoDashboard</span>
-          <h3>Показатели в телефоне</h3>
-          <p>Приложение для руководителя: выручка, средний чек, гости и себестоимость онлайн, сравнение периодов, рейтинги блюд и сотрудников, уведомления о выполнении плана.</p>
-          <button class="srv-more" type="button" onclick="stOpen('mod-iikodashboard')">Подробнее →</button>
-        </div>
-      </div>
-      <div class="srv srv-photo bg-iikoweb">
-        <span class="tag">iikoWeb</span>
-        <h3>Офис в браузере</h3>
-        <button class="srv-more" type="button" onclick="stOpen('mod-iikoweb')">Подробнее →</button>
-        <div class="srv-detail">
-          <span class="tag">iikoWeb</span>
-          <h3>Офис в браузере</h3>
-          <p>Управление заведением из любой точки: настройки, отчёты, склад и персонал открываются с компьютера, планшета или смартфона без установки программ.</p>
-          <button class="srv-more" type="button" onclick="stOpen('mod-iikoweb')">Подробнее →</button>
-        </div>
+        <div class="px-groups" id="px-groups"></div>
+      </article>
+      <div class="px-zoom" id="px-zoom" role="dialog" aria-modal="true" aria-label="Картинка крупно">
+        <button class="px-zoom-x" type="button" aria-label="Закрыть">&#10005;</button>
+        <figure><img id="px-zoom-img" src="" alt=""><figcaption id="px-zoom-cap"></figcaption></figure>
       </div>
     </div>
   </div>
@@ -508,11 +540,11 @@ body.modal-open .srv-detail{opacity:0 !important;visibility:hidden !important}
   <div class="cb-card cb-wide cb-split" role="dialog" aria-modal="true" aria-labelledby="mod-iikofront-title">
     <button class="cb-close" type="button" aria-label="Закрыть" onclick="stClose('mod-iikofront')">&#10005;</button>
     <span class="tag">iikoFront</span>
-    <h3 id="mod-iikofront-title">Касса и зал</h3>
+    <h3 id="mod-iikofront-title">Касса и&nbsp;зал</h3>
     <p>iikoFront — программа на кассовом терминале, с которой каждый день работают кассир, официант и бармен. Через неё принимают заказы, отправляют их на кухню, рассчитывают гостей и закрывают смену. Всё, что происходит в зале, сразу попадает в учёт: по техкартам списываются продукты, а отчёты в iikoOffice обновляются в тот же момент.</p>
     <div class="mod-body">
     <div class="mod-text">
-    <h4>Заказы и зал</h4>
+    <h4>Заказы и&nbsp;зал</h4>
     <ul>
       <li>Схема залов со столами: видно, какие заняты, сколько сидит гостей и кто обслуживает.</li>
       <li>Заказ ведётся по гостям — блюда можно переносить между гостями и столами, делить и объединять счета.</li>
@@ -526,13 +558,13 @@ body.modal-open .srv-detail{opacity:0 !important;visibility:hidden !important}
       <li>Один счёт можно оплатить несколькими способами или разделить между гостями.</li>
       <li>Пречек для гостя, чек на электронную почту или в SMS.</li>
     </ul>
-    <h4>Касса и закон</h4>
+    <h4>Касса и&nbsp;закон</h4>
     <ul>
       <li>Работа с фискальным регистратором и ОФД по 54-ФЗ.</li>
       <li>ЕГАИС для продажи алкоголя и маркировка «Честный знак».</li>
       <li>Открытие и закрытие смены с отчётами, внесение и изъятие наличных.</li>
     </ul>
-    <h4>Надёжность и контроль</h4>
+    <h4>Надёжность и&nbsp;контроль</h4>
     <ul>
       <li>При обрыве интернета касса продолжает работать, данные подтягиваются после восстановления связи.</li>
       <li>Вход сотрудников по PIN-коду или карте, права доступа на скидки, отмены и удаления.</li>
@@ -541,11 +573,11 @@ body.modal-open .srv-detail{opacity:0 !important;visibility:hidden !important}
     </div>
     <div class="mod-pics">
       <figure>
-        <img src="img/iikofront-orders.jpg" alt="iikoFront: экран заказов" loading="lazy">
+        <img class="zm" src="img/iikofront-orders.jpg" alt="iikoFront: экран заказов" loading="lazy">
         <figcaption>Открытые заказы по столам и официантам на одном экране</figcaption>
       </figure>
       <figure>
-        <img src="img/iikofront-payment.jpg" alt="iikoFront: окно оплаты заказа" loading="lazy">
+        <img class="zm" src="img/iikofront-payment.jpg" alt="iikoFront: окно оплаты заказа" loading="lazy">
         <figcaption>Оплата: наличные, карта или несколько способов в одном счёте</figcaption>
       </figure>
       <figure>
@@ -561,23 +593,23 @@ body.modal-open .srv-detail{opacity:0 !important;visibility:hidden !important}
   <div class="cb-card cb-wide cb-split" role="dialog" aria-modal="true" aria-labelledby="mod-iikooffice-title">
     <button class="cb-close" type="button" aria-label="Закрыть" onclick="stClose('mod-iikooffice')">&#10005;</button>
     <span class="tag">iikoOffice</span>
-    <h3 id="mod-iikooffice-title">Склад и учёт</h3>
+    <h3 id="mod-iikooffice-title">Склад и&nbsp;учёт</h3>
     <p>iikoOffice — бэк-офис заведения, в котором работают управляющий, бухгалтер и калькулятор. Здесь заводят меню и техкарты, принимают товар, считают себестоимость и смотрят, сколько заведение заработало. Касса и склад связаны: каждая продажа на iikoFront сразу списывает продукты по техкарте, поэтому остатки и прибыль всегда актуальны.</p>
     <div class="mod-body">
     <div class="mod-text">
-    <h4>Меню и техкарты</h4>
+    <h4>Меню и&nbsp;техкарты</h4>
     <ul>
       <li>Технологические карты с нормами закладки — себестоимость каждого блюда считается автоматически.</li>
       <li>Единые справочники продуктов, полуфабрикатов и поставщиков.</li>
       <li>Меню и цены задаются здесь и применяются на всех кассах.</li>
     </ul>
-    <h4>Склад и закупки</h4>
+    <h4>Склад и&nbsp;закупки</h4>
     <ul>
       <li>Приходы, перемещения, списания и возвраты — весь оборот продуктов в документах.</li>
       <li>Заявки поставщикам, в том числе автоматические по минимальным остаткам.</li>
       <li>Инвентаризации с фиксацией расхождений и контроль недостач.</li>
     </ul>
-    <h4>Деньги и отчёты</h4>
+    <h4>Деньги и&nbsp;отчёты</h4>
     <ul>
       <li>Отчёт о прибылях и убытках, баланс, движение денег по дням и сменам.</li>
       <li>Продажи по блюдам, категориям, официантам и времени суток.</li>
@@ -591,11 +623,11 @@ body.modal-open .srv-detail{opacity:0 !important;visibility:hidden !important}
     </div>
     <div class="mod-pics">
       <figure>
-        <img src="img/iikooffice-techcard.jpg" alt="iikoOffice: технологическая карта блюда" loading="lazy">
+        <img class="zm" src="img/iikooffice-techcard.jpg" alt="iikoOffice: технологическая карта блюда" loading="lazy">
         <figcaption>Техкарта блюда: состав, себестоимость, отдельные карты для размеров</figcaption>
       </figure>
       <figure>
-        <img src="img/iikooffice-pricelist.jpg" alt="iikoOffice: прайс-лист поставщика" loading="lazy">
+        <img class="zm" src="img/iikooffice-pricelist.jpg" alt="iikoOffice: прайс-лист поставщика" loading="lazy">
         <figcaption>Прайс-листы поставщиков и контроль цен в накладных</figcaption>
       </figure>
       <figure>
@@ -627,7 +659,7 @@ body.modal-open .srv-detail{opacity:0 !important;visibility:hidden !important}
       <li>Курьер на карте в реальном времени, отметка о передаче заказа у двери.</li>
       <li>Зоны доставки с разной стоимостью и временем.</li>
     </ul>
-    <h4>Контроль и аналитика</h4>
+    <h4>Контроль и&nbsp;аналитика</h4>
     <ul>
       <li>Время приготовления и доставки по каждому заказу, среднее опоздание.</li>
       <li>Сколько заказов пришло с сайта, из приложения и от агрегаторов, средний чек по каналам.</li>
@@ -636,7 +668,7 @@ body.modal-open .srv-detail{opacity:0 !important;visibility:hidden !important}
     </div>
     <div class="mod-pics">
       <figure>
-        <img src="img/iikodelivery-orders.jpg" alt="iikoDelivery: список доставок" loading="lazy">
+        <img class="zm" src="img/iikodelivery-orders.jpg" alt="iikoDelivery: список доставок" loading="lazy">
         <figcaption>Список доставок: статусы, суммы, адреса и операторы</figcaption>
       </figure>
       <figure>
@@ -660,14 +692,14 @@ body.modal-open .srv-detail{opacity:0 !important;visibility:hidden !important}
     <p>iikoCard — конструктор программ лояльности, встроенный в iiko. Он собирает базу гостей, начисляет бонусы и скидки прямо на кассе и помогает возвращать тех, кто давно не заходил. Отдельное приложение гостю не обязательно: достаточно номера телефона.</p>
     <div class="mod-body">
     <div class="mod-text">
-    <h4>Бонусы и скидки</h4>
+    <h4>Бонусы и&nbsp;скидки</h4>
     <ul>
       <li>Гость регистрируется по номеру телефона, у него свой счёт, где копятся бонусы.</li>
       <li>Начисление с заказа, с отдельных блюд или категорий; алкоголь можно исключить.</li>
       <li>Приветственные бонусы за регистрацию или первый заказ, скидки по расписанию и дням недели.</li>
       <li>Подарочные и депозитные карты.</li>
     </ul>
-    <h4>Акции и общение с гостями</h4>
+    <h4>Акции и&nbsp;общение с&nbsp;гостями</h4>
     <ul>
       <li>Поздравления с днём рождения и персональные предложения.</li>
       <li>Сегменты базы по частоте визитов, среднему чеку и предпочтениям, RFM-анализ.</li>
@@ -681,7 +713,7 @@ body.modal-open .srv-detail{opacity:0 !important;visibility:hidden !important}
     </div>
     <div class="mod-pics">
       <figure>
-        <img src="img/iikocard-stats.jpg" alt="iikoCard: статистика посещаемости" loading="lazy">
+        <img class="zm" src="img/iikocard-stats.jpg" alt="iikoCard: статистика посещаемости" loading="lazy">
         <figcaption>Статистика гостей: визиты, средний чек, категории</figcaption>
       </figure>
       <figure>
@@ -711,7 +743,7 @@ body.modal-open .srv-detail{opacity:0 !important;visibility:hidden !important}
       <li>Единая база сотрудников и гостей.</li>
       <li>Изменения доходят до касс всех точек без ручного переноса.</li>
     </ul>
-    <h4>Закупки и производство</h4>
+    <h4>Закупки и&nbsp;производство</h4>
     <ul>
       <li>Заявки из ресторанов сводятся в общий заказ поставщику.</li>
       <li>Задания для собственного производства или фабрики-кухни, расчёт потребности в продуктах.</li>
@@ -726,11 +758,11 @@ body.modal-open .srv-detail{opacity:0 !important;visibility:hidden !important}
     </div>
     <div class="mod-pics">
       <figure>
-        <img src="img/iikochain-sync.jpg" alt="iikoChain: монитор синхронизации" loading="lazy">
+        <img class="zm" src="img/iikochain-sync.jpg" alt="iikoChain: монитор синхронизации" loading="lazy">
         <figcaption>Монитор синхронизации: обмен данными между точками сети</figcaption>
       </figure>
       <figure>
-        <img src="img/iikochain-pricelist.jpg" alt="iikoChain: прайс-лист поставщика" loading="lazy">
+        <img class="zm" src="img/iikochain-pricelist.jpg" alt="iikoChain: прайс-лист поставщика" loading="lazy">
         <figcaption>Единые прайс-листы поставщиков для всей сети</figcaption>
       </figure>
       <figure>
@@ -779,7 +811,7 @@ body.modal-open .srv-detail{opacity:0 !important;visibility:hidden !important}
         <figcaption>Повар отмечает готовность блюда одним касанием</figcaption>
       </figure>
       <figure>
-        <img src="img/iikosouschef-order.jpg" alt="iikoSousChef: заказ из агрегатора" loading="lazy">
+        <img class="zm" src="img/iikosouschef-order.jpg" alt="iikoSousChef: заказ из агрегатора" loading="lazy">
         <figcaption>Заказ из агрегатора доставки сразу на кухонном экране</figcaption>
       </figure>
     </div>
@@ -801,7 +833,7 @@ body.modal-open .srv-detail{opacity:0 !important;visibility:hidden !important}
       <li>Быстрый поиск по меню, модификаторы и размеры, курсы подачи, стоп-лист.</li>
       <li>Комментарии для кухни и уведомление официанту, когда блюдо готово.</li>
     </ul>
-    <h4>Расчёт у столика</h4>
+    <h4>Расчёт у&nbsp;столика</h4>
     <ul>
       <li>Печать пречека и оплата наличными, картой или по СБП прямо у стола.</li>
       <li>Чек гостю на электронную почту или в SMS.</li>
@@ -834,7 +866,7 @@ body.modal-open .srv-detail{opacity:0 !important;visibility:hidden !important}
   <div class="cb-card cb-wide cb-split" role="dialog" aria-modal="true" aria-labelledby="mod-iikodashboard-title">
     <button class="cb-close" type="button" aria-label="Закрыть" onclick="stClose('mod-iikodashboard')">&#10005;</button>
     <span class="tag">iikoDashboard</span>
-    <h3 id="mod-iikodashboard-title">Показатели в телефоне</h3>
+    <h3 id="mod-iikodashboard-title">Показатели в&nbsp;телефоне</h3>
     <p>iikoDashboard — приложение для собственника и управляющего. Ключевые цифры заведения в телефоне в любой момент: выручка, гости, средний чек, себестоимость. Данные приходят из iikoOffice, поэтому совпадают с учётом до рубля.</p>
     <div class="mod-body">
     <div class="mod-text">
@@ -844,7 +876,7 @@ body.modal-open .srv-detail{opacity:0 !important;visibility:hidden !important}
       <li>Панель собирается под себя: выбираете, какие цифры видеть первыми.</li>
       <li>Сравнение с прошлым днём, месяцем, годом или любым периодом.</li>
     </ul>
-    <h4>Рейтинги и фильтры</h4>
+    <h4>Рейтинги и&nbsp;фильтры</h4>
     <ul>
       <li>Лучшие и худшие блюда, официанты, часы и дни.</li>
       <li>Фильтры по ресторану, залу, кассе, типу оплаты и сотруднику.</li>
@@ -878,7 +910,7 @@ body.modal-open .srv-detail{opacity:0 !important;visibility:hidden !important}
   <div class="cb-card cb-wide cb-split" role="dialog" aria-modal="true" aria-labelledby="mod-iikoweb-title">
     <button class="cb-close" type="button" aria-label="Закрыть" onclick="stClose('mod-iikoweb')">&#10005;</button>
     <span class="tag">iikoWeb</span>
-    <h3 id="mod-iikoweb-title">Офис в браузере</h3>
+    <h3 id="mod-iikoweb-title">Офис в&nbsp;браузере</h3>
     <p>iikoWeb — доступ к бэк-офису через браузер с любого устройства. Ничего не нужно устанавливать: управляющий открывает отчёты, настройки и склад с ноутбука дома, с планшета в зале или со смартфона в дороге. Работает для заведений в облаке iiko.</p>
     <div class="mod-body">
     <div class="mod-text">
@@ -902,15 +934,15 @@ body.modal-open .srv-detail{opacity:0 !important;visibility:hidden !important}
     </div>
     <div class="mod-pics">
       <figure>
-        <img src="img/iikoweb-stock.jpg" alt="iikoWeb: остатки на складе" loading="lazy">
+        <img class="zm" src="img/iikoweb-stock.jpg" alt="iikoWeb: остатки на складе" loading="lazy">
         <figcaption>Остатки на складе и рекомендации к заказу в браузере</figcaption>
       </figure>
       <figure>
-        <img src="img/iikoweb-scheme.jpg" alt="iikoWeb: редактор схемы зала" loading="lazy">
+        <img class="zm" src="img/iikoweb-scheme.jpg" alt="iikoWeb: редактор схемы зала" loading="lazy">
         <figcaption>Схема зала: настраивается в браузере, отображается на кассе</figcaption>
       </figure>
       <figure>
-        <img src="img/iikoweb-forecast.jpg" alt="iikoWeb: прогноз продаж" loading="lazy">
+        <img class="zm" src="img/iikoweb-forecast.jpg" alt="iikoWeb: прогноз продаж" loading="lazy">
         <figcaption>Прогноз продаж: план и факт по дням с учётом погоды</figcaption>
       </figure>
     </div>
@@ -922,7 +954,7 @@ body.modal-open .srv-detail{opacity:0 !important;visibility:hidden !important}
 <section class="cta">
   <div class="wrap inner">
     <div>
-      <h2>Соберём iiko под ваше заведение</h2>
+      <h2>Соберём iiko под&nbsp;ваше заведение</h2>
       <p>Подскажем, какие модули нужны именно вам, установим и настроим систему, обучим команду и возьмём заведение на сопровождение.</p>
     </div>
     <button class="btn btn-primary" type="button" onclick="stOpen('req-modal')">Оставить заявку</button>
@@ -1097,6 +1129,57 @@ function stPhoneMask(el){
 stPhoneMask(document.getElementById('cb-phone'));
 stPhoneMask(document.getElementById('req-phone'));
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.cb-overlay.open').forEach(function(m){m.classList.remove('open');});document.body.classList.remove('modal-open');}});
+</script>
+<script>
+/* «Продукты iiko»: переключение модулей; содержимое берётся из окон «Подробнее» */
+(function(){
+  var items=[].slice.call(document.querySelectorAll('.px-item'));if(!items.length)return;
+  var $=function(id){return document.getElementById(id);},cur=0,panel=$('px-panel');
+  function show(i,scroll){
+    cur=(i+items.length)%items.length;var it=items[cur],k=it.dataset.k,m=$('mod-'+k);
+    items.forEach(function(x,j){x.classList.toggle('on',j===cur);x.setAttribute('aria-selected',j===cur?'true':'false');});
+    var tag=m.querySelector('.tag').textContent;
+    $('px-photo').src='img/'+k+'-card.jpg';$('px-photo').alt=tag;
+    $('px-tag').textContent=tag;
+    $('px-cur').textContent=(cur<9?'0':'')+(cur+1);
+    $('px-title').textContent=m.querySelector('h3').textContent;
+    $('px-lead').textContent=it.dataset.desc;
+    $('px-intro').textContent=m.querySelector('.cb-card>p').textContent;
+    /* пункты по группам, рядом с каждой группой — своя картинка по порядку, как в окне */
+    var figs=m.querySelectorAll('.mod-pics figure'),html='';
+    m.querySelectorAll('.mod-text h4').forEach(function(h,j){
+      var ul=h.nextElementSibling;
+      html+='<div class="px-g"><div>'+h.outerHTML+(ul?ul.outerHTML:'')+'</div>'+(figs[j]?figs[j].outerHTML:'<span></span>')+'</div>';
+    });
+    $('px-groups').innerHTML=html;
+    $('px-more').onclick=function(){stOpen('mod-'+k);};
+    panel.classList.remove('px-anim');void panel.offsetWidth;panel.classList.add('px-anim');
+    if(scroll&&window.innerWidth<=900)panel.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  items.forEach(function(x,j){x.addEventListener('click',function(){show(j,true);});});
+  $('px-prev').addEventListener('click',function(){show(cur-1);});
+  $('px-next').addEventListener('click',function(){show(cur+1);});
+  show(0);panel.classList.remove('px-anim');
+  /* скриншоты программы (класс zm) открываются крупно по нажатию, фото — нет; закрыть — клик, крестик или Esc */
+  var z=$('px-zoom');
+  panel.addEventListener('click',function(e){
+    var im=e.target.closest('.px-g img.zm');if(!im)return;
+    var f=im.closest('figure'),cap=f&&f.querySelector('figcaption');
+    var w=im.naturalWidth||640;
+    $('px-zoom-img').src=im.src;$('px-zoom-img').alt=im.alt;
+    $('px-zoom-img').style.width=Math.min(w*1.6,1000)+'px';
+    $('px-zoom-cap').textContent=cap?cap.textContent:'';
+    z.classList.add('open');document.body.classList.add('modal-open');
+  });
+  function zClose(){z.classList.remove('open');document.body.classList.remove('modal-open');}
+  z.addEventListener('click',zClose);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&z.classList.contains('open'))zClose();});
+  /* кнопки вверху страницы: переключают модуль без прокрутки */
+  window.pxShow=function(k){
+    var j=items.findIndex(function(x){return x.dataset.k===k;});if(j<0)return;
+    show(j);
+  };
+})();
 </script>
 <script>
 /* Мобильное меню: собирается из пунктов шапки */

@@ -236,6 +236,75 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
 .services-tint{background:#E5EDF4}
 .services-tint .pf{border-color:#B8C6D4}
 .hero p{max-width:720px;margin-bottom:0}
+/* тарифы — карточки как на главной (#lic) */
+.lic-sec{background:#FBFAF6}
+.pick-kit{list-style:none;margin:16px 0 22px;display:grid;gap:6px}
+.pick-kit li{display:flex;gap:10px;align-items:baseline;font-size:15px;font-weight:600}
+.pick-kit li:before{content:"✓";color:var(--signal);font-weight:700}
+.pick-cta{display:inline-flex;align-items:center;gap:8px;background:var(--signal);color:#fff;border:0;border-radius:8px;padding:13px 20px;font:700 15px 'Manrope',sans-serif;cursor:pointer;transition:background .15s}
+.pick-cta:hover{background:var(--signal-dark)}
+.lic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:stretch}
+.lic-card{position:relative;display:flex;flex-direction:column;background:#F5F7FA;border:1px solid var(--line);border-radius:14px;padding:26px 24px 24px;min-width:0}
+.lic-tag{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--signal)}
+.lic-card h3{font-size:19px;margin:8px 0 16px;line-height:1.25;min-height:2.5em}
+.lic-price{display:flex;flex-direction:column;gap:2px;padding:14px 0;border-top:1px dashed #CCD3DA;border-bottom:1px dashed #CCD3DA}
+.lic-price b{font-family:'Unbounded',sans-serif;font-size:28px;font-weight:700;letter-spacing:-0.01em;color:var(--ink)}
+.lic-price span{font-size:13.5px;color:var(--ink-soft)}
+.lic-kit{margin:16px 0 22px;gap:8px}
+.lic-kit li{font-size:14px;font-weight:500;line-height:1.4}
+.lic-btn{margin-top:auto;justify-content:center;width:100%}
+.lic-btn-ghost{display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--signal);border:1.5px solid var(--signal);border-radius:8px;padding:11.5px 20px;font:700 15px 'Manrope',sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.lic-btn-ghost:hover{background:var(--signal);color:#fff}
+.lic-feat{background:#172153;border-color:#172153;color:#fff}
+.lic-feat h3,.lic-feat .lic-price b{color:#fff}
+.lic-feat .lic-price{border-color:#3A4677}
+.lic-feat .lic-price span{color:#B4BAD3}
+.lic-feat .lic-kit li{color:#fff}
+@media(min-width:1101px){.lic-grid{padding:16px 0}.lic-feat{margin:-18px -6px;padding:44px 30px 42px;box-shadow:0 22px 44px rgba(25,28,30,.22);z-index:1}.lic-feat .lic-price b{font-size:32px}.lic-feat h3{font-size:20px}}
+.lic-badge{position:absolute;top:-12px;right:18px;background:var(--signal);color:#fff;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px}
+@media(max-width:1100px){.lic-grid{grid-template-columns:1fr 1fr;gap:22px 18px}}
+@media(max-width:560px){.lic-grid{grid-template-columns:1fr}}
+.lic-grid-2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.lic-grid-2{grid-template-columns:1fr}}
+.lic-sec .cmp-note{margin-top:22px}
+.lic-rows li{justify-content:space-between;gap:14px}
+.lic-rows li span{flex:1}
+.lic-rows li b{font-family:'JetBrains Mono',monospace;font-size:13.5px;font-weight:700;white-space:nowrap;color:var(--ink)}
+.lic-rows li b a{color:var(--signal)}
+.lic-card .lic-rows+.lic-btn{margin-top:auto}
+/* плашки как «Из чего состоит» на страницах форматов, шапка и пункты разделены */
+.sv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sv-card{display:flex;flex-direction:column;background:#fff;border:1px solid #B8C6D4;border-radius:14px;overflow:hidden}
+.sv-top{position:relative;padding:26px 24px 22px}
+.sv-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;color:var(--signal);letter-spacing:.05em;margin-bottom:10px;text-transform:uppercase;padding-right:56px}
+.sv-top h3{font-size:19px;margin-bottom:10px;padding-right:56px}
+.sv-top p{color:var(--ink-soft);font-size:15px;line-height:1.55}
+.sv-card a:not(.srv-more){color:var(--signal)}
+.tag-ico{position:absolute;top:22px;right:22px;width:46px;height:46px;border-radius:10px;background:#FCEBE6;display:grid;place-items:center}
+.tag-ico svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tag-ico .ac{stroke:var(--signal)}
+.sv-list{margin:0;padding:18px 24px 22px;background:#F5F7FA;border-top:1px dashed #B8C6D4;flex:1}
+.sv-list li{font-size:15px;color:var(--ink-soft);padding:4px 0 4px 18px;position:relative;line-height:1.5}
+.sv-list li:before{content:"";position:absolute;left:0;top:12px;width:6px;height:6px;border-radius:50%;background:var(--signal)}
+@media(max-width:900px){.sv-grid{grid-template-columns:1fr}}
+.sv-sub{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);margin:0 0 4px}
+.sv-list ul+.sv-sub{margin-top:14px}
+.sv-list ul{list-style:none;margin:0;padding:0}
+.sv-list .srv-more{display:block;margin-top:12px;padding:0}
+.sv-top:last-child{flex:1}
+/* «Три системы»: шапки и блоки плашек выровнены по строкам, «Что настраиваем мы» — отдельный блок */
+.sv-grid-sys{grid-template-rows:auto auto auto}
+.sv-grid-sys .sv-card{display:grid;grid-row:span 3;grid-template-rows:subgrid;gap:0}
+.sv-grid-sys .sv-list{flex:none}
+.sv-ours{background:#FFF4F0;border-top:1px dashed #F2B8AC}
+.sv-ours .sv-sub{color:var(--signal)}
+@media(max-width:900px){.sv-grid-sys{grid-template-rows:none}.sv-grid-sys .sv-card{grid-row:auto;grid-template-rows:none}}
+/* «Что нужно, чтобы начать»: крупные номера */
+#start .sv-tag{font-family:'Unbounded',sans-serif;font-size:34px;font-weight:700;line-height:1;letter-spacing:0;margin-bottom:14px}
+.sv-top p.sv-more-p{margin-top:10px}
+/* «Сроки и штрафы»: плашка на самом красном из фирменных фонов */
+#deadlines .cmp-wrap{background:#FFF1EC;border-color:#F2B8AC}
+#deadlines .cmp th,#deadlines .cmp td{border-top-color:#F6CFC6}
 /* Подвал сайта */
 .site-foot{padding:56px 0 40px;border-top:1px solid var(--line);background:#fff;font-size:14px;color:var(--ink-soft)}
 .foot-grid{display:grid;grid-template-columns:1fr 1.6fr 1.1fr 1fr;gap:32px}
@@ -428,58 +497,73 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
   <div class="wrap">
     <h2 class="section-title">Три системы — одна касса</h2>
     <p class="section-lead">Каждая госсистема требует своего: ЕГАИС — отчёт по алкоголю, «Честный знак» — проверку кодов на кассе, «Меркурий» — гашение ветеринарных документов. В iiko всё это делается с той же кассы и склада, которыми вы уже пользуетесь.</p>
-    <div class="pf-grid">
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">ЕГАИС</span>
-          <h3>Алкоголь: от накладной до декларации</h3>
-          <p class="pf-lead">Что обязано делать заведение</p>
+    <div class="sv-grid sv-grid-sys">
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3h4v4l1.500 2.500V20a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1V9.500L10 7z"/><path class="ac" d="M8.500 13h7v4h-7z"/></svg></i>
+          <span class="sv-tag">ЕГАИС</span>
+          <h3>Алкоголь: от&nbsp;накладной до&nbsp;декларации</h3>
+        </div>
+        <div class="sv-list">
+          <p class="sv-sub">Что обязано делать заведение</p>
           <ul>
-            <li>Подтверждать накладные поставщика в ЕГАИС не позже следующего дня.</li>
-            <li>Отчитываться о каждой проданной порции крепкого алкоголя; коктейли и кухня списываются актом.</li>
-            <li>Держать остатки в ЕГАИС равными фактическим и сдавать декларацию за квартал.</li>
+          <li>Подтверждать накладные поставщика в ЕГАИС не позже следующего дня.</li>
+          <li>Отчитываться о каждой проданной порции крепкого алкоголя; коктейли и кухня списываются актом.</li>
+          <li>Держать остатки в ЕГАИС равными фактическим и сдавать декларацию за квартал.</li>
           </ul>
-          <p class="pf-lead">Что настраиваем мы</p>
+        </div>
+        <div class="sv-list sv-ours">
+          <p class="sv-sub">Что настраиваем мы</p>
           <ul>
-            <li>УТМ на кассе, обмен iiko с ЕГАИС, приёмка сканером.</li>
-            <li>Порционное списание и акты по коктейлям прямо с кассы.</li>
-            <li>Инвентаризация алкоголя и сверка остатков, подготовка декларации.</li>
+          <li>УТМ на кассе, обмен iiko с ЕГАИС, приёмка сканером.</li>
+          <li>Порционное списание и акты по коктейлям прямо с кассы.</li>
+          <li>Инвентаризация алкоголя и сверка остатков, подготовка декларации.</li>
           </ul>
         </div>
       </article>
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">Честный знак</span>
-          <h3>Маркировка без штрафов</h3>
-          <p class="pf-lead">Что обязано делать заведение</p>
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path class="ac" d="M8 8h3v3H8zM13 13h3v3h-3zM13 8h3M8 16h3"/></svg></i>
+          <span class="sv-tag">Честный знак</span>
+          <h3>Маркировка без&nbsp;штрафов</h3>
+        </div>
+        <div class="sv-list">
+          <p class="sv-sub">Что обязано делать заведение</p>
           <ul>
-            <li>Быть зарегистрированным в системе и принимать маркированный товар по электронным документам.</li>
-            <li>Проверять код на кассе перед продажей: просрочку и «чужие» коды продавать нельзя.</li>
-            <li>Выводить из оборота всё, что ушло в блюда, списано или испорчено.</li>
+          <li>Быть зарегистрированным в системе и принимать маркированный товар по электронным документам.</li>
+          <li>Проверять код на кассе перед продажей: просрочку и «чужие» коды продавать нельзя.</li>
+          <li>Выводить из оборота всё, что ушло в блюда, списано или испорчено.</li>
           </ul>
-          <p class="pf-lead">Что настраиваем мы</p>
+        </div>
+        <div class="sv-list sv-ours">
+          <p class="sv-sub">Что настраиваем мы</p>
           <ul>
-            <li>Регистрация в «Честном знаке» и подключение ЭДО.</li>
-            <li>Разрешительный режим на кассе iiko: касса сама блокирует запрещённую продажу.</li>
-            <li>Приёмка и списание маркированных товаров, контроль сроков годности.</li>
+          <li>Регистрация в «Честном знаке» и подключение ЭДО.</li>
+          <li>Разрешительный режим на кассе iiko: касса сама блокирует запрещённую продажу.</li>
+          <li>Приёмка и списание маркированных товаров, контроль сроков годности.</li>
           </ul>
         </div>
       </article>
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">Меркурий</span>
-          <h3>Мясо, рыба, молочка — с документами</h3>
-          <p class="pf-lead">Что обязано делать заведение</p>
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path class="ac" d="M9 14l2 2 4-4"/></svg></i>
+          <span class="sv-tag">Меркурий</span>
+          <h3>Мясо, рыба, молочка — с&nbsp;документами</h3>
+        </div>
+        <div class="sv-list">
+          <p class="sv-sub">Что обязано делать заведение</p>
           <ul>
-            <li>Гасить входящие ветеринарные сертификаты (ВСД) не позже одного рабочего дня.</li>
-            <li>Сверять ВСД с накладной и фактической поставкой: вес, производитель, срок годности.</li>
-            <li>На блюда для гостей ВСД оформлять не нужно.</li>
+          <li>Гасить входящие ветеринарные сертификаты (ВСД) не позже одного рабочего дня.</li>
+          <li>Сверять ВСД с накладной и фактической поставкой: вес, производитель, срок годности.</li>
+          <li>На блюда для гостей ВСД оформлять не нужно.</li>
           </ul>
-          <p class="pf-lead">Что настраиваем мы</p>
+        </div>
+        <div class="sv-list sv-ours">
+          <p class="sv-sub">Что настраиваем мы</p>
           <ul>
-            <li>Площадка в реестре и доступы сотрудников, минимум двум.</li>
-            <li>Гашение ВСД при приёмке в iiko, без отдельного кабинета.</li>
-            <li>Порядок в журнале продукции перед проверкой.</li>
+          <li>Площадка в реестре и доступы сотрудников, минимум двум.</li>
+          <li>Гашение ВСД при приёмке в iiko, без отдельного кабинета.</li>
+          <li>Порядок в журнале продукции перед проверкой.</li>
           </ul>
         </div>
       </article>
@@ -491,47 +575,54 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
   <div class="wrap">
     <h2 class="section-title">Что нужно, чтобы начать</h2>
     <p class="section-lead">Пять вещей, без которых ни одна из систем не заработает. Если чего-то нет — сделаем сами.</p>
-    <div class="pf-grid">
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">1</span>
+    <div class="sv-grid">
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19l1-4L16 5l3 3L9 18z"/><path class="ac" d="M14 7l3 3M4 21h16"/></svg></i>
+          <span class="sv-tag">1</span>
           <h3>Электронная подпись</h3>
           <p>Усиленная квалифицированная подпись (УКЭП) на организацию. Для ЕГАИС — отдельная, с настройкой транспортного модуля.</p>
         </div>
       </article>
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">2</span>
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3.500" width="8" height="11" rx="1"/><rect x="13" y="9.500" width="8" height="11" rx="1"/><path class="ac" d="M11 7h4.500M14 5.500L15.500 7 14 8.500M13 17H8.500M10 15.500L8.500 17l1.500 1.500"/></svg></i>
+          <span class="sv-tag">2</span>
           <h3>Электронный документооборот</h3>
           <p>Договор с оператором ЭДО: без него не принять маркированный товар и не зарегистрироваться в «Честном знаке».</p>
         </div>
       </article>
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">3</span>
-          <h3>2D-сканер и касса с ФН</h3>
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M17 6v12M20 6v12"/><path class="ac" d="M2 12h20"/></svg></i>
+          <span class="sv-tag">3</span>
+          <h3>2D-сканер и&nbsp;касса с&nbsp;ФН</h3>
           <p>Сканер читает акцизные марки и коды Data Matrix. Фискальный накопитель и прошивка кассы должны поддерживать маркировку.</p>
         </div>
       </article>
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">4</span>
-          <h3>Доступы в кабинеты</h3>
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/><circle class="ac" cx="8" cy="15" r="1.500"/></svg></i>
+          <span class="sv-tag">4</span>
+          <h3>Доступы в&nbsp;кабинеты</h3>
           <p>Регистрация в ЕГАИС, «Честном знаке» и «Меркурии», права для сотрудников, которые принимают товар.</p>
         </div>
       </article>
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">5</span>
-          <h3>Правильная номенклатура в iiko</h3>
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path class="ac" d="M4 6h1.500M4 12h1.500M4 18h1.500"/></svg></i>
+          <span class="sv-tag">5</span>
+          <h3>Правильная номенклатура в&nbsp;iiko</h3>
           <p>Алкоголь в литрах с кодами, маркированные товары с привязкой к категориям, техкарты с нормами закладки.</p>
         </div>
       </article>
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">+</span>
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.500 20a5.500 5.500 0 0 1 11 0"/><circle class="ac" cx="17" cy="9" r="2.500"/><path class="ac" d="M15.500 14.500A4.500 4.500 0 0 1 21 19"/></svg></i>
+          <span class="sv-tag">+</span>
           <h3>Обученный персонал</h3>
-          <p>Бармен знает три сценария: бутылка целиком, порция, коктейль. Кладовщик умеет принимать по кодам. <a href="training.html">Учим на нашем курсе</a>.</p>
+          <p>Бармен знает три сценария: бутылка целиком, порция, коктейль. Кладовщик умеет принимать по кодам.</p>
+          <p class="sv-more-p"><a href="training.html">Учим на&nbsp;нашем курсе</a>.</p>
         </div>
       </article>
     </div>
@@ -540,7 +631,7 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
 
 <section id="deadlines" class="services-tint">
   <div class="wrap">
-    <h2 class="section-title">Сроки и штрафы 2026</h2>
+    <h2 class="section-title">Сроки и&nbsp;штрафы 2026</h2>
     <p class="section-lead">Что уже действует и что вступает в силу. Суммы — по КоАП, на дату публикации.</p>
     <div class="cmp-wrap">
     <table class="cmp cmp-left">
@@ -560,37 +651,23 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
   </div>
 </section>
 
-<section id="prices" class="tariffs">
+<section id="prices" class="lic-sec">
   <div class="wrap">
-    <h2 class="section-title">Услуги по госсистемам</h2>
+    <h2 class="section-title">Услуги по&nbsp;госсистемам</h2>
     <p class="section-lead">Разовые работы. Если нужно сразу всё — соберём пакет под заведение.</p>
-    <div class="tar-grid tar-grid-2">
-      <div class="receipt">
-        <div class="r-head">ЕГАИС И АЛКОГОЛЬ</div>
-        <div class="r-sub">подключение, учёт, декларация</div>
-        <div class="div"></div>
-        <div class="row"><span>УКЭП для ЕГАИС и настройка УТМ</span><span>15 000 ₽</span></div>
-        <div class="row"><span>Продление сертификата УКЭП / ЕГАИС</span><span>6 500 ₽</span></div>
-        <div class="row"><span>Настройка обмена iiko с ЕГАИС, порционное списание</span><span>по запросу</span></div>
-        <div class="row"><span>Инвентаризация алкоголя и сверка остатков</span><span>по запросу</span></div>
-        <div class="row"><span>Подготовка алкогольной декларации</span><span>по запросу</span></div>
-        <div class="row"><span>Помощь в получении алкогольной лицензии</span><span>10 000 ₽</span></div>
-        <div class="div"></div>
-        <button class="btn btn-primary" type="button" onclick="stOpen('req-modal')">Заказать услугу</button>
-      </div>
-      <div class="receipt">
-        <div class="r-head">ЧЕСТНЫЙ ЗНАК И МЕРКУРИЙ</div>
-        <div class="r-sub">маркировка и ветеринарные документы</div>
-        <div class="div"></div>
-        <div class="row"><span>Изготовление УКЭП</span><span>5 000 ₽</span></div>
-        <div class="row"><span>Регистрация в «Честном знаке» и подключение ЭДО</span><span>по запросу</span></div>
-        <div class="row"><span>Разрешительный режим на кассе iiko</span><span>по запросу</span></div>
-        <div class="row"><span>Аудит кабинета «Честного знака»</span><span><a href="audit.html">см. аудит</a></span></div>
-        <div class="row"><span>Площадка и доступы в «Меркурии»</span><span>по запросу</span></div>
-        <div class="row"><span>Гашение ВСД при приёмке в iiko</span><span>по запросу</span></div>
-        <div class="div"></div>
-        <button class="btn btn-ghost" type="button" onclick="stOpen('req-modal')">Заказать услугу</button>
-      </div>
+    <div class="lic-grid lic-grid-2">
+      <article class="lic-card">
+        <span class="lic-tag">ЕГАИС И АЛКОГОЛЬ</span>
+        <h3>Подключение, учёт, декларация</h3>
+        <ul class="pick-kit lic-kit lic-rows"><li><span>УКЭП для ЕГАИС и настройка УТМ</span><b>15 000&nbsp;₽</b></li><li><span>Продление сертификата УКЭП / ЕГАИС</span><b>6 500&nbsp;₽</b></li><li><span>Настройка обмена iiko с ЕГАИС, порционное списание</span><b>по запросу</b></li><li><span>Инвентаризация алкоголя и сверка остатков</span><b>по запросу</b></li><li><span>Подготовка алкогольной декларации</span><b>по запросу</b></li><li><span>Помощь в получении алкогольной лицензии</span><b>10 000&nbsp;₽</b></li></ul>
+        <button type="button" class="pick-cta lic-btn" onclick="stOpen('req-modal')">Заказать услугу</button>
+      </article>
+      <article class="lic-card">
+        <span class="lic-tag">ЧЕСТНЫЙ ЗНАК И МЕРКУРИЙ</span>
+        <h3>Маркировка и&nbsp;ветеринарные документы</h3>
+        <ul class="pick-kit lic-kit lic-rows"><li><span>Изготовление УКЭП</span><b>5 000&nbsp;₽</b></li><li><span>Регистрация в «Честном знаке» и подключение ЭДО</span><b>по запросу</b></li><li><span>Разрешительный режим на кассе iiko</span><b>по запросу</b></li><li><span>Аудит кабинета «Честного знака»</span><b><a href="audit.html">см. аудит</a></b></li><li><span>Площадка и доступы в «Меркурии»</span><b>по запросу</b></li><li><span>Гашение ВСД при приёмке в iiko</span><b>по запросу</b></li></ul>
+        <button type="button" class="lic-btn lic-btn-ghost" onclick="stOpen('req-modal')">Заказать услугу</button>
+      </article>
     </div>
     <p class="cmp-note">Цены ориентировочные. Полный прайс по кассам — на странице <a href="cto.html">«ЦТО кассы и сервис»</a>, обучение работе с ЕГАИС в iiko — на странице <a href="training.html">«Обучение»</a>.</p>
   </div>
@@ -601,7 +678,7 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
 <section class="cta">
   <div class="wrap inner">
     <div>
-      <h2>Не уверены, что всё настроено правильно?</h2>
+      <h2>Не&nbsp;уверены, что всё настроено правильно?</h2>
       <p>Расскажите, что продаёте и что принимаете: алкоголь, пиво, молочку, мясо. Проверим, какие системы нужны, и что в них сейчас не так.</p>
     </div>
     <button class="btn btn-primary" type="button" onclick="stOpen('req-modal')">Оставить заявку</button>

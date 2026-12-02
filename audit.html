@@ -181,6 +181,32 @@ a.srv-more{text-decoration:none}
 .services-tint{background:#E5EDF4}
 .services-tint .pf{border-color:#B8C6D4}
 .hero p{max-width:720px;margin-bottom:0}
+/* плашки как «Из чего состоит» на страницах форматов, шапка и пункты разделены */
+.sv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sv-card{display:flex;flex-direction:column;background:#fff;border:1px solid #B8C6D4;border-radius:14px;overflow:hidden}
+.sv-top{position:relative;padding:26px 24px 22px}
+.sv-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;color:var(--signal);letter-spacing:.05em;margin-bottom:10px;text-transform:uppercase;padding-right:56px}
+.sv-top h3{font-size:19px;margin-bottom:10px;padding-right:56px}
+.sv-top p{color:var(--ink-soft);font-size:15px;line-height:1.55}
+.sv-card a:not(.srv-more){color:var(--signal)}
+.tag-ico{position:absolute;top:22px;right:22px;width:46px;height:46px;border-radius:10px;background:#FCEBE6;display:grid;place-items:center}
+.tag-ico svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tag-ico .ac{stroke:var(--signal)}
+.sv-list{margin:0;padding:18px 24px 22px;background:#F5F7FA;border-top:1px dashed #B8C6D4;flex:1}
+.sv-list li{font-size:15px;color:var(--ink-soft);padding:4px 0 4px 18px;position:relative;line-height:1.5}
+.sv-list li:before{content:"";position:absolute;left:0;top:12px;width:6px;height:6px;border-radius:50%;background:var(--signal)}
+@media(max-width:900px){.sv-grid{grid-template-columns:1fr}}
+.sv-sub{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);margin:0 0 4px}
+.sv-list ul+.sv-sub{margin-top:14px}
+.sv-list ul{list-style:none;margin:0;padding:0}
+.sv-list .srv-more{display:block;margin-top:12px;padding:0}
+.sv-top:last-child{flex:1}
+.sv-list{display:flex;flex-direction:column}
+.sv-btn{justify-content:center;width:100%;margin-top:auto}
+.sv-btn{background:transparent;color:var(--signal);border:2px solid var(--signal)}
+.sv-btn:hover{background:var(--signal);color:#fff}
+.sv-list ul+.sv-btn{margin-top:auto}
+.sv-list ul{margin-bottom:18px}
 /* Подвал сайта */
 .site-foot{padding:56px 0 40px;border-top:1px solid var(--line);background:#fff;font-size:14px;color:var(--ink-soft)}
 .foot-grid{display:grid;grid-template-columns:1fr 1.6fr 1.1fr 1fr;gap:32px}
@@ -373,59 +399,71 @@ a.srv-more{text-decoration:none}
   <div class="wrap">
     <h2 class="section-title">Что проверяем</h2>
     <p class="section-lead">Четыре вида аудита — по отдельности или вместе. Каждый заканчивается отчётом с конкретными находками и рекомендациями.</p>
-    <div class="pf-grid">
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">Маркировка</span>
+    <div class="sv-grid">
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path class="ac" d="M8 8h3v3H8zM13 13h3v3h-3zM13 8h3M8 16h3"/></svg></i>
+          <span class="sv-tag">Маркировка</span>
           <h3>Аудит «Честного знака»</h3>
-          <p class="pf-lead">Одна онлайн-встреча, после которой в личном кабинете не остаётся красных цифр.</p>
+          <p>Одна онлайн-встреча, после которой в личном кабинете не остаётся красных цифр.</p>
+        </div>
+        <div class="sv-list">
           <ul>
-            <li>Проверяем личный кабинет: отрицательные остатки, несписанная продукция, чеки с ошибками.</li>
-            <li>Показываем, как исправить, и как не допускать дальше.</li>
-            <li>Неподключённые категории, из-за которых грозят штрафы и блокировки.</li>
+          <li>Проверяем личный кабинет: отрицательные остатки, несписанная продукция, чеки с ошибками.</li>
+          <li>Показываем, как исправить, и как не допускать дальше.</li>
+          <li>Неподключённые категории, из-за которых грозят штрафы и блокировки.</li>
           </ul>
-          <button class="srv-more" type="button" onclick="stOpen('req-modal')">Заказать аудит →</button>
+          <button class="btn sv-btn" type="button" onclick="stOpen('req-modal')">Заказать аудит</button>
         </div>
       </article>
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">Склад</span>
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/><path class="ac" d="M8 6l8 4"/></svg></i>
+          <span class="sv-tag">Склад</span>
           <h3>Аудит товарно-складского учёта</h3>
-          <p class="pf-lead">Фудкост, остатки и поставщики под микроскопом.</p>
+          <p>Фудкост, остатки и поставщики под микроскопом.</p>
+        </div>
+        <div class="sv-list">
           <ul>
-            <li>Накладные, техкарты и списания: где ошибки в себестоимости.</li>
-            <li>Инвентаризации: регулярность, регламент, сверка с отчётом по остаткам.</li>
-            <li>Поставщики: регулярные переплаты и отклонения цен.</li>
-            <li>Журнал событий: опасные операции и фальшивые документы.</li>
+          <li>Накладные, техкарты и списания: где ошибки в себестоимости.</li>
+          <li>Инвентаризации: регулярность, регламент, сверка с отчётом по остаткам.</li>
+          <li>Поставщики: регулярные переплаты и отклонения цен.</li>
+          <li>Журнал событий: опасные операции и фальшивые документы.</li>
           </ul>
-          <button class="srv-more" type="button" onclick="stOpen('req-modal')">Заказать аудит →</button>
+          <button class="btn sv-btn" type="button" onclick="stOpen('req-modal')">Заказать аудит</button>
         </div>
       </article>
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">Управление</span>
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 17v-4M12 17V9M17 17v-6"/><path class="ac" d="M5 10l5-4 3 2 6-4"/></svg></i>
+          <span class="sv-tag">Управление</span>
           <h3>Аудит управленческого учёта</h3>
-          <p class="pf-lead">Реальная картина заведения: прибыль, ФОТ, меню, акции.</p>
+          <p>Реальная картина заведения: прибыль, ФОТ, меню, акции.</p>
+        </div>
+        <div class="sv-list">
           <ul>
-            <li>ABC-анализ меню сейчас и в динамике за период.</li>
-            <li>Расчёты с поставщиками: долги, платежи, закупки.</li>
-            <li>Дисконтная система: что акции дают на самом деле.</li>
-            <li>Формулы планирования финансов и сокращения ФОТ.</li>
+          <li>ABC-анализ меню сейчас и в динамике за период.</li>
+          <li>Расчёты с поставщиками: долги, платежи, закупки.</li>
+          <li>Дисконтная система: что акции дают на самом деле.</li>
+          <li>Формулы планирования финансов и сокращения ФОТ.</li>
           </ul>
-          <button class="srv-more" type="button" onclick="stOpen('req-modal')">Заказать аудит →</button>
+          <button class="btn sv-btn" type="button" onclick="stOpen('req-modal')">Заказать аудит</button>
         </div>
       </article>
-      <article class="pf">
-        <div class="pf-body">
-          <span class="tag">Меню</span>
+      <article class="sv-card">
+        <div class="sv-top">
+          <i class="tag-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17h16M5 17a7 7 0 0 1 14 0"/><path d="M12 10V8M10.500 8h3"/><path class="ac" d="M3 20h18"/></svg></i>
+          <span class="sv-tag">Меню</span>
           <h3>Портфельный анализ меню</h3>
-          <p class="pf-lead">Какие блюда кормят заведение, а какие только занимают место в меню.</p>
+          <p>Какие блюда кормят заведение, а какие только занимают место в меню.</p>
+        </div>
+        <div class="sv-list">
           <ul>
-            <li>Каждое блюдо попадает в одну из групп: «звезда», «рабочая лошадка», «загадка» или «собака» — по продажам и марже внутри своей группы меню.</li>
-            <li>По топ-позициям разбираем себестоимость и техкарту: где снизить фудкост, не теряя качества.</li>
-            <li>Рекомендация по каждому блюду: продвигать, менять рецептуру или поставщика, убирать.</li>
+          <li>Каждое блюдо попадает в одну из групп: «звезда», «рабочая лошадка», «загадка» или «собака» — по продажам и марже внутри своей группы меню.</li>
+          <li>По топ-позициям разбираем себестоимость и техкарту: где снизить фудкост, не теряя качества.</li>
+          <li>Рекомендация по каждому блюду: продвигать, менять рецептуру или поставщика, убирать.</li>
           </ul>
-          <button class="srv-more" type="button" onclick="stOpen(\x27req-modal\x27)">Заказать анализ →</button>
+          <button class="btn sv-btn" type="button" onclick="stOpen('req-modal')">Заказать анализ</button>
         </div>
       </article>
     </div>
@@ -437,7 +475,7 @@ a.srv-more{text-decoration:none}
 <section class="cta">
   <div class="wrap inner">
     <div>
-      <h2>С чего начать аудит?</h2>
+      <h2>С&nbsp;чего начать аудит?</h2>
       <p>Расскажите, что беспокоит: недостачи, фудкост, маркировка или зарплата. Предложим, какой аудит нужен первым.</p>
     </div>
     <button class="btn btn-primary" type="button" onclick="stOpen('req-modal')">Оставить заявку</button>
