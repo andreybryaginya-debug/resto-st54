@@ -197,6 +197,8 @@ form .btn{width:100%;justify-content:center;margin-top:8px}
 .dd-sup{font-size:9.5px;font-weight:800;line-height:1;align-self:flex-start;margin:3px 0 0 -10px;letter-spacing:.03em;color:var(--signal)}
 .dd-star{font-size:11px}
 .mob-menu .dd-sup{display:none}
+.nav-dd-ico .nav-dd-all{color:var(--signal);font-weight:600}
+.mob-menu .nav-dd-all{display:none}
 @media(max-width:900px){
  .nav-burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;flex:none;margin-right:10px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
  .nav-burger i{display:block;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}
@@ -225,6 +227,54 @@ form .btn{width:100%;justify-content:center;margin-top:8px}
 }
 @media(max-width:560px){.nav-burger{width:36px;height:36px;padding:0 9px;margin-right:8px}.nav-right .nav-phone{display:none}}
 @media(max-width:400px){.logo-img{height:29px}}
+/* Калькулятор комплекта */
+.calc{background:#E5F1EC}
+.calc .section-lead{margin-bottom:28px}
+.calc-grid{display:grid;grid-template-columns:1fr 1.12fr 1.04fr;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px rgba(25,28,30,.08)}
+.calc-col{padding:28px 24px;min-width:0}
+.calc-col+.calc-col{border-left:1px solid var(--line)}
+.calc-col h3,.calc-sum h3{font-size:18px;margin-bottom:4px}
+.calc-note{font-size:13.5px;color:var(--ink-soft);margin-bottom:8px}
+.calc-row{padding:14px 0;border-top:1px dashed #CCD3DA;transition:color .15s}
+.calc-name{display:block;font-size:15px;font-weight:700;line-height:1.35}
+.calc-unit{display:block;font-size:13px;color:var(--ink-soft)}
+.calc-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
+.calc-price{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:14.5px;font-weight:700;white-space:nowrap}
+.calc-qty{display:inline-flex;border:1px solid #CCD3DA;border-radius:8px;overflow:hidden;background:#fff}
+.calc-qty button{width:36px;height:36px;border:0;background:#F5F7FA;font:700 18px/1 'Manrope',sans-serif;color:var(--ink);cursor:pointer}
+.calc-qty button:hover{background:#FFF1EC;color:var(--signal)}
+.calc-qty input{width:44px;height:36px;border:0;border-left:1px solid #CCD3DA;border-right:1px solid #CCD3DA;border-radius:0;text-align:center;font:700 15px 'JetBrains Mono',monospace;color:var(--ink);background:#fff;-moz-appearance:textfield;appearance:textfield}
+.calc-qty input::-webkit-outer-spin-button,.calc-qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.calc-qty :focus-visible,.calc-lv :focus-visible{outline:2px solid var(--signal);outline-offset:-2px}
+.calc-row.is-off .calc-name,.calc-row.is-off .calc-unit,.calc-row.is-off .calc-price,.calc-row.is-off .calc-qty input{color:#A3A9AE}
+.calc-opt{display:grid;grid-template-columns:auto 1fr auto;gap:0 10px;align-items:start;cursor:pointer}
+.calc-opt input{width:20px;height:20px;margin:0;accent-color:var(--signal);cursor:pointer}
+.calc-opt .calc-price{line-height:20px}
+.calc-price.is-blink{animation:calcBlink .8s ease-in-out}
+@keyframes calcBlink{0%,100%{color:var(--ink)}50%{color:var(--signal)}}
+.calc-soft .calc-line{margin:6px 0 0 30px;flex-wrap:wrap}
+.calc-lv{display:inline-flex;border:1px solid #CCD3DA;border-radius:7px;overflow:hidden}
+.calc-lv button{padding:4px 9px;border:0;background:#fff;font:700 12px 'JetBrains Mono',monospace;color:var(--ink-soft);cursor:pointer}
+.calc-lv button[aria-pressed=true]{background:var(--ink);color:#fff}
+.is-off .calc-lv button[aria-pressed=true]{background:#A3A9AE}
+.calc-sum{background:#172153;color:#fff;border-radius:0 15px 15px 0;padding:28px 24px;font-family:'JetBrains Mono',monospace;min-width:0}
+.calc-stick{position:sticky;top:112px}
+.calc-list{list-style:none;margin:12px 0 0;padding:0;font-size:12.5px;line-height:1.4}
+.calc-list li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.calc-list b{white-space:nowrap}
+.calc-list .calc-cap{color:#B4BAD3;font-weight:700;letter-spacing:.05em;border-top:1px dashed #3A4677;padding-top:10px;margin-top:6px}
+.calc-total{border-top:1px dashed #3A4677;margin-top:10px;padding-top:12px;font-size:12.5px}
+.calc-total div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.calc-total div b{white-space:nowrap}
+.calc-total .calc-all{display:block;font-size:13px;font-weight:700;padding-top:10px}
+.calc-all b{display:block;font-family:'Unbounded',sans-serif;font-size:25px;line-height:1.3}
+.calc-next{display:block;font-family:'Manrope',sans-serif;font-size:15px;font-weight:600;margin-top:4px}
+.calc-next:empty{display:none}
+.calc-small{font-family:'Manrope',sans-serif;font-size:12.5px;line-height:1.45;color:#B4BAD3;margin:6px 0 16px}
+.calc-sum .btn{font-family:'Manrope',sans-serif;width:100%;justify-content:center}
+.calc-sum .btn:disabled{background:#3A4677;color:#B4BAD3;cursor:default}
+@media(max-width:1000px){.calc-grid{grid-template-columns:1fr 1fr}.calc-sum{grid-column:1/-1;border-radius:0 0 15px 15px}.calc-stick{position:static}}
+@media(max-width:700px){.calc-grid{grid-template-columns:1fr}.calc-col+.calc-col{border-left:0;border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -305,6 +355,8 @@ form .btn{width:100%;justify-content:center;margin-top:8px}
           <a href="fastfood.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 5.500 0 0 1 16 0zM5 17h14v1a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path class="ac" d="M3 13.500c1.500 0 1.500 1 3 1s1.500-1 3-1 1.500 1 3 1 1.500-1 3-1 1.500 1 3 1 1.500-1 3-1"/></svg>Фастфуд</a>
           <a href="kiosk.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11v9h14v-9M3 8l2-4h14l2 4M5 16h14"/><path class="ac" d="M3 8a2.250 2.250 0 0 0 4.500 0a2.250 2.250 0 0 0 4.500 0a2.250 2.250 0 0 0 4.500 0a2.250 2.250 0 0 0 4.500 0"/></svg>Киоски и стритфуд</a>
           <a href="chain.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L9.500 5.500V9h5V5.500zM6 14l-2.500 2.500V20h5v-3.500zM18 14l-2.500 2.500V20h5v-3.500z"/><path class="ac" d="M12 9v2.500M6 14v-2.500h12V14"/></svg>Сети заведений</a>
+          <div class="nav-dd-sep"></div>
+          <a class="nav-dd-all" href="formats.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect class="ac" x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect class="ac" x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>Все форматы</a>
         </div>
       </div>
       <div class="nav-dd">
@@ -353,6 +405,73 @@ form .btn{width:100%;justify-content:center;margin-top:8px}
       </div>
     </div>
     <div class="hero-person"><img src="img/person-restaurant.webp" alt="" aria-hidden="true" width="476" height="760"></div>
+  </div>
+</section>
+
+<section class="calc" id="calc" aria-labelledby="calc-title">
+  <div class="wrap">
+    <h2 class="section-title" id="calc-title">Собери свой комплект</h2>
+    <p class="section-lead">Добавьте или уберите позиции, чтобы получить необходимый результат.</p>
+    <div class="calc-grid">
+      <div class="calc-col">
+        <h3>Оборудование</h3>
+        <p class="calc-note">Оплачивается один раз</p>
+          <div class="calc-row" data-eq="pos" data-name="POS-моноблок" data-price="40000">
+            <span class="calc-name">POS-моноблок</span><span class="calc-unit">от 40&nbsp;000&nbsp;₽ за штуку</span>
+            <div class="calc-line"><span class="calc-qty"><button type="button" data-d="-1" aria-label="POS-моноблок: убрать одну">−</button><input type="number" min="0" max="99" step="1" value="1" inputmode="numeric" aria-label="POS-моноблок: количество"><button type="button" data-d="1" aria-label="POS-моноблок: добавить одну">+</button></span><span class="calc-price">от 40&nbsp;000&nbsp;₽</span></div>
+          </div>
+          <div class="calc-row" data-eq="kkt" data-name="Онлайн-касса" data-price="25000">
+            <span class="calc-name">Онлайн-касса</span><span class="calc-unit">от 25&nbsp;000&nbsp;₽ за штуку</span>
+            <div class="calc-line"><span class="calc-qty"><button type="button" data-d="-1" aria-label="Онлайн-касса: убрать одну">−</button><input type="number" min="0" max="99" step="1" value="1" inputmode="numeric" aria-label="Онлайн-касса: количество"><button type="button" data-d="1" aria-label="Онлайн-касса: добавить одну">+</button></span><span class="calc-price">от 25&nbsp;000&nbsp;₽</span></div>
+          </div>
+          <div class="calc-row" data-eq="acq" data-name="Терминал эквайринга" data-price="0">
+            <span class="calc-name">Терминал эквайринга</span><span class="calc-unit">цену уточним при расчёте</span>
+            <div class="calc-line"><span class="calc-qty"><button type="button" data-d="-1" aria-label="Терминал эквайринга: убрать одну">−</button><input type="number" min="0" max="99" step="1" value="1" inputmode="numeric" aria-label="Терминал эквайринга: количество"><button type="button" data-d="1" aria-label="Терминал эквайринга: добавить одну">+</button></span><span class="calc-price">по запросу</span></div>
+          </div>
+          <div class="calc-row" data-eq="printer" data-name="Принтер чеков" data-price="8000">
+            <span class="calc-name">Принтер чеков</span><span class="calc-unit">от 8&nbsp;000&nbsp;₽ за штуку</span>
+            <div class="calc-line"><span class="calc-qty"><button type="button" data-d="-1" aria-label="Принтер чеков: убрать одну">−</button><input type="number" min="0" max="99" step="1" value="1" inputmode="numeric" aria-label="Принтер чеков: количество"><button type="button" data-d="1" aria-label="Принтер чеков: добавить одну">+</button></span><span class="calc-price">от 8&nbsp;000&nbsp;₽</span></div>
+          </div>
+      </div>
+      <div class="calc-col calc-soft">
+        <h3>ПО</h3>
+        <p class="calc-note">Оплачивается каждый месяц</p>
+          <div class="calc-row" data-sw="pro" data-name="iiko Тариф Pro" data-price="8600" data-per="kkt">
+            <label class="calc-opt"><input type="checkbox" checked><span><span class="calc-name">iiko Тариф Pro</span><span class="calc-unit">8&nbsp;600&nbsp;₽ за кассу</span></span><span class="calc-price">8&nbsp;600&nbsp;₽/мес</span></label>
+          </div>
+          <div class="calc-row is-off" data-sw="menu" data-name="Цифровое меню" data-price="5000" data-from>
+            <label class="calc-opt"><input type="checkbox"><span><span class="calc-name">Цифровое меню</span><span class="calc-unit">заказ на стол и оплата</span></span><span class="calc-price">от 5&nbsp;000&nbsp;₽/мес</span></label>
+          </div>
+          <div class="calc-row is-off" data-sw="kds" data-name="Кухонный экран" data-price="1000" data-from>
+            <label class="calc-opt"><input type="checkbox"><span><span class="calc-name">Кухонный экран</span><span class="calc-unit">за заведение</span></span><span class="calc-price">от 1&nbsp;000&nbsp;₽/мес</span></label>
+          </div>
+          <div class="calc-row is-off" data-sw="loy" data-name="Лояльность и маркетинг" data-price="3500">
+            <label class="calc-opt"><input type="checkbox"><span><span class="calc-name">Лояльность и маркетинг</span><span class="calc-unit">за заведение</span></span><span class="calc-price">3&nbsp;500&nbsp;₽/мес</span></label>
+            <div class="calc-line"><span class="calc-lv" role="group" aria-label="Лояльность и маркетинг: уровень"><button type="button" data-p="3500" aria-pressed="true">МИНИ</button><button type="button" data-p="5000" aria-pressed="false">ОПТИ</button></span></div>
+          </div>
+          <div class="calc-row is-off" data-sw="site" data-name="Сайт доставки" data-price="3000">
+            <label class="calc-opt"><input type="checkbox"><span><span class="calc-name">Сайт доставки</span><span class="calc-unit">за 3 заведения</span></span><span class="calc-price">3&nbsp;000&nbsp;₽/мес</span></label>
+          </div>
+          <div class="calc-row is-off" data-sw="dlv" data-name="Приложение «Доставка»" data-price="2300">
+            <label class="calc-opt"><input type="checkbox"><span><span class="calc-name">Приложение «Доставка»</span></span><span class="calc-price">2&nbsp;300&nbsp;₽/мес</span></label>
+            <div class="calc-line"><span class="calc-lv" role="group" aria-label="Приложение «Доставка»: уровень"><button type="button" data-p="2300" aria-pressed="true">МИНИ</button><button type="button" data-p="5000" aria-pressed="false">ОПТИ</button></span></div>
+          </div>
+          <div class="calc-row is-off" data-sw="fr" data-name="Управление франшизой" data-price="1000">
+            <label class="calc-opt"><input type="checkbox"><span><span class="calc-name">Управление франшизой</span><span class="calc-unit">за заведение</span></span><span class="calc-price">1&nbsp;000&nbsp;₽/мес</span></label>
+          </div>
+      </div>
+      <div class="calc-sum"><div class="calc-stick">
+        <h3>Итого</h3>
+        <ul class="calc-list" id="calc-list"></ul>
+        <div class="calc-total" aria-live="polite">
+          <div><span>Оборудование, разово</span><b id="calc-eq"></b></div>
+          <div><span>ПО, в месяц</span><b id="calc-sw"></b></div>
+          <div class="calc-all">ОБЩАЯ СУММА<b id="calc-all"></b><span class="calc-next" id="calc-next"></span></div>
+        </div>
+        <p class="calc-small" id="calc-small"></p>
+        <button class="btn btn-primary" type="button" id="calc-order">Заказать решение</button>
+      </div></div>
+    </div>
   </div>
 </section>
 
@@ -673,6 +792,50 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.qu
   m.addEventListener('click',function(e){if(e.target.closest('a'))close();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
   window.addEventListener('resize',function(){if(window.innerWidth>900)close();});
+})();
+</script>
+<script>
+/* Калькулятор комплекта: цены — в data-price строк, оборудование как на equipment.html, ПО — как в «Расширениях» ниже */
+(function(){
+  var root=document.getElementById('calc');if(!root)return;
+  var $=function(id){return document.getElementById(id);},NB='\u00a0',auto='';
+  var rows=function(s){return [].slice.call(root.querySelectorAll(s));};
+  function rub(n){return String(n).replace(/\B(?=(\d{3})+$)/g,NB)+NB+'₽';}
+  function qty(r){var v=parseInt(r.querySelector('input').value,10);return isNaN(v)?0:Math.max(0,Math.min(99,v));}
+  function add(name,val,cap){var li=document.createElement('li');if(cap)li.className='calc-cap';var s=document.createElement('span');s.textContent=name;li.appendChild(s);if(val){var b=document.createElement('b');b.textContent=val;li.appendChild(b);}$('calc-list').appendChild(li);}
+  function calc(){
+    var eq=0,sw=0,ask=false,E=[],W=[];
+    rows('[data-eq]').forEach(function(r){
+      var q=qty(r),p=+r.dataset.price,t;r.classList.toggle('is-off',!q);
+      t=p?(q?'от ':'')+rub(p*q):(q?'по запросу':rub(0));
+      r.querySelector('.calc-price').textContent=t;
+      if(q){eq+=p*q;if(!p)ask=true;E.push([r.dataset.name+' × '+q,t]);}
+    });
+    rows('[data-sw]').forEach(function(r){
+      var on=r.querySelector('input').checked,n=r.dataset.per?Math.max(1,qty(root.querySelector('[data-eq='+r.dataset.per+']'))):1,p=r.dataset.price*n,lv=r.querySelector('[aria-pressed=true]'),t=(r.hasAttribute('data-from')?'от ':'')+rub(p)+'/мес';
+      r.classList.toggle('is-off',!on);r.querySelector('.calc-price').textContent=t;
+      if(on){sw+=p;W.push([r.dataset.name+(lv?', '+lv.textContent:'')+(r.dataset.per?' × '+n:''),t]);}
+    });
+    $('calc-list').innerHTML='';
+    if(E.length){add('ОБОРУДОВАНИЕ','',true);E.forEach(function(x){add(x[0],x[1]);});}
+    if(W.length){add('ПО','',true);W.forEach(function(x){add(x[0],x[1]);});}
+    var none=!E.length&&!W.length;if(none)add('Пока ничего не выбрано');
+    $('calc-eq').textContent=(eq?'от ':'')+rub(eq);$('calc-sw').textContent=(sw?'от ':'')+rub(sw);
+    $('calc-all').textContent=(eq+sw?'от ':'')+rub(eq+sw);
+    $('calc-next').textContent=sw?'Далее от '+rub(sw)+' в'+NB+'месяц':'';
+    $('calc-small').textContent=none?'Выберите хотя бы одну позицию.':(sw?'Оборудование и первый месяц ПО. ':'')+(ask?'Терминал эквайринга в сумму не входит. ':'')+'Точную цену подтвердим в расчёте.';
+    $('calc-order').disabled=none;
+    return 'Комплект: '+E.map(function(x){return x[0];}).concat(W.map(function(x){return x[0];})).join('; ')+'. Сумма '+$('calc-all').textContent+(sw?', из них ПО '+rub(sw)+'/мес':'')+'.';
+  }
+  root.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;var r=b.closest('.calc-row');
+    if(b.dataset.d){r.querySelector('input').value=Math.max(0,Math.min(99,qty(r)+(+b.dataset.d)));calc();}
+    else if(b.dataset.p){var pr=r.querySelector('.calc-price'),ch=b.getAttribute('aria-pressed')!=='true';r.querySelectorAll('.calc-lv button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});r.dataset.price=b.dataset.p;r.querySelector('input').checked=true;calc();if(ch){pr.classList.remove('is-blink');void pr.offsetWidth;pr.classList.add('is-blink');}}
+    else if(b.id==='calc-order'){var c=$('req-comment'),t=calc();if(!c.value||c.value===auto){c.value=auto=t.slice(0,640);}stOpen('req-modal');}
+  });
+  root.addEventListener('input',calc);
+  root.addEventListener('change',function(e){if(e.target.type==='number')e.target.value=qty(e.target.closest('.calc-row'));calc();});
+  calc();
 })();
 </script>
 </body>
