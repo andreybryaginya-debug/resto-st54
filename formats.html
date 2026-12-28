@@ -145,17 +145,26 @@ form .btn{width:100%;justify-content:center;margin-top:8px}
 .seg-btn{position:absolute;right:10px;bottom:10px;border:1.5px solid var(--signal);color:var(--signal);background:transparent;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;padding:6px 14px;border-radius:6px;text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
 .seg-btn:hover{background:var(--signal);color:#fff}
 .seg-btn{z-index:2}
-.seg-detail{position:absolute;inset:0;background:#E5F1EC;border-radius:7px;padding:20px 20px 46px;opacity:0;visibility:hidden;transition:opacity .2s ease;z-index:1;display:flex;flex-direction:column;justify-content:center;text-align:left;cursor:default;text-shadow:none}
-.seg:hover .seg-detail{opacity:1;visibility:visible}
-.seg-detail ul{list-style:none;margin:0;padding:0}
-.seg-detail li{font-size:13.5px;font-weight:500;line-height:1.4;color:#4E4E4E;padding:4px 0 4px 16px;position:relative}
-.seg-detail li:before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--signal)}
-.seg-detail .sd-title{font-weight:800;font-size:16px;color:var(--ink);margin-bottom:10px;text-align:center}
+.seg-detail{position:absolute;inset:0;background:#F5F7FA;border-radius:0;padding:0 0 50px;opacity:0;visibility:hidden;transition:opacity .2s;z-index:1;color:var(--ink);display:flex;flex-direction:column;text-align:left;cursor:default;text-shadow:none}
+.seg:hover .seg-detail,.seg:focus-within .seg-detail{opacity:1;visibility:visible}
+/* шапка слоя: белая, со значком справа и пунктиром снизу — как у плашек на training.html */
+.seg-top{position:relative;flex:none;background:#fff;border-bottom:1px dashed #B8C6D4;padding:18px 78px 15px 24px}
+.seg-ico{position:absolute;top:50%;right:20px;transform:translateY(-50%);width:46px;height:46px;border-radius:10px;background:#FCEBE6;display:grid;place-items:center}
+.seg .seg-ico svg{display:block;width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.seg-ico .ac{stroke:var(--signal)}
+.seg-detail h3{font-size:18px;line-height:1.25;margin-bottom:4px}
+.seg-detail .seg-price{font-family:'Unbounded',sans-serif;font-size:20px;line-height:1.3;font-weight:700;color:var(--signal);white-space:nowrap}
+.seg-detail ul{list-style:none;margin:12px 24px 0;padding:0;flex:1;min-height:0;overflow:hidden}
+.seg-detail li.is-cut{display:none}
+.seg-detail li{font-size:13.5px;font-weight:500;line-height:1.35;color:var(--ink-soft);padding:3px 0 3px 18px;position:relative}
+.seg-detail li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--signal)}
 .seg-photo-light{background-size:cover;background-position:center;border-color:transparent;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.65);font-size:19px;font-weight:700}
 .seg-photo-light .seg-desc{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.65)}
 .seg-photo-light .seg-desc:hover{color:var(--signal);text-shadow:none}
 .seg-photo-light .seg-btn{border-color:#fff;color:#fff;background:rgba(0,0,0,.3);text-shadow:none}
-.seg-photo-light .seg-btn:hover{background:var(--signal);border-color:var(--signal)}
+.seg-photo-light:hover .seg-desc,.seg-photo-light:focus-within .seg-desc{color:var(--signal);text-shadow:none}
+.seg-photo-light:hover .seg-btn,.seg-photo-light:focus-within .seg-btn{border-color:var(--signal);color:var(--signal);background:#fff}
+.seg-photo-light .seg-btn:hover{color:#fff;background:var(--signal);border-color:var(--signal)}
 .bg-coffee{background-image:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.4)),url(img/fmt-coffee.jpg)}
 .bg-bar{background-image:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.4)),url(img/fmt-bar.jpg)}
 .bg-canteen{background-image:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.4)),url(img/fmt-canteen.jpg)}
@@ -167,19 +176,9 @@ form .btn{width:100%;justify-content:center;margin-top:8px}
 .bg-resto{background-image:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.4)),url(img/fmt-resto.jpg)}
 @media(max-width:560px){.seg-title{font-size:17px}.seg-sub{font-size:11px;max-width:90%}}
 .seg-photo-light svg{display:none}
-.seg-detail .seg-price{margin-top:12px;font-weight:800;font-size:16px;color:var(--ink)}
-@media(max-width:900px){.seg-detail li{font-size:12px;padding-left:13px}.seg-detail .seg-price{font-size:14px}}
-.seg-detail.seg-check{background:var(--receipt);border:1px solid var(--line);border-radius:0;inset:0 0 auto 0;font-family:'JetBrains Mono',monospace;padding:18px 16px 0;justify-content:flex-start;box-shadow:0 8px 18px rgba(25,28,30,.10)}
+@media(max-width:1000px){.seg{aspect-ratio:3/4}.seg-detail{padding:0 0 46px}.seg-top{padding:12px 52px 10px 14px}.seg-ico{width:34px;height:34px;right:12px;border-radius:8px}.seg .seg-ico svg{width:20px;height:20px}.seg-detail h3{font-size:15px}.seg-detail .seg-price{font-size:15px}.seg-detail ul{margin:8px 14px 0}.seg-detail li{font-size:12px;padding:2px 0 2px 13px}.seg-detail li:before{top:8px}}
+@media(max-width:700px){.seg-top{padding-right:12px}.seg-ico{position:static;transform:none;width:28px;height:28px;margin-bottom:6px}.seg .seg-ico svg{width:17px;height:17px}.seg-detail h3{font-size:12.5px}.seg-detail .seg-price{font-size:13px}}
 .seg{overflow:hidden}
-.seg-detail.seg-check{transform:translateY(-105%);transition:transform .52s cubic-bezier(.22,.8,.3,1),opacity .15s ease,visibility 0s linear .52s}
-.seg:hover .seg-detail.seg-check,.seg.seg-open .seg-detail.seg-check{transform:translateY(0);transition:transform .52s cubic-bezier(.22,.8,.3,1),opacity .15s ease,visibility 0s}
-.seg-check:after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:linear-gradient(-45deg,transparent 6px,var(--receipt) 0) 0 100%/14px 12px repeat-x,linear-gradient(45deg,transparent 6px,var(--receipt) 0) 0 100%/14px 12px repeat-x}
-.seg-check .c-head{text-align:center;font-weight:700;font-size:15px;letter-spacing:.08em;color:var(--ink)}
-.seg-check .c-div{border-top:1px dashed #C9C4B8;margin:8px 0}
-.seg-check .c-row{display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:12.5px;line-height:1.45;color:#4E4E4E;text-align:left}
-.seg-check .c-row .ok{color:var(--signal);font-weight:700;flex:none}
-.seg-check .c-total{font-size:16px;font-weight:700;color:var(--ink)}
-@media(max-width:900px){.seg-check .c-row{font-size:11.5px}.seg-check .c-head{font-size:12.5px}}
 .seg-desc{position:absolute;left:10px;bottom:10px;z-index:2;background:none;border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-size:13px;font-weight:600;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;padding:6px 4px}
 .seg-desc:hover{color:var(--signal)}
 .seg.seg-open .seg-detail{opacity:1;visibility:visible}
@@ -263,6 +262,7 @@ body.modal-open .seg-detail{opacity:0 !important;visibility:hidden !important}
 }
 @media(max-width:560px){.nav-burger{width:36px;height:36px;padding:0 9px;margin-right:8px}.nav-right .nav-phone{display:none}}
 @media(max-width:400px){.logo-img{height:29px}}
+.tile-go,.tile-go .seg-detail{cursor:pointer}
 </style>
 </head>
 <body>
@@ -402,111 +402,136 @@ body.modal-open .seg-detail{opacity:0 !important;visibility:hidden !important}
 <section id="segments" style="background:#E5F1EC">
   <div class="wrap">
     <div class="seg-grid">
-      <div class="seg seg-photo-light bg-resto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 21h16M6 21V8l6-4 6 4v13M10 21v-5h4v5" stroke="#E05643" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Рестораны<div class="seg-detail seg-check">
-        <div class="c-head">РЕСТОРАНЫ</div>
-        <div class="c-div"></div>
-        <div class="c-row"><span>Работа зала: столы, брони и банкеты</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Контроль денег, склада и команды</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Доставка своими курьерами, без агрегаторов</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Бонусы и скидки для постоянных гостей</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>ЕГАИС, маркировка и электронные документы с поставщиками</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>ИИ-помощник, который подсказывает решения</span><span class="ok">✓</span></div>
-        <div class="c-div"></div>
-        <div class="c-row c-total"><span>ИТОГО</span><span>от 8 600 ₽/мес</span></div>
+      <div class="seg seg-photo-light bg-resto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 21h16M6 21V8l6-4 6 4v13M10 21v-5h4v5" stroke="#E05643" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Рестораны<div class="seg-detail">
+        <div class="seg-top">
+          <i class="seg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0zM2.5 16h19"/><circle class="ac" cx="12" cy="6" r="1.2"/><path class="ac" d="M9 19.5h6"/></svg></i>
+          <h3>Рестораны</h3>
+          <p class="seg-price">от&nbsp;8&nbsp;600&nbsp;₽/мес</p>
+        </div>
+        <ul>
+          <li>Работа зала: столы, брони и банкеты</li>
+          <li>Доставка своими курьерами, без агрегаторов</li>
+          <li>Бонусы и скидки для постоянных гостей</li>
+          <li>ЕГАИС, маркировка и электронные документы с поставщиками</li>
+          <li>ИИ-помощник, который подсказывает решения</li>
+        </ul>
       </div><a class="seg-desc" href="restaurant.html">Описание</a><button class="seg-btn" type="button" onclick="stOpen('req-modal')">Подключить</button></div>
-      <div class="seg seg-photo-light bg-coffee"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 8h2a2 2 0 0 1 0 4h-2M5 8h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8ZM8 3v2M12 3v2" stroke="#E05643" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Кофейни и пекарни<div class="seg-detail seg-check">
-        <div class="c-head">КОФЕЙНИ И ПЕКАРНИ</div>
-        <div class="c-div"></div>
-        <div class="c-row"><span>Касса на смартфоне или планшете — iOS и Android</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Товарный учёт и отчёты о продажах — всё в облаке</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Заказы из агрегаторов доставки — сразу на кассу</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Карты лояльности в телефоне гостя</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Запуск за пару часов с помощью ИИ</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Поддержка в чате — бесплатно</span><span class="ok">✓</span></div>
-        <div class="c-div"></div>
-        <div class="c-row c-total"><span>ИТОГО</span><span>2 500 ₽/мес</span></div>
+      <div class="seg seg-photo-light bg-coffee"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 8h2a2 2 0 0 1 0 4h-2M5 8h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8ZM8 3v2M12 3v2" stroke="#E05643" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Кофейни и пекарни<div class="seg-detail">
+        <div class="seg-top">
+          <i class="seg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17c0-6 4-10 9-10s9 4 9 10c-2 1-4 0-4.500-2-.5-2-2-3.500-4.500-3.500S8 13 7.500 15c-.5 2-2.500 3-4.500 2z"/><path d="M8.500 8l1.500 4M15.500 8L14 12"/><path class="ac" d="M11 9.500h2"/></svg></i>
+          <h3>Кофейни и&nbsp;пекарни</h3>
+          <p class="seg-price">2&nbsp;500&nbsp;₽/мес</p>
+        </div>
+        <ul>
+          <li>Касса на смартфоне или планшете — iOS и Android</li>
+          <li>Товарный учёт и отчёты о продажах — всё в облаке</li>
+          <li>Заказы из агрегаторов доставки — сразу на кассу</li>
+          <li>Карты лояльности в телефоне гостя</li>
+          <li>Запуск за пару часов с помощью ИИ</li>
+          <li>Поддержка в чате — бесплатно</li>
+        </ul>
       </div><a class="seg-desc" href="coffee.html">Описание</a><button class="seg-btn" type="button" onclick="stOpen('req-modal')">Подключить</button></div>
-      <div class="seg seg-photo-light bg-bar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h12l-1.5 7.5a4.5 4.5 0 0 1-9 0L6 3ZM12 15v6M8 21h8" stroke="#E05643" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Бары и пабы<div class="seg-detail seg-check">
-        <div class="c-head">БАРЫ И ПАБЫ</div>
-        <div class="c-div"></div>
-        <div class="c-row"><span>Заказы за столами и у барной стойки</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Контроль выручки, склада и смен персонала</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Своя доставка без комиссий агрегаторов</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Скидки и бонусы для завсегдатаев</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>ЕГАИС, маркировка и обмен документами с поставщиками</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>ИИ-помощник для управленческих решений</span><span class="ok">✓</span></div>
-        <div class="c-div"></div>
-        <div class="c-row c-total"><span>ИТОГО</span><span>от 8 600 ₽/мес</span></div>
+      <div class="seg seg-photo-light bg-bar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h12l-1.5 7.5a4.5 4.5 0 0 1-9 0L6 3ZM12 15v6M8 21h8" stroke="#E05643" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Бары и пабы<div class="seg-detail">
+        <div class="seg-top">
+          <i class="seg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6h13l-6.500 7zM11.500 13v6M8 19h7"/><circle class="ac" cx="18" cy="5" r="2"/></svg></i>
+          <h3>Бары и&nbsp;пабы</h3>
+          <p class="seg-price">от&nbsp;8&nbsp;600&nbsp;₽/мес</p>
+        </div>
+        <ul>
+          <li>Заказы за столами и у барной стойки</li>
+          <li>Контроль выручки, склада и смен персонала</li>
+          <li>Скидки и бонусы для завсегдатаев</li>
+          <li>ЕГАИС, маркировка и обмен документами с поставщиками</li>
+          <li>ИИ-помощник для управленческих решений</li>
+        </ul>
       </div><a class="seg-desc" href="bar.html">Описание</a><button class="seg-btn" type="button" onclick="stOpen('req-modal')">Подключить</button></div>
-      <div class="seg seg-photo-light bg-canteen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" stroke="#E05643" stroke-width="1.8"/><path d="M12 6v12M3 12h9" stroke="#E05643" stroke-width="1.8" stroke-linecap="round"/></svg>Столовые<div class="seg-detail seg-check">
-        <div class="c-head">СТОЛОВЫЕ</div>
-        <div class="c-div"></div>
-        <div class="c-row"><span>Быстрая раздача — очередь не скапливается</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Оплата по картам питания и депозитам</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Деньги, склад и персонал под контролем</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Доставка обедов своими силами</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Маркировка и электронный документооборот с поставщиками</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>ИИ-помощник в ежедневной работе</span><span class="ok">✓</span></div>
-        <div class="c-div"></div>
-        <div class="c-row c-total"><span>ИТОГО</span><span>от 8 600 ₽/мес</span></div>
+      <div class="seg seg-photo-light bg-canteen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" stroke="#E05643" stroke-width="1.8"/><path d="M12 6v12M3 12h9" stroke="#E05643" stroke-width="1.8" stroke-linecap="round"/></svg>Столовые<div class="seg-detail">
+        <div class="seg-top">
+          <i class="seg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><rect class="ac" x="6" y="9" width="7" height="5" rx="1"/><circle cx="17" cy="10.500" r="1.300"/><path d="M17 12v3"/></svg></i>
+          <h3>Столовые</h3>
+          <p class="seg-price">от&nbsp;8&nbsp;600&nbsp;₽/мес</p>
+        </div>
+        <ul>
+          <li>Быстрая раздача — очередь не скапливается</li>
+          <li>Оплата по картам питания и депозитам</li>
+          <li>Деньги, склад и персонал под контролем</li>
+          <li>Доставка обедов своими силами</li>
+          <li>Маркировка и электронный документооборот с поставщиками</li>
+          <li>ИИ-помощник в ежедневной работе</li>
+        </ul>
       </div><a class="seg-desc" href="canteen.html">Описание</a><button class="seg-btn" type="button" onclick="stOpen('req-modal')">Подключить</button></div>
-      <div class="seg seg-photo-light bg-cafe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="#E05643" stroke-width="1.8"/><circle cx="12" cy="12" r="3.5" stroke="#E05643" stroke-width="1.8"/><path d="M3.5 2.5v5M1.8 2.5v3a1.7 1.7 0 0 0 3.4 0v-3M20.5 2.5c-1.2 0-2 2-2 4v1.5h2M20.5 2.5v19M3.5 12v9.5" stroke="#E05643" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Кафе<div class="seg-detail seg-check">
-        <div class="c-head">КАФЕ</div>
-        <div class="c-div"></div>
-        <div class="c-row"><span>Касса и кухонный экран — в одном тарифе</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Умный склад, инвентаризация со смартфона</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Табель рабочего времени и конструктор отчётов</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Доставка с кассы плюс агрегаторы</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Карты лояльности в телефоне гостя</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Запуск за пару дней с помощью ИИ</span><span class="ok">✓</span></div>
-        <div class="c-div"></div>
-        <div class="c-row c-total"><span>ИТОГО</span><span>5 000 ₽/мес</span></div>
+      <div class="seg seg-photo-light bg-cafe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="#E05643" stroke-width="1.8"/><circle cx="12" cy="12" r="3.5" stroke="#E05643" stroke-width="1.8"/><path d="M3.5 2.5v5M1.8 2.5v3a1.7 1.7 0 0 0 3.4 0v-3M20.5 2.5c-1.2 0-2 2-2 4v1.5h2M20.5 2.5v19M3.5 12v9.5" stroke="#E05643" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Кафе<div class="seg-detail">
+        <div class="seg-top">
+          <i class="seg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 11h11v3a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 12h1.500a2 2 0 0 1 0 4h-2M4 21h13"/><path class="ac" d="M9 4c-1 1.200 1 2 0 3.500M13 4c-1 1.200 1 2 0 3.500"/></svg></i>
+          <h3>Кафе</h3>
+          <p class="seg-price">5&nbsp;000&nbsp;₽/мес</p>
+        </div>
+        <ul>
+          <li>Касса и кухонный экран — в одном тарифе</li>
+          <li>Умный склад, инвентаризация со смартфона</li>
+          <li>Табель рабочего времени и конструктор отчётов</li>
+          <li>Доставка с кассы плюс агрегаторы</li>
+          <li>Карты лояльности в телефоне гостя</li>
+          <li>Запуск за пару дней с помощью ИИ</li>
+        </ul>
       </div><a class="seg-desc" href="cafe.html">Описание</a><button class="seg-btn" type="button" onclick="stOpen('req-modal')">Подключить</button></div>
-      <div class="seg seg-photo-light bg-delivery"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5M6.5 20a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm11 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" stroke="#E05643" stroke-width="1.8" stroke-linejoin="round"/></svg>Доставка и dark kitchen<div class="seg-detail seg-check">
-        <div class="c-head">ДОСТАВКА И DARK KITCHEN</div>
-        <div class="c-div"></div>
-        <div class="c-row"><span>Все каналы заказов в одной очереди</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Сроки каждого заказа под контролем</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Логистика по-вашему: свои или внешние курьеры</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Бонусы, которые возвращают клиентов</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>ИИ-ассистент и глубокая аналитика</span><span class="ok">✓</span></div>
-        <div class="c-div"></div>
-        <div class="c-row c-total"><span>ИТОГО</span><span>от 8 600 ₽/мес</span></div>
+      <div class="seg seg-photo-light bg-delivery"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5M6.5 20a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm11 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" stroke="#E05643" stroke-width="1.8" stroke-linejoin="round"/></svg>Доставка и dark kitchen<div class="seg-detail">
+        <div class="seg-top">
+          <i class="seg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10h13l-1 10H8zM12 15h4M14.500 13.500L16 15l-1.500 1.500"/><path class="ac" d="M11 10V8a2.500 2.500 0 0 1 5 0v2M2 13h3M3 16h2.500"/></svg></i>
+          <h3>Доставка и&nbsp;dark kitchen</h3>
+          <p class="seg-price">от&nbsp;8&nbsp;600&nbsp;₽/мес</p>
+        </div>
+        <ul>
+          <li>Все каналы заказов в одной очереди</li>
+          <li>Сроки каждого заказа под контролем</li>
+          <li>Логистика по-вашему: свои или внешние курьеры</li>
+          <li>Бонусы, которые возвращают клиентов</li>
+          <li>ИИ-ассистент и глубокая аналитика</li>
+        </ul>
       </div><a class="seg-desc" href="delivery.html">Описание</a><button class="seg-btn" type="button" onclick="stOpen('req-modal')">Подключить</button></div>
-      <div class="seg seg-photo-light bg-fastfood"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14M2 20h20M8 8h3M8 12h3M13 8h3M13 12h3" stroke="#E05643" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Фастфуд<div class="seg-detail seg-check">
-        <div class="c-head">ФАСТФУД</div>
-        <div class="c-div"></div>
-        <div class="c-row"><span>Касса летит — очередь движется</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Деньги, склад и смены под контролем</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Доставка без посредников</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Бонусы и акции для гостей</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Маркировка и документы с поставщиками</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>ИИ-ассистент в ежедневной работе</span><span class="ok">✓</span></div>
-        <div class="c-div"></div>
-        <div class="c-row c-total"><span>ИТОГО</span><span>от 8 600 ₽/мес</span></div>
+      <div class="seg seg-photo-light bg-fastfood"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14M2 20h20M8 8h3M8 12h3M13 8h3M13 12h3" stroke="#E05643" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Фастфуд<div class="seg-detail">
+        <div class="seg-top">
+          <i class="seg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10a8 5.500 0 0 1 16 0zM5 17h14v1a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path class="ac" d="M3 13.500c1.500 0 1.500 1 3 1s1.500-1 3-1 1.500 1 3 1 1.500-1 3-1 1.500 1 3 1 1.500-1 3-1"/></svg></i>
+          <h3>Фастфуд</h3>
+          <p class="seg-price">от&nbsp;8&nbsp;600&nbsp;₽/мес</p>
+        </div>
+        <ul>
+          <li>Касса летит — очередь движется</li>
+          <li>Деньги, склад и смены под контролем</li>
+          <li>Доставка без посредников</li>
+          <li>Бонусы и акции для гостей</li>
+          <li>Маркировка и документы с поставщиками</li>
+          <li>ИИ-ассистент в ежедневной работе</li>
+        </ul>
       </div><a class="seg-desc" href="fastfood.html">Описание</a><button class="seg-btn" type="button" onclick="stOpen('req-modal')">Подключить</button></div>
-      <div class="seg seg-photo-light bg-kiosk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21c4.5-3.5 8-7 8-11a8 8 0 1 0-16 0c0 4 3.5 7.5 8 11Z" stroke="#E05643" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="#E05643" stroke-width="1.8"/></svg>Киоски и стритфуд<div class="seg-detail seg-check">
-        <div class="c-head">КИОСКИ И СТРИТФУД</div>
-        <div class="c-div"></div>
-        <div class="c-row"><span>Касса в смартфоне или планшете</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Товарный учёт и отчёты в облаке</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Заказы из агрегаторов — сразу на кассу</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Электронные карты для постоянных</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Старт за день с помощью ИИ</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Поддержка в чате — бесплатно</span><span class="ok">✓</span></div>
-        <div class="c-div"></div>
-        <div class="c-row c-total"><span>ИТОГО</span><span>2 500 ₽/мес</span></div>
+      <div class="seg seg-photo-light bg-kiosk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21c4.5-3.5 8-7 8-11a8 8 0 1 0-16 0c0 4 3.5 7.5 8 11Z" stroke="#E05643" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="#E05643" stroke-width="1.8"/></svg>Киоски и стритфуд<div class="seg-detail">
+        <div class="seg-top">
+          <i class="seg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 11v9h14v-9M3 8l2-4h14l2 4M5 16h14"/><path class="ac" d="M3 8a2.250 2.250 0 0 0 4.500 0a2.250 2.250 0 0 0 4.500 0a2.250 2.250 0 0 0 4.500 0a2.250 2.250 0 0 0 4.500 0"/></svg></i>
+          <h3>Киоски и&nbsp;стритфуд</h3>
+          <p class="seg-price">2&nbsp;500&nbsp;₽/мес</p>
+        </div>
+        <ul>
+          <li>Касса в смартфоне или планшете</li>
+          <li>Товарный учёт и отчёты в облаке</li>
+          <li>Заказы из агрегаторов — сразу на кассу</li>
+          <li>Электронные карты для постоянных</li>
+          <li>Старт за день с помощью ИИ</li>
+          <li>Поддержка в чате — бесплатно</li>
+        </ul>
       </div><a class="seg-desc" href="kiosk.html">Описание</a><button class="seg-btn" type="button" onclick="stOpen('req-modal')">Подключить</button></div>
-      <div class="seg seg-photo-light bg-chain"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v3M12 6c-4 0-7 3-7 7v1h14v-1c0-4-3-7-7-7ZM3 17h18M5 21h14" stroke="#E05643" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Сети заведений<div class="seg-detail seg-check">
-        <div class="c-head">СЕТИ ЗАВЕДЕНИЙ</div>
-        <div class="c-div"></div>
-        <div class="c-row"><span>Инструменты под точки любого формата</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Финансы, склад и персонал — из одного центра</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Своя доставка: колл-центр и логистика</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Масштабирование и франшиза без хаоса</span><span class="ok">✓</span></div>
-        <div class="c-row"><span>Управление фабрикой-кухней</span><span class="ok">✓</span></div>
-        <div class="c-div"></div>
-        <div class="c-row c-total"><span>ИТОГО</span><span>от 10 600 ₽/мес</span></div>
+      <div class="seg seg-photo-light bg-chain"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v3M12 6c-4 0-7 3-7 7v1h14v-1c0-4-3-7-7-7ZM3 17h18M5 21h14" stroke="#E05643" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Сети заведений<div class="seg-detail">
+        <div class="seg-top">
+          <i class="seg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3L9.500 5.500V9h5V5.500zM6 14l-2.500 2.500V20h5v-3.500zM18 14l-2.500 2.500V20h5v-3.500z"/><path class="ac" d="M12 9v2.500M6 14v-2.500h12V14"/></svg></i>
+          <h3>Сети заведений</h3>
+          <p class="seg-price">от&nbsp;10&nbsp;600&nbsp;₽/мес</p>
+        </div>
+        <ul>
+          <li>Инструменты под точки любого формата</li>
+          <li>Финансы, склад и персонал — из одного центра</li>
+          <li>Своя доставка: колл-центр и логистика</li>
+          <li>Масштабирование и франшиза без хаоса</li>
+          <li>Управление фабрикой-кухней</li>
+        </ul>
       </div><a class="seg-desc" href="chain.html">Описание</a><button class="seg-btn" type="button" onclick="stOpen('req-modal')">Подключить</button></div>
     </div>
   </div>
@@ -544,6 +569,33 @@ body.modal-open .seg-detail{opacity:0 !important;visibility:hidden !important}
         fill: #E05643;
       }
     </style>
+<style id="phone-fonts">
+/* Шрифты на телефоне (28.12.2026): блок одинаковый на всех страницах, при правке менять везде */
+@media(max-width:600px){
+  .help-card p,.launch-steps p,.srv p,.rv-text,.px-intro,.cb-wide>p{font-size:16.5px}
+  .mod li,.sv-top p,.sv-list li,.px-groups h4,.px-groups li,.cb-card>p,.cb-wide h4,.cb-wide li,.pf-lead,.pf li,.pf-detail .pf-lead,.pf-detail li,.pf-body>p,.ai-card p,.eq p,.eq .price,.eq-note,.step p,.pick-kit li,.lic-kit li,.lic-btn-ghost,.lic-rows li b,.hero p.hero-note,.trust-item span,.contact-line b,.calc-name,.calc-price,.calc-qty input,.calc-next,.hero-tariff-price,.mini-name,.mini-price,.mini-qty input,.mini-next,.mini-more,.pick-all,.px-name b,.rv-who b,.srv-more,.mob-menu details a,.site-foot,.foot-h,.site-foot .foot-mail{font-size:16px}
+  .hero-kicker{font-size:16px!important}
+  .mod .extra,.calc-note,.calc-unit,.calc-list,.calc-total,.calc-total .calc-all,.calc-small,.mini-small,.lic-price span,.lic-note,.rv-meta,.rv-res span,.rv-who span,.form-note,form label,.consent,.cmp,.cmp-note,.px-zoom figcaption,.pick-tabs button,.fmt-chips a,.fmt-chips button,.foot-copy,.foot-revs span,footer,.updated,table{font-size:15px}
+  .crumbs,.cmp thead th,.cmp-card .cmp thead th,.cmp tr.g th,.cmp small,.mini-name small,.px-name small,.px-count,.hero-tariff-name,.calc-lv button{font-size:14px}
+  .mod .tag,.mod-nav,.sv-tag,.sv-sub,.px-tag,.px-badge,.pf .tag,.cb-wide .tag,.srv .tag,.ai-txt .tag,.px-g figcaption,.mod-pics figcaption{font-size:13.5px}
+  .lic-tag,.lic-badge,.pick-eyebrow,.pick-tag,.mini-cap,.hero-fig figcaption,.ai-pic figcaption,.pf-src,.seg-desc,.seg-btn{font-size:13px}
+  .px{grid-template-columns:minmax(0,1fr)}
+  .px-head{grid-template-columns:minmax(0,1fr)}
+  .px-tag{white-space:normal}
+  .px-top{flex-wrap:wrap}
+}
+@media(max-width:370px){
+  .calc-opt{grid-template-columns:auto minmax(0,1fr)}
+  .calc-opt .calc-price{grid-column:2;margin-left:0}
+  .lic-rows li{flex-wrap:wrap;gap:2px 14px}
+  .lic-rows li span{flex:1 1 calc(100% - 40px)}
+  .lic-rows li b{margin-left:auto}
+  .rv-res{flex-wrap:wrap;gap:6px 14px}
+  .px-list{grid-template-columns:minmax(0,1fr)}
+  .px-name{min-width:0;overflow-wrap:anywhere}
+  th,td{overflow-wrap:anywhere}
+}
+</style>
     <clipPath id="clip-path-f" transform="translate(-277.07 -262.33)">
       <rect class="cls-1" width="841.89" height="595.28"/>
     </clipPath>
@@ -718,6 +770,36 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.qu
   m.addEventListener('click',function(e){if(e.target.closest('a'))close();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
   window.addEventListener('resize',function(){if(window.innerWidth>900)close();});
+})();
+</script>
+<script>
+/* Плитка целиком ведёт в свой раздел; кнопки и ссылки на ней работают как раньше. Плитки без ссылки на раздел не нажимаются */
+(function(){
+  document.querySelectorAll('.seg,.pf-photo').forEach(function(t){
+    var a=t.querySelector('a.seg-desc[href],a.srv-more[href]');if(!a)return;
+    t.classList.add('tile-go');
+    function own(e){return e.target.closest('a,button');}
+    t.addEventListener('click',function(e){
+      if(own(e)||String(window.getSelection()))return;
+      if(e.ctrlKey||e.metaKey||e.shiftKey)window.open(a.href,'_blank');else location.href=a.href;
+    });
+    t.addEventListener('mousedown',function(e){if(e.button===1&&!own(e))e.preventDefault();});
+    t.addEventListener('auxclick',function(e){if(e.button===1&&!own(e))window.open(a.href,'_blank');});
+  });
+})();
+</script>
+<script>
+/* Второй слой плиток: пункты, которые не помещаются целиком, убираются */
+(function(){
+  function fit(){
+    document.querySelectorAll('.seg-detail ul').forEach(function(u){
+      var li=[].slice.call(u.children),cut=false;li.forEach(function(x){x.classList.remove('is-cut');});
+      var end=u.getBoundingClientRect().bottom+.5;
+      li.map(function(x){return x.getBoundingClientRect().bottom>end;}).forEach(function(over,i){cut=cut||over;if(cut)li[i].classList.add('is-cut');});
+    });
+  }
+  fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 })();
 </script>
 </body>

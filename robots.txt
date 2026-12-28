@@ -1,0 +1,9 @@
+User-agent: *
+Disallow:
+
+# Yandex: calculator parameters do not create separate pages
+User-agent: Yandex
+Disallow:
+Clean-param: pos&kkt&acq&printer&pro
+
+Sitemap: https://resto.st54.ru/sitemap.xml
