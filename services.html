@@ -164,13 +164,26 @@ a.srv-more{text-decoration:none}
 .pf-detail li{font-size:14px;padding:2px 0 2px 18px}
 .pf-detail .pf-lead{font-size:14.5px}
 .pf-photo:hover .pf-detail,.pf-photo:focus-within .pf-detail{opacity:1;visibility:visible}
+/* второй слой: белая шапка со значком, список на сером (как на formats.html) */
+.pf-photo .pf-detail{padding:0;background:#F5F7FA}
+.pf-top{position:relative;flex:none;background:#fff;border-bottom:1px dashed #B8C6D4;padding:18px 20px 14px 24px}
+.pf-top .pf-lead{margin-bottom:0}
+.pf-ico{float:right;margin:0 0 6px 12px;width:46px;height:46px;border-radius:10px;background:#FCEBE6;display:grid;place-items:center}
+.pf-ico svg{display:block;width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pf-ico .ac{stroke:var(--signal)}
+.pf-photo .pf-detail ul{margin:10px 24px 0}
+.pf-detail>.srv-more,.pf-detail>.pf-acts{margin-left:24px;margin-right:24px;padding-top:8px;padding-bottom:16px}
+.pf-detail>.pf-acts{width:auto}
+@media(max-width:1000px){.pf-top{padding-top:15px;padding-bottom:12px}}
+@media(max-width:600px){.pf-photo{min-height:440px}.pf-ico{width:38px;height:38px}.pf-ico svg{width:22px;height:22px}}
+@media(max-width:370px){.pf-photo{min-height:480px}}
 body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
-.services-tint .pf.bg-cloud{background-image:url(img/iikoweb-card.jpg)}
-.services-tint .pf.bg-support{background-image:url(img/iikofront-card.jpg)}
-.services-tint .pf.bg-cto{background-image:url(img/sol-products-card.jpg)}
-.services-tint .pf.bg-training{background-image:url(img/iikowaiter-card.jpg)}
-.services-tint .pf.bg-audit{background-image:url(img/iikodashboard-card.jpg)}
-.services-tint .pf.bg-gov{background-image:url(img/sol-egais-card.jpg)}
+.services-tint .pf.bg-cloud{background-image:url(img/svc-cloud.webp)}
+.services-tint .pf.bg-support{background-image:url(img/svc-support.webp)}
+.services-tint .pf.bg-cto{background-image:url(img/svc-cto.webp)}
+.services-tint .pf.bg-training{background-image:url(img/svc-training.webp)}
+.services-tint .pf.bg-audit{background-image:url(img/svc-audit.webp)}
+.services-tint .pf.bg-gov{background-image:url(img/svc-gov.webp)}
 /* окна «Подробнее» (как в products.html) */
 .srv-more{margin-top:auto;padding:14px 0 0;align-self:flex-start;background:none;border:none;cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:700;color:var(--signal)}
 .srv-more:hover{text-decoration:underline}
@@ -274,7 +287,7 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
 .tile-go,.tile-go .seg-detail{cursor:pointer}
 </style>
 </head>
-<body>
+<body data-section="ПО и услуги">
 
 <header>
   <div class="wrap nav">
@@ -415,11 +428,14 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
           <a class="srv-more" href="iikocloud.html">Смотреть тарифы →</a>
         </div>
         <div class="pf-body pf-detail">
-          <span class="tag">Тарифы iikoCloud</span>
-          <h3>Купить iiko: четыре тарифа</h3>
-          <p class="pf-lead">Облачная iiko по подписке — от одной мобильной кассы до сети.</p>
+          <div class="pf-top">
+            <i class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18a4.500 4.500 0 0 1-.600-8.960A6 6 0 0 1 18 9.500a4.250 4.250 0 0 1-.500 8.500z"/><path class="ac" d="M10.500 16v-5h2.200a1.500 1.500 0 0 1 0 3H9.500M9.500 15.200h3"/></svg></i>
+            <span class="tag">Тарифы iikoCloud</span>
+            <h3>Купить iiko: четыре тарифа</h3>
+            <p class="pf-lead">Облачная iiko по подписке — от одной мобильной кассы до сети.</p>
+          </div>
           <ul>
-            <li>Корнер 2 500 ₽, Кафе 5 000 ₽, Профессиональный 8 600 ₽, Корпоративный 10 600 ₽ в месяц.</li>
+            <li>Корнер 2 700 ₽, Кафе 5 500 ₽, Профессиональный 9 000 ₽, Корпоративный 11 100 ₽ в месяц.</li>
             <li>Таблица, что входит в каждый тариф.</li>
             <li>Поможем выбрать и подключим.</li>
           </ul>
@@ -433,9 +449,12 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
           <a class="srv-more" href="support.html">Смотреть тарифы →</a>
         </div>
         <div class="pf-body pf-detail">
-          <span class="tag">Тарифы сопровождения</span>
-          <h3>Инженер на&nbsp;связи после запуска</h3>
-          <p class="pf-lead">Поддержка, обновления и выезды по абонентской плате.</p>
+          <div class="pf-top">
+            <i class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.500"/><rect x="17" y="13" width="4" height="6" rx="1.500"/><path class="ac" d="M19 19c0 1.500-1.500 2.500-4 2.500h-2"/></svg></i>
+            <span class="tag">Тарифы сопровождения</span>
+            <h3>Инженер на&nbsp;связи после запуска</h3>
+            <p class="pf-lead">Поддержка, обновления и выезды по абонентской плате.</p>
+          </div>
           <ul>
             <li>Базовый — бесплатно, Стандарт от 3 000 ₽, Корпоративный от 5 000 ₽ за точку.</li>
             <li>Удалённо решаем большинство вопросов за минуты.</li>
@@ -451,9 +470,12 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
           <a class="srv-more" href="cto.html">Подробнее →</a>
         </div>
         <div class="pf-body pf-detail">
-          <span class="tag">ЦТО кассы и сервис</span>
-          <h3>Регистрация, ремонт, ОФД</h3>
-          <p class="pf-lead">Центр технического обслуживания кассовой техники.</p>
+          <div class="pf-top">
+            <i class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h10v9H4zM6 11V5h6v6M7 14h4M7 17h2"/><path class="ac" d="M15.500 13.500l4.500-4.500a1.800 1.800 0 0 0-2.500-2.500L13 11M19.500 16l1.500 1.500-2 2-1.500-1.500"/></svg></i>
+            <span class="tag">ЦТО кассы и сервис</span>
+            <h3>Регистрация, ремонт, ОФД</h3>
+            <p class="pf-lead">Центр технического обслуживания кассовой техники.</p>
+          </div>
           <ul>
             <li>Регистрация ККТ, замена фискального накопителя, договор с ОФД.</li>
             <li>Ремонт касс: запчасти на популярные модели на складе.</li>
@@ -469,9 +491,12 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
           <a class="srv-more" href="training.html">Подробнее →</a>
         </div>
         <div class="pf-body pf-detail">
-          <span class="tag">Обучение</span>
-          <h3>Команда, которая умеет работать в&nbsp;iiko</h3>
-          <p class="pf-lead">От первого знакомства с системой до углублённых курсов.</p>
+          <div class="pf-top">
+            <i class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.500 9L12 4.500 21.500 9 12 13.500z"/><path d="M6.500 11v4.500c1.500 1.500 3.500 2 5.500 2s4-.5 5.500-2V11"/><path class="ac" d="M21.500 9v5"/></svg></i>
+            <span class="tag">Обучение</span>
+            <h3>Команда, которая умеет работать в&nbsp;iiko</h3>
+            <p class="pf-lead">От первого знакомства с системой до углублённых курсов.</p>
+          </div>
           <ul>
             <li>Кассиры, калькуляторы, управляющие — каждому своя программа.</li>
             <li>Онлайн или у вас в заведении, без экзаменов.</li>
@@ -487,9 +512,12 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
           <a class="srv-more" href="audit.html">Подробнее →</a>
         </div>
         <div class="pf-body pf-detail">
-          <span class="tag">Аудит</span>
-          <h3>Где заведение теряет деньги</h3>
-          <p class="pf-lead">Проверяем учёт и показываем, что исправить.</p>
+          <div class="pf-top">
+            <i class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h5M8 7.500h6M8 10.500h4"/><circle class="ac" cx="15.500" cy="15" r="3.500"/><path class="ac" d="M18 17.500l3 3"/></svg></i>
+            <span class="tag">Аудит</span>
+            <h3>Где заведение теряет деньги</h3>
+            <p class="pf-lead">Проверяем учёт и показываем, что исправить.</p>
+          </div>
           <ul>
             <li>Аудит «Честного знака», складского и управленческого учёта.</li>
             <li>Портфельный анализ меню: что продвигать, что убирать.</li>
@@ -505,9 +533,12 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
           <a class="srv-more" href="gov.html">Подробнее →</a>
         </div>
         <div class="pf-body pf-detail">
-          <span class="tag">Госсистемы</span>
-          <h3>ЕГАИС, Честный знак, Меркурий</h3>
-          <p class="pf-lead">Три государственные системы — одна касса, которая отчитывается во все.</p>
+          <div class="pf-top">
+            <i class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M4.500 9.500h15M12 3l8 4.500H4zM6.500 9.500v8M10 9.500v8M14 9.500v8M17.500 9.500v8"/><path class="ac" d="M10.500 6.500h3"/></svg></i>
+            <span class="tag">Госсистемы</span>
+            <h3>ЕГАИС, Честный знак, Меркурий</h3>
+            <p class="pf-lead">Три государственные системы — одна касса, которая отчитывается во все.</p>
+          </div>
           <ul>
             <li>Подключение, настройка обмена с iiko, обучение персонала.</li>
             <li>Порционный учёт алкоголя, разрешительный режим, гашение ВСД.</li>
@@ -554,13 +585,25 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
 /* Телефон: кнопки быстрого выбора подразделов скрыты */
 @media(max-width:600px){.hero .fmt-chips{display:none}}
 </style>
+<style>
+/* Окно заявки: откуда и по какому вопросу обращается клиент, для калькулятора — товары и сумма */
+#req-modal .cb-card,#cb-modal .cb-card{max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto}
+.req-ctx{background:#F5F7FA;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 18px;font-size:15px;line-height:1.4;color:var(--ink)}
+.req-ctx small{display:block;font-size:13px;color:var(--ink-soft);margin-bottom:3px}
+.req-ctx b{font-weight:700}
+.req-ctx ul{list-style:none;margin:8px 0 0;padding:0;border-top:1px dashed #CCD3DA}
+.req-ctx li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:14px}
+.req-ctx li span:last-child{white-space:nowrap;font-weight:600}
+.req-ctx .req-sum{display:flex;justify-content:space-between;gap:12px;border-top:1px dashed #CCD3DA;margin-top:4px;padding-top:8px;font-weight:700}
+.req-ctx .req-sum+small{margin:2px 0 0;text-align:right}
+</style>
 <style id="phone-fonts">
 /* Шрифты на телефоне (28.12.2026): блок одинаковый на всех страницах, при правке менять везде */
 @media(max-width:600px){
   .help-card p,.launch-steps p,.srv p,.rv-text,.px-intro,.cb-wide>p{font-size:16.5px}
   .mod li,.sv-top p,.sv-list li,.px-groups h4,.px-groups li,.cb-card>p,.cb-wide h4,.cb-wide li,.pf-lead,.pf li,.pf-detail .pf-lead,.pf-detail li,.pf-body>p,.ai-card p,.eq p,.eq .price,.eq-note,.step p,.pick-kit li,.lic-kit li,.lic-btn-ghost,.lic-rows li b,.hero p.hero-note,.trust-item span,.contact-line b,.calc-name,.calc-price,.calc-qty input,.calc-next,.hero-tariff-price,.mini-name,.mini-price,.mini-qty input,.mini-next,.mini-more,.pick-all,.px-name b,.rv-who b,.srv-more,.mob-menu details a,.site-foot,.foot-h,.site-foot .foot-mail{font-size:16px}
   .hero-kicker{font-size:16px!important}
-  .mod .extra,.calc-note,.calc-unit,.calc-list,.calc-total,.calc-total .calc-all,.calc-small,.mini-small,.lic-price span,.lic-note,.rv-meta,.rv-res span,.rv-who span,.form-note,form label,.consent,.cmp,.cmp-note,.px-zoom figcaption,.pick-tabs button,.fmt-chips a,.fmt-chips button,.foot-copy,.foot-revs span,footer,.updated,table{font-size:15px}
+  .mod .extra,.calc-note,.calc-model,.eq-model,.calc-unit,.calc-list,.calc-total,.calc-total .calc-all,.calc-small,.mini-small,.lic-price span,.lic-note,.rv-meta,.rv-res span,.rv-who span,.form-note,form label,.consent,.cmp,.cmp-note,.px-zoom figcaption,.pick-tabs button,.fmt-chips a,.fmt-chips button,.foot-copy,.foot-revs span,footer,.updated,table{font-size:15px}
   .crumbs,.cmp thead th,.cmp-card .cmp thead th,.cmp tr.g th,.cmp small,.mini-name small,.px-name small,.px-count,.hero-tariff-name,.calc-lv button{font-size:14px}
   .mod .tag,.mod-nav,.sv-tag,.sv-sub,.px-tag,.px-badge,.pf .tag,.cb-wide .tag,.srv .tag,.ai-txt .tag,.px-g figcaption,.mod-pics figcaption{font-size:13.5px}
   .lic-tag,.lic-badge,.pick-eyebrow,.pick-tag,.mini-cap,.hero-fig figcaption,.ai-pic figcaption,.pf-src,.seg-desc,.seg-btn{font-size:13px}
@@ -771,6 +814,71 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.qu
     t.addEventListener('mousedown',function(e){if(e.button===1&&!own(e))e.preventDefault();});
     t.addEventListener('auxclick',function(e){if(e.button===1&&!own(e))window.open(a.href,'_blank');});
   });
+})();
+</script>
+<script id="order-ctx">
+/* Заявка с указанием раздела и вопроса. Скрипт одинаковый на всех страницах, при правке менять везде.
+   Раздел — из <body data-section>, вопрос — по карточке, в которой нажали кнопку (или из data-topic кнопки).
+   Калькуляторы кладут комплект в window.stOrder. Вместе с формой уходят скрытые поля:
+   section — раздел, topic — вопрос, items — товары и цены построчно, sum — сумма, page — страница */
+(function(){
+  var btn=null,base=window.stOpen,F=['section','topic','items','sum','page'];
+  function txt(e){if(!e)return '';e=e.cloneNode(true);e.querySelectorAll('br').forEach(function(x){x.replaceWith(' ');});return e.textContent.replace(/[\s\u00a0]+/g,' ').trim();}
+  function q(e,s){return txt(e&&e.querySelector(s));}
+  function price(e){if(!e)return '';var b=q(e,'b');return b?b+' '+txt(e).slice(b.length).trim():txt(e);}
+  function where(b){
+    var s=document.body.dataset.section||'',x=b&&b.closest('section');
+    if(s==='Главная'&&x){var h=q(x,'h2');if(h)s+=' → '+h.replace(/\.$/,'');}
+    return s;
+  }
+  function what(b){
+    var c;if(!b)return {topic:txt(document.querySelector('h1'))};
+    if(b.dataset.topic)return {topic:b.dataset.topic};
+    if((c=b.closest('.lic-card'))){
+      var t=q(c,'.lic-tag'),h=q(c,'h3');
+      if(c.querySelector('.lic-rows'))return {topic:t+': '+h};
+      return {topic:'Тариф «'+t.charAt(0)+t.slice(1).toLowerCase()+'» — '+h,sum:price(c.querySelector('.lic-price'))};
+    }
+    if((c=b.closest('.seg')))return {topic:'Подключить iiko: '+q(c,'.seg-top h3'),sum:q(c,'.seg-price')};
+    if((c=b.closest('.pf-cell')))return {topic:q(c,'.pf-name')};
+    if((c=b.closest('.sv-card')))return {topic:q(c,'h3')};
+    if((c=b.closest('.cb-overlay')))return {topic:q(c,'.tag')||q(c,'h3')};
+    if(b.closest('#px-panel'))return {topic:txt(document.getElementById('px-tag'))};
+    if((c=b.closest('.hero')))return {topic:q(c,'h1'),sum:price(c.querySelector('.hero-tariff-price'))};
+    if((c=b.closest('.cta')))return {topic:'Общая заявка: «'+q(c,'h2')+'»'};
+    return {topic:q(b.closest('section'),'h2')||txt(document.querySelector('h1'))};
+  }
+  function title(t){return t==='Подключить'?'Заявка на подключение':!t||t==='Обсудить'?'Оставить заявку':t;}
+  function put(form,d){F.forEach(function(n){
+    var i=form.querySelector('input[type=hidden][name='+n+']');
+    if(!i){i=document.createElement('input');i.type='hidden';i.name=n;form.appendChild(i);}
+    i.value=d[n]||'';
+  });}
+  function el(tag,text,cls){var e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;}
+  function pair(tag,a,b,cls){var e=el(tag,'',cls);e.appendChild(el('span',a));e.appendChild(el('span',b));return e;}
+  function show(card,d,o){
+    var box=card.querySelector('.req-ctx');if(!box){box=el('div','','req-ctx');card.insertBefore(box,card.querySelector('form'));}
+    box.textContent='';box.appendChild(el('small',d.section));box.appendChild(el('b',d.topic));
+    if(o){var ul=el('ul');o.items.forEach(function(x){ul.appendChild(pair('li',x[0],x[1]));});box.appendChild(ul);
+      box.appendChild(pair('div','Сумма',o.sum,'req-sum'));if(o.next)box.appendChild(el('small',o.next));}
+    else if(d.sum)box.appendChild(pair('div','Цена',d.sum,'req-sum'));
+  }
+  document.addEventListener('click',function(e){var b=e.target.closest('button,a');if(b)btn=b;},true);
+  window.stOpen=function(id){
+    var m=document.getElementById(id),o=window.stOrder,d;window.stOrder=null;
+    if(id==='req-modal'){
+      d=o?{topic:o.topic,sum:o.sum+(o.next?'. '+o.next:''),items:o.items.map(function(x){return x[0]+' — '+x[1];}).join('\n')}:what(btn);
+      d.section=where(btn);d.page=location.pathname;
+      put(m.querySelector('form'),d);show(m.querySelector('.cb-card'),d,o);
+      document.getElementById('req-title').textContent=o?'Заказ комплекта':title(txt(btn).replace(/\s*→$/,''));
+      m.querySelector('.cb-card').scrollTop=0;
+    }else if(id==='cb-modal'){
+      put(m.querySelector('form'),{section:where(null),topic:'Заказ звонка',page:location.pathname});
+    }
+    base(id);
+  };
+  var f=document.querySelector('#contact form');
+  if(f)put(f,{section:where(f),topic:'Расчёт стоимости',page:location.pathname});
 })();
 </script>
 </body>

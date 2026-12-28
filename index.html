@@ -388,6 +388,7 @@ details .a{padding:0 0 22px;color:var(--ink-soft);max-width:760px}
 .mini-row{display:grid;grid-template-columns:minmax(0,1fr) auto 112px;gap:6px 14px;align-items:center;padding:10px 0;border-top:1px dashed #CCD3DA}
 .mini-row[hidden]{display:none}
 .mini-name{font-size:15px;font-weight:700;line-height:1.3}
+.mini-name .mini-model{color:var(--ink)}
 .mini-name small{display:block;font-size:12.5px;font-weight:500;color:var(--ink-soft)}
 .mini-price{font:700 14px 'JetBrains Mono',monospace;text-align:right;white-space:nowrap}
 .mini-qty{display:inline-flex;border:1px solid #CCD3DA;border-radius:8px;overflow:hidden;background:#fff}
@@ -614,7 +615,7 @@ footer a{color:var(--ink-soft)}
 }
 </style>
 </head>
-<body>
+<body data-section="Главная">
 
 <header>
   <div class="wrap nav">
@@ -867,28 +868,28 @@ footer a{color:var(--ink-soft)}
         <h3 id="pick-h">Зал и&nbsp;кухня на&nbsp;связи</h3>
         <p id="pick-copy">Официант принимает заказ у стола, повар видит его на экране, а продажи попадают в учёт.</p>
         <div class="mini" id="mini">
-          <div class="mini-row" data-eq="pos" data-name="POS-моноблок" data-price="40000">
-            <span class="mini-name">POS-моноблок<small>от 40&nbsp;000&nbsp;₽ за штуку</small></span>
+          <div class="mini-row" data-eq="pos" data-name="POS-моноблок" data-price="53000" data-model="АТОЛ Нео 16 V3, 15,6″, 256 ГБ, Windows 10">
+            <span class="mini-name">POS-моноблок<small class="mini-model">АТОЛ Нео 16 V3, 15,6″, 256 ГБ, Windows 10</small><small>от 53&nbsp;000&nbsp;₽ за штуку</small></span>
             <span class="mini-qty"><button type="button" data-d="-1" aria-label="POS-моноблок: убрать одну">−</button><input type="number" min="0" max="99" step="1" value="1" inputmode="numeric" aria-label="POS-моноблок: количество"><button type="button" data-d="1" aria-label="POS-моноблок: добавить одну">+</button></span>
-            <span class="mini-price">от 40&nbsp;000&nbsp;₽</span>
+            <span class="mini-price">от 53&nbsp;000&nbsp;₽</span>
           </div>
-          <div class="mini-row" data-eq="kkt" data-name="Онлайн-касса" data-price="25000">
-            <span class="mini-name">Онлайн-касса<small>от 25&nbsp;000&nbsp;₽ за штуку</small></span>
+          <div class="mini-row" data-eq="kkt" data-name="Онлайн-касса" data-price="52000" data-model="АТОЛ 22 v2 с ФН на 15 месяцев">
+            <span class="mini-name">Онлайн-касса<small class="mini-model">АТОЛ 22 v2 с ФН на 15 месяцев</small><small>от 52&nbsp;000&nbsp;₽ за штуку</small></span>
             <span class="mini-qty"><button type="button" data-d="-1" aria-label="Онлайн-касса: убрать одну">−</button><input type="number" min="0" max="99" step="1" value="1" inputmode="numeric" aria-label="Онлайн-касса: количество"><button type="button" data-d="1" aria-label="Онлайн-касса: добавить одну">+</button></span>
-            <span class="mini-price">от 25&nbsp;000&nbsp;₽</span>
+            <span class="mini-price">от 52&nbsp;000&nbsp;₽</span>
           </div>
           <div class="mini-row" data-eq="acq" data-name="Терминал эквайринга" data-price="0">
             <span class="mini-name">Терминал эквайринга<small>цену уточним при расчёте</small></span>
             <span class="mini-qty"><button type="button" data-d="-1" aria-label="Терминал эквайринга: убрать одну">−</button><input type="number" min="0" max="99" step="1" value="1" inputmode="numeric" aria-label="Терминал эквайринга: количество"><button type="button" data-d="1" aria-label="Терминал эквайринга: добавить одну">+</button></span>
             <span class="mini-price">по запросу</span>
           </div>
-          <div class="mini-row" data-eq="printer" data-name="Принтер чеков" data-price="8000">
-            <span class="mini-name">Принтер чеков<small>от 8&nbsp;000&nbsp;₽ за штуку</small></span>
+          <div class="mini-row" data-eq="printer" data-name="Принтер чеков" data-price="9900" data-model="Birch CP-Q3">
+            <span class="mini-name">Принтер чеков<small class="mini-model">Birch CP-Q3</small><small>от 9&nbsp;900&nbsp;₽ за штуку</small></span>
             <span class="mini-qty"><button type="button" data-d="-1" aria-label="Принтер чеков: убрать одну">−</button><input type="number" min="0" max="99" step="1" value="1" inputmode="numeric" aria-label="Принтер чеков: количество"><button type="button" data-d="1" aria-label="Принтер чеков: добавить одну">+</button></span>
-            <span class="mini-price">от 8&nbsp;000&nbsp;₽</span>
+            <span class="mini-price">от 9&nbsp;900&nbsp;₽</span>
           </div>
           <label class="mini-row mini-soft" data-sw="pro">
-            <input type="checkbox" checked><span class="mini-name"><span id="mini-tn">iiko Тариф Pro</span><small id="mini-tu">8&nbsp;600&nbsp;₽ за кассу</small></span><span class="mini-price">8&nbsp;600&nbsp;₽/мес</span>
+            <input type="checkbox" checked><span class="mini-name"><span id="mini-tn">iiko Тариф Pro</span><small id="mini-tu">9&nbsp;000&nbsp;₽ за кассу</small></span><span class="mini-price">9&nbsp;000&nbsp;₽/мес</span>
           </label>
         </div>
       </div>
@@ -899,7 +900,7 @@ footer a{color:var(--ink-soft)}
         <div class="pick-scene-bot"><span id="pick-flow">Зал → Кухня → Расчёт</span><span>Схема работы</span></div>
       </div>
       <div class="mini-sum">
-        <div aria-live="polite"><span class="mini-cap">ОБЩАЯ СУММА</span><b class="mini-all" id="mini-all">от 81&nbsp;600&nbsp;₽</b><span class="mini-next" id="mini-next">Далее от 8&nbsp;600&nbsp;₽ в&nbsp;месяц</span></div>
+        <div aria-live="polite"><span class="mini-cap">ОБЩАЯ СУММА</span><b class="mini-all" id="mini-all">от 123&nbsp;900&nbsp;₽</b><span class="mini-next" id="mini-next">Далее от 9&nbsp;000&nbsp;₽ в&nbsp;месяц</span></div>
         <p class="mini-small" id="mini-small"></p>
         <div class="mini-acts"><button type="button" class="pick-cta" id="mini-order">Заказать решение</button><a class="mini-more" id="mini-more" href="restaurant.html#calc">Добавить опции</a></div>
       </div>
@@ -919,14 +920,14 @@ footer a{color:var(--ink-soft)}
       <article class="lic-card">
         <span class="lic-tag">КОРНЕР</span>
         <h3>Кофе-пойнты и&nbsp;фудтраки</h3>
-        <div class="lic-price"><b>2 500&nbsp;₽</b><span>в месяц за заведение</span></div>
+        <div class="lic-price"><b>2 700&nbsp;₽</b><span>в месяц за заведение</span></div>
         <ul class="pick-kit lic-kit"><li>Мобильная касса iOS / Android</li><li>Учёт товаров в облаке</li><li>Готовые отчёты в облаке</li><li>Заказы от агрегаторов</li><li>Электронные карты лояльности</li></ul>
         <button type="button" class="lic-btn lic-btn-ghost" onclick="stOpen('req-modal')">Подключить</button>
       </article>
       <article class="lic-card">
         <span class="lic-tag">КАФЕ</span>
         <h3>Небольшие заведения</h3>
-        <div class="lic-price"><b>5 000&nbsp;₽</b><span>в месяц за заведение</span></div>
+        <div class="lic-price"><b>5 500&nbsp;₽</b><span>в месяц за заведение</span></div>
         <ul class="pick-kit lic-kit"><li>Касса + кухонный экран (Windows)</li><li>Умный склад, инвентаризация со смартфона</li><li>Табель и конструктор отчётов</li><li>Доставка на кассе и агрегаторы</li><li>Электронные карты лояльности</li></ul>
         <button type="button" class="lic-btn lic-btn-ghost" onclick="stOpen('req-modal')">Подключить</button>
       </article>
@@ -934,14 +935,14 @@ footer a{color:var(--ink-soft)}
         <span class="lic-badge">Выбирают чаще всего</span>
         <span class="lic-tag">ПРОФЕССИОНАЛЬНЫЙ</span>
         <h3>Рестораны и&nbsp;сети</h3>
-        <div class="lic-price"><b>8 600&nbsp;₽</b><span>в месяц за кассу</span></div>
+        <div class="lic-price"><b>9 000&nbsp;₽</b><span>в месяц за кассу</span></div>
         <ul class="pick-kit lic-kit"><li>Финансы, склад, персонал</li><li>Алкоголь и ЕГАИС</li><li>iikoWeb, iikoOffice, iikoChain</li><li>Лояльность iikoCard</li><li>Сторонние приложения (API)</li></ul>
         <button type="button" class="pick-cta lic-btn" onclick="stOpen('req-modal')">Подключить</button>
       </article>
       <article class="lic-card">
         <span class="lic-tag">КОРПОРАТИВНЫЙ</span>
         <h3>Крупные сети</h3>
-        <div class="lic-price"><b>10 600&nbsp;₽</b><span>в месяц за кассу</span></div>
+        <div class="lic-price"><b>11 100&nbsp;₽</b><span>в месяц за кассу</span></div>
         <ul class="pick-kit lic-kit"><li>Всё из «Профессионального»</li><li>Контроль свежести блюд</li><li>Колл-центр и этапы доставки</li><li>Wallet и RFM-анализ</li><li>Управление франшизой</li></ul>
         <button type="button" class="lic-btn lic-btn-ghost" onclick="stOpen('req-modal')">Подключить</button>
       </article>
@@ -1077,13 +1078,25 @@ footer a{color:var(--ink-soft)}
         fill: #E05643;
       }
     </style>
+<style>
+/* Окно заявки: откуда и по какому вопросу обращается клиент, для калькулятора — товары и сумма */
+#req-modal .cb-card,#cb-modal .cb-card{max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto}
+.req-ctx{background:#F5F7FA;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 18px;font-size:15px;line-height:1.4;color:var(--ink)}
+.req-ctx small{display:block;font-size:13px;color:var(--ink-soft);margin-bottom:3px}
+.req-ctx b{font-weight:700}
+.req-ctx ul{list-style:none;margin:8px 0 0;padding:0;border-top:1px dashed #CCD3DA}
+.req-ctx li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:14px}
+.req-ctx li span:last-child{white-space:nowrap;font-weight:600}
+.req-ctx .req-sum{display:flex;justify-content:space-between;gap:12px;border-top:1px dashed #CCD3DA;margin-top:4px;padding-top:8px;font-weight:700}
+.req-ctx .req-sum+small{margin:2px 0 0;text-align:right}
+</style>
 <style id="phone-fonts">
 /* Шрифты на телефоне (28.12.2026): блок одинаковый на всех страницах, при правке менять везде */
 @media(max-width:600px){
   .help-card p,.launch-steps p,.srv p,.rv-text,.px-intro,.cb-wide>p{font-size:16.5px}
   .mod li,.sv-top p,.sv-list li,.px-groups h4,.px-groups li,.cb-card>p,.cb-wide h4,.cb-wide li,.pf-lead,.pf li,.pf-detail .pf-lead,.pf-detail li,.pf-body>p,.ai-card p,.eq p,.eq .price,.eq-note,.step p,.pick-kit li,.lic-kit li,.lic-btn-ghost,.lic-rows li b,.hero p.hero-note,.trust-item span,.contact-line b,.calc-name,.calc-price,.calc-qty input,.calc-next,.hero-tariff-price,.mini-name,.mini-price,.mini-qty input,.mini-next,.mini-more,.pick-all,.px-name b,.rv-who b,.srv-more,.mob-menu details a,.site-foot,.foot-h,.site-foot .foot-mail{font-size:16px}
   .hero-kicker{font-size:16px!important}
-  .mod .extra,.calc-note,.calc-unit,.calc-list,.calc-total,.calc-total .calc-all,.calc-small,.mini-small,.lic-price span,.lic-note,.rv-meta,.rv-res span,.rv-who span,.form-note,form label,.consent,.cmp,.cmp-note,.px-zoom figcaption,.pick-tabs button,.fmt-chips a,.fmt-chips button,.foot-copy,.foot-revs span,footer,.updated,table{font-size:15px}
+  .mod .extra,.calc-note,.calc-model,.eq-model,.calc-unit,.calc-list,.calc-total,.calc-total .calc-all,.calc-small,.mini-small,.lic-price span,.lic-note,.rv-meta,.rv-res span,.rv-who span,.form-note,form label,.consent,.cmp,.cmp-note,.px-zoom figcaption,.pick-tabs button,.fmt-chips a,.fmt-chips button,.foot-copy,.foot-revs span,footer,.updated,table{font-size:15px}
   .crumbs,.cmp thead th,.cmp-card .cmp thead th,.cmp tr.g th,.cmp small,.mini-name small,.px-name small,.px-count,.hero-tariff-name,.calc-lv button{font-size:14px}
   .mod .tag,.mod-nav,.sv-tag,.sv-sub,.px-tag,.px-badge,.pf .tag,.cb-wide .tag,.srv .tag,.ai-txt .tag,.px-g figcaption,.mod-pics figcaption{font-size:13.5px}
   .lic-tag,.lic-badge,.pick-eyebrow,.pick-tag,.mini-cap,.hero-fig figcaption,.ai-pic figcaption,.pf-src,.seg-desc,.seg-btn{font-size:13px}
@@ -1240,20 +1253,23 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.qu
 })();
 </script>
 <script>
-/* Упрощённый калькулятор на плашках форматов. Цены техники — в data-price, тарифов — в T; те же, что в #calc на страницах форматов.
+/* Упрощённый калькулятор на плашках форматов. Цены и модели техники (eq) и тарифы — в T; те же, что в #calc на страницах форматов.
    per:1 — тариф за каждую кассу, 0 — за заведение; nopos — моноблок не показываем (касса работает на планшете или смартфоне) */
 (function(){
   var root=document.getElementById('mini');if(!root)return;
-  var $=function(id){return document.getElementById(id);},NB='\u00a0',auto='',pro=root.querySelector('[data-sw=pro]');
+  var $=function(id){return document.getElementById(id);},NB='\u00a0',pro=root.querySelector('[data-sw=pro]');
   var rows=[].slice.call(root.querySelectorAll('[data-eq]'));
   var T={
-    rest:{f:'Ресторан',page:'restaurant.html',n:'iiko Тариф Pro',p:8600,per:1},
-    coffee:{f:'Кофейня',page:'coffee.html',n:'Тариф «Кофейня»',p:2500,per:0,nopos:1},
-    fast:{f:'Фастфуд',page:'fastfood.html',n:'iiko Тариф Pro',p:8600,per:1},
-    delivery:{f:'Доставка',page:'delivery.html',n:'iiko Тариф Pro',p:8600,per:1}
+    rest:{f:'Ресторан',page:'restaurant.html',eq:{pos:[53000,'АТОЛ Нео 16 V3, 15,6″, 256 ГБ, Windows 10'],kkt:[52000,'АТОЛ 22 v2 с ФН на 15 месяцев'],printer:[9900,'Birch CP-Q3']},n:'iiko Тариф Pro',p:9000,per:1},
+    coffee:{f:'Кофейня',page:'coffee.html',eq:{pos:[49000,'АТОЛ Нео 16 V3, 15,6″, Windows 10'],kkt:[38000,'АТОЛ 35Ф с ФН на 15 месяцев'],printer:[7200,'АТОЛ RP-310-UL']},n:'Тариф «Кофейня»',p:2700,per:0,nopos:1},
+    fast:{f:'Фастфуд',page:'fastfood.html',eq:{pos:[54500,'АТОЛ Нео 15 V3, 15″, 256 ГБ, Windows 10'],kkt:[53000,'АТОЛ 27Ф с ФН на 15 месяцев'],printer:[11500,'АТОЛ Jett']},n:'iiko Тариф Pro',p:9000,per:1},
+    delivery:{f:'Доставка',page:'delivery.html',eq:{pos:[49000,'АТОЛ Нео 16 V3, 15,6″, Windows 10'],kkt:[45000,'АТОЛ 20Ф с ФН на 15 месяцев'],printer:[9900,'Birch CP-Q3']},n:'iiko Тариф Pro',p:9000,per:1}
   },cur='rest',saved={};
   function rub(n){return String(n).replace(/\B(?=(\d{3})+$)/g,NB)+NB+'₽';}
   function qty(r){var v=parseInt(r.querySelector('input').value,10);return isNaN(v)?0:Math.max(0,Math.min(99,v));}
+  /* скидка iiko на все кассы (iiko.ru/pricing, 28.12.2026): 2 — 22,5%, 3–49 — 35%, 50–99 — 37,5% */
+  function off(n){return n>49?37.5:n>2?35:n>1?22.5:0;}
+  function offText(n){return off(n)?', скидка '+String(off(n)).replace('.',',')+'%':'';}
   function calc(){
     var eq=0,sw=0,kkt=1,ask=false,L=[],Q=[],c=T[cur];
     rows.forEach(function(r){
@@ -1261,32 +1277,35 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.qu
       var q=qty(r),p=+r.dataset.price;r.classList.toggle('is-off',!q);Q.push(r.dataset.eq+'='+q);
       r.querySelector('.mini-price').textContent=p?(q?'от ':'')+rub(p*q):(q?'по запросу':rub(0));
       if(r.dataset.eq==='kkt')kkt=Math.max(1,q);
-      if(q){eq+=p*q;if(!p)ask=true;L.push(r.dataset.name+' × '+q);}
+      if(q){eq+=p*q;if(!p)ask=true;L.push([r.dataset.name+(r.dataset.model?' ('+r.dataset.model+')':'')+' × '+q,p?'от '+rub(p*q):'по запросу']);}
     });
-    var on=pro.querySelector('input').checked,m=c.p*(c.per?kkt:1);
+    var on=pro.querySelector('input').checked,m=c.per?Math.round(c.p*kkt*(1-off(kkt)/100)):c.p;
+    $('mini-tu').textContent=rub(c.p)+(c.per?' за кассу'+offText(kkt):' за заведение');
     pro.classList.toggle('is-off',!on);pro.querySelector('.mini-price').textContent=rub(m)+'/мес';Q.push('pro='+(on?1:0));
-    if(on){sw=m;L.push(c.n+(c.per?' × '+kkt:''));}
+    if(on){sw=m;L.push([c.n+(c.per?' × '+kkt+offText(kkt):''),rub(m)+'/мес']);}
     $('mini-all').textContent=(eq+sw?'от ':'')+rub(eq+sw);
     $('mini-next').textContent=sw?'Далее от '+rub(sw)+' в'+NB+'месяц':'';
     $('mini-small').textContent=!L.length?'Выберите хотя бы одну позицию.':(sw?(eq?'Оборудование и первый месяц ПО. ':'Первый месяц ПО. '):'')+(ask?'Терминал эквайринга в сумму не входит.':'');
     $('mini-order').disabled=!L.length;
     $('mini-more').href=c.page+'?'+Q.join('&')+'#calc';
-    return 'Комплект «'+c.f+'»: '+L.join('; ')+'. Сумма '+$('mini-all').textContent+(sw?', из них ПО '+rub(sw)+'/мес':'')+'.';
+    return {topic:'Комплект «'+c.f+'»',items:L,sum:$('mini-all').textContent,next:$('mini-next').textContent};
   }
   /* смена вкладки: у каждого формата свой набранный комплект */
   window.stMini=function(k){
     if(!T[k]||k===cur)return;
     saved[cur]=rows.map(qty).concat(pro.querySelector('input').checked);cur=k;
     var c=T[k],s=saved[k]||[1,1,1,1,true];
+    /* у каждого формата своя техника: цена и модель */
+    rows.forEach(function(r){var e=c.eq[r.dataset.eq];if(!e)return;r.dataset.price=e[0];r.dataset.model=e[1];r.querySelector('.mini-model').textContent=e[1];r.querySelector('small:not(.mini-model)').textContent='от '+rub(e[0])+' за штуку';});
     rows.forEach(function(r,i){r.querySelector('input').value=s[i];if(r.dataset.eq==='pos')r.hidden=!!c.nopos;});
     pro.querySelector('input').checked=s[4];
-    $('mini-tn').textContent=c.n;$('mini-tu').textContent=rub(c.p)+' за '+(c.per?'кассу':'заведение');
+    $('mini-tn').textContent=c.n;
     calc();
   };
   root.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var r=b.closest('.mini-row');r.querySelector('input').value=Math.max(0,Math.min(99,qty(r)+(+b.dataset.d)));calc();});
   root.addEventListener('input',calc);
   root.addEventListener('change',function(e){if(e.target.type==='number')e.target.value=qty(e.target.closest('.mini-row'));calc();});
-  $('mini-order').addEventListener('click',function(){var c=$('req-comment'),t=calc();if(!c.value||c.value===auto){c.value=auto=t.slice(0,640);}stOpen('req-modal');});
+  $('mini-order').addEventListener('click',function(){window.stOrder=calc();stOpen('req-modal');});
   window.addEventListener('pageshow',calc);
   calc();
 })();
@@ -1346,6 +1365,71 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.qu
   center();
   L.forEach(function(x){var g=document.querySelector(x[0]);if(g)['pointerdown','wheel','keydown','focusin'].forEach(function(n){g.addEventListener(n,function(){moved=true;},{passive:true});});});
   window.addEventListener('load',center);window.addEventListener('resize',center);
+})();
+</script>
+<script id="order-ctx">
+/* Заявка с указанием раздела и вопроса. Скрипт одинаковый на всех страницах, при правке менять везде.
+   Раздел — из <body data-section>, вопрос — по карточке, в которой нажали кнопку (или из data-topic кнопки).
+   Калькуляторы кладут комплект в window.stOrder. Вместе с формой уходят скрытые поля:
+   section — раздел, topic — вопрос, items — товары и цены построчно, sum — сумма, page — страница */
+(function(){
+  var btn=null,base=window.stOpen,F=['section','topic','items','sum','page'];
+  function txt(e){if(!e)return '';e=e.cloneNode(true);e.querySelectorAll('br').forEach(function(x){x.replaceWith(' ');});return e.textContent.replace(/[\s\u00a0]+/g,' ').trim();}
+  function q(e,s){return txt(e&&e.querySelector(s));}
+  function price(e){if(!e)return '';var b=q(e,'b');return b?b+' '+txt(e).slice(b.length).trim():txt(e);}
+  function where(b){
+    var s=document.body.dataset.section||'',x=b&&b.closest('section');
+    if(s==='Главная'&&x){var h=q(x,'h2');if(h)s+=' → '+h.replace(/\.$/,'');}
+    return s;
+  }
+  function what(b){
+    var c;if(!b)return {topic:txt(document.querySelector('h1'))};
+    if(b.dataset.topic)return {topic:b.dataset.topic};
+    if((c=b.closest('.lic-card'))){
+      var t=q(c,'.lic-tag'),h=q(c,'h3');
+      if(c.querySelector('.lic-rows'))return {topic:t+': '+h};
+      return {topic:'Тариф «'+t.charAt(0)+t.slice(1).toLowerCase()+'» — '+h,sum:price(c.querySelector('.lic-price'))};
+    }
+    if((c=b.closest('.seg')))return {topic:'Подключить iiko: '+q(c,'.seg-top h3'),sum:q(c,'.seg-price')};
+    if((c=b.closest('.pf-cell')))return {topic:q(c,'.pf-name')};
+    if((c=b.closest('.sv-card')))return {topic:q(c,'h3')};
+    if((c=b.closest('.cb-overlay')))return {topic:q(c,'.tag')||q(c,'h3')};
+    if(b.closest('#px-panel'))return {topic:txt(document.getElementById('px-tag'))};
+    if((c=b.closest('.hero')))return {topic:q(c,'h1'),sum:price(c.querySelector('.hero-tariff-price'))};
+    if((c=b.closest('.cta')))return {topic:'Общая заявка: «'+q(c,'h2')+'»'};
+    return {topic:q(b.closest('section'),'h2')||txt(document.querySelector('h1'))};
+  }
+  function title(t){return t==='Подключить'?'Заявка на подключение':!t||t==='Обсудить'?'Оставить заявку':t;}
+  function put(form,d){F.forEach(function(n){
+    var i=form.querySelector('input[type=hidden][name='+n+']');
+    if(!i){i=document.createElement('input');i.type='hidden';i.name=n;form.appendChild(i);}
+    i.value=d[n]||'';
+  });}
+  function el(tag,text,cls){var e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;}
+  function pair(tag,a,b,cls){var e=el(tag,'',cls);e.appendChild(el('span',a));e.appendChild(el('span',b));return e;}
+  function show(card,d,o){
+    var box=card.querySelector('.req-ctx');if(!box){box=el('div','','req-ctx');card.insertBefore(box,card.querySelector('form'));}
+    box.textContent='';box.appendChild(el('small',d.section));box.appendChild(el('b',d.topic));
+    if(o){var ul=el('ul');o.items.forEach(function(x){ul.appendChild(pair('li',x[0],x[1]));});box.appendChild(ul);
+      box.appendChild(pair('div','Сумма',o.sum,'req-sum'));if(o.next)box.appendChild(el('small',o.next));}
+    else if(d.sum)box.appendChild(pair('div','Цена',d.sum,'req-sum'));
+  }
+  document.addEventListener('click',function(e){var b=e.target.closest('button,a');if(b)btn=b;},true);
+  window.stOpen=function(id){
+    var m=document.getElementById(id),o=window.stOrder,d;window.stOrder=null;
+    if(id==='req-modal'){
+      d=o?{topic:o.topic,sum:o.sum+(o.next?'. '+o.next:''),items:o.items.map(function(x){return x[0]+' — '+x[1];}).join('\n')}:what(btn);
+      d.section=where(btn);d.page=location.pathname;
+      put(m.querySelector('form'),d);show(m.querySelector('.cb-card'),d,o);
+      document.getElementById('req-title').textContent=o?'Заказ комплекта':title(txt(btn).replace(/\s*→$/,''));
+      m.querySelector('.cb-card').scrollTop=0;
+    }else if(id==='cb-modal'){
+      put(m.querySelector('form'),{section:where(null),topic:'Заказ звонка',page:location.pathname});
+    }
+    base(id);
+  };
+  var f=document.querySelector('#contact form');
+  if(f)put(f,{section:where(f),topic:'Расчёт стоимости',page:location.pathname});
 })();
 </script>
 </body>
