@@ -188,6 +188,8 @@ body.modal-open .seg-detail{opacity:0 !important;visibility:hidden !important}
 @media(max-width:560px){.seg-btn{font-size:11px;padding:4px 9px;right:7px;bottom:7px}}
 .seg svg{flex:none;width:34px;height:34px}
 @media(max-width:560px){.seg-grid{grid-template-columns:1fr 1fr}.seg{font-size:14.5px;gap:10px;padding:12px}}
+/* Телефон: «Описание» над кнопкой «Подключить», чтобы не налезали */
+@media(max-width:600px){.seg-desc{left:8px;right:8px;bottom:42px;text-align:center}.seg-btn{left:8px;right:8px;bottom:8px;padding:6px 9px}.seg-detail{padding-bottom:78px}}
 .hero p{max-width:720px;margin-bottom:0}
 .fmt-chips{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:28px}
 .fmt-chips a{display:inline-flex;align-items:center;gap:7px;padding:9px 14px 9px 12px;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
@@ -569,6 +571,10 @@ body.modal-open .seg-detail{opacity:0 !important;visibility:hidden !important}
         fill: #E05643;
       }
     </style>
+<style>
+/* Телефон: кнопки быстрого выбора подразделов скрыты */
+@media(max-width:600px){.hero .fmt-chips{display:none}}
+</style>
 <style id="phone-fonts">
 /* Шрифты на телефоне (28.12.2026): блок одинаковый на всех страницах, при правке менять везде */
 @media(max-width:600px){
@@ -593,7 +599,7 @@ body.modal-open .seg-detail{opacity:0 !important;visibility:hidden !important}
   .rv-res{flex-wrap:wrap;gap:6px 14px}
   .px-list{grid-template-columns:minmax(0,1fr)}
   .px-name{min-width:0;overflow-wrap:anywhere}
-  th,td{overflow-wrap:anywhere}
+  table:not(.cmp) :is(th,td){overflow-wrap:anywhere}
 }
 </style>
     <clipPath id="clip-path-f" transform="translate(-277.07 -262.33)">

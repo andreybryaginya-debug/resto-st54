@@ -528,6 +528,7 @@ body.modal-open .srv-detail{opacity:0 !important;visibility:hidden !important}
         </div>
         <div class="px-groups" id="px-groups"></div>
       </article>
+      <div class="px-pager"><button type="button" id="px-prev2" aria-label="Предыдущий модуль">&#8592;</button><span><span id="px-cur2">1</span>/9</span><button type="button" id="px-next2" aria-label="Следующий модуль">&#8594;</button></div>
       <div class="px-zoom" id="px-zoom" role="dialog" aria-modal="true" aria-label="Картинка крупно">
         <button class="px-zoom-x" type="button" aria-label="Закрыть">&#10005;</button>
         <figure><img id="px-zoom-img" src="" alt=""><figcaption id="px-zoom-cap"></figcaption></figure>
@@ -983,6 +984,22 @@ body.modal-open .srv-detail{opacity:0 !important;visibility:hidden !important}
         fill: #E05643;
       }
     </style>
+<style>
+/* Телефон: списка выбора и кнопок вверху нет — листаем стрелками (в плашке и под ней) или пальцем */
+.px-pager{display:none}
+@media(max-width:600px){
+  .hero .fmt-chips,.px-list{display:none}
+  .px-top .px-ctrl{order:-1;flex:1 0 100%;display:flex;align-items:center;gap:8px}
+  .px-ctrl .px-count{margin-right:auto}
+  .px-arr{width:44px;height:44px}
+  .px{gap:12px}
+  .px-pager{display:flex;align-items:center;justify-content:center;gap:14px;font-size:17px;font-weight:700;color:var(--ink)}
+  .px-pager>span{min-width:44px;text-align:center}
+  .px-pager button{width:48px;height:48px;border:0;padding:0;background:none;font:400 24px/1 'Manrope',sans-serif;color:var(--ink);cursor:pointer}
+  .px-pager button:active{color:var(--signal)}
+  .px-panel{touch-action:pan-y pinch-zoom;scroll-margin-top:84px}
+}
+</style>
 <style id="phone-fonts">
 /* Шрифты на телефоне (28.12.2026): блок одинаковый на всех страницах, при правке менять везде */
 @media(max-width:600px){
@@ -1007,7 +1024,7 @@ body.modal-open .srv-detail{opacity:0 !important;visibility:hidden !important}
   .rv-res{flex-wrap:wrap;gap:6px 14px}
   .px-list{grid-template-columns:minmax(0,1fr)}
   .px-name{min-width:0;overflow-wrap:anywhere}
-  th,td{overflow-wrap:anywhere}
+  table:not(.cmp) :is(th,td){overflow-wrap:anywhere}
 }
 </style>
     <clipPath id="clip-path-f" transform="translate(-277.07 -262.33)">
@@ -1235,6 +1252,28 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.qu
   m.addEventListener('click',function(e){if(e.target.closest('a'))close();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
   window.addEventListener('resize',function(){if(window.innerWidth>900)close();});
+})();
+</script>
+<script>
+/* Телефон: листание панели пальцем влево-вправо, как стрелками */
+(function(){
+  var p=document.getElementById('px-panel'),mq=window.matchMedia('(max-width:600px)'),x=0,y=0,t=0,on=false;if(!p)return;
+  function go(id){
+    document.getElementById(id).click();
+    if(p.getBoundingClientRect().top<0)p.scrollIntoView({block:'start'});
+  }
+  var c=document.getElementById('px-cur'),c2=document.getElementById('px-cur2');
+  function num(){c2.textContent=+c.textContent;}
+  new MutationObserver(num).observe(c,{childList:true});num();
+  ['px-prev','px-next'].forEach(function(id){document.getElementById(id+'2').addEventListener('click',function(){go(id);});});
+  p.addEventListener('touchstart',function(e){on=mq.matches&&e.touches.length===1;if(on){x=e.touches[0].clientX;y=e.touches[0].clientY;t=Date.now();}},{passive:true});
+  p.addEventListener('touchcancel',function(){on=false;},{passive:true});
+  p.addEventListener('touchend',function(e){
+    if(!on)return;on=false;
+    var a=e.changedTouches[0],dx=a.clientX-x,dy=a.clientY-y;
+    if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.5||Date.now()-t>1000)return;
+    go(dx<0?'px-next':'px-prev');
+  },{passive:true});
 })();
 </script>
 </body>

@@ -562,6 +562,10 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
         fill: #E05643;
       }
     </style>
+<style>
+/* Телефон: кнопки быстрого выбора подразделов скрыты */
+@media(max-width:600px){.hero .fmt-chips{display:none}}
+</style>
 <style id="phone-fonts">
 /* Шрифты на телефоне (28.12.2026): блок одинаковый на всех страницах, при правке менять везде */
 @media(max-width:600px){
@@ -586,7 +590,7 @@ body.modal-open .pf-detail{opacity:0 !important;visibility:hidden !important}
   .rv-res{flex-wrap:wrap;gap:6px 14px}
   .px-list{grid-template-columns:minmax(0,1fr)}
   .px-name{min-width:0;overflow-wrap:anywhere}
-  th,td{overflow-wrap:anywhere}
+  table:not(.cmp) :is(th,td){overflow-wrap:anywhere}
 }
 </style>
     <clipPath id="clip-path-f" transform="translate(-277.07 -262.33)">

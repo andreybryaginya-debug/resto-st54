@@ -596,6 +596,18 @@ form .btn{width:100%;justify-content:center;margin-top:8px}
         fill: #E05643;
       }
     </style>
+<style>
+/* Телефон: полоса с итогом калькулятора внизу экрана; появляется после первого действия в калькуляторе */
+.calc-bar{display:none}
+@media(max-width:600px){
+  .calc-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 18px;border-radius:16px;background:#172153;color:#fff;box-shadow:0 12px 30px rgba(25,28,30,.32);transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform .25s,visibility .25s}
+  .calc-bar.is-on{transform:none;visibility:visible}
+  .calc-bar-sum{min-width:0;font-size:14px;line-height:1.35;color:#D5D9EA}
+  .calc-bar-sum b{display:block;font-family:'Unbounded',sans-serif;font-size:19px;line-height:1.3;color:#fff;white-space:nowrap}
+  .calc-bar .btn{flex:none;padding:13px 24px;justify-content:center}
+  .calc-bar .btn:disabled{background:#3A4677;color:#B4BAD3;cursor:default}
+}
+</style>
 <style id="phone-fonts">
 /* Шрифты на телефоне (28.12.2026): блок одинаковый на всех страницах, при правке менять везде */
 @media(max-width:600px){
@@ -620,7 +632,7 @@ form .btn{width:100%;justify-content:center;margin-top:8px}
   .rv-res{flex-wrap:wrap;gap:6px 14px}
   .px-list{grid-template-columns:minmax(0,1fr)}
   .px-name{min-width:0;overflow-wrap:anywhere}
-  th,td{overflow-wrap:anywhere}
+  table:not(.cmp) :is(th,td){overflow-wrap:anywhere}
 }
 </style>
     <clipPath id="clip-path-f" transform="translate(-277.07 -262.33)">
@@ -851,6 +863,28 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.qu
   }
   window.addEventListener('pageshow',calc);
   calc();
+})();
+</script>
+<div class="calc-bar" id="calc-bar" role="region" aria-label="Итог калькулятора">
+  <span class="calc-bar-sum"><b id="calc-bar-all"></b><span id="calc-bar-next"></span></span>
+  <button type="button" class="btn btn-primary" id="calc-bar-buy">Купить</button>
+</div>
+<script>
+/* Полоса с итогом на телефоне: суммы берёт из блока «Итого», «Купить» работает как «Заказать решение».
+   Видна, пока посетитель в калькуляторе и сам блок «Итого» ещё не на экране */
+(function(){
+  var $=function(id){return document.getElementById(id);},root=$('calc'),bar=$('calc-bar'),all=$('calc-all'),used=false;
+  if(!root||!all)return;
+  function place(){
+    var h=window.innerHeight,on=used&&root.getBoundingClientRect().top<h*.6&&all.getBoundingClientRect().bottom>h;
+    bar.classList.toggle('is-on',on);
+  }
+  function sync(){$('calc-bar-all').textContent=all.textContent;$('calc-bar-next').textContent=$('calc-next').textContent;$('calc-bar-buy').disabled=$('calc-order').disabled;place();}
+  function use(e){if(e.target.closest('.calc-row')&&(e.type!=='click'||e.target.closest('button'))){used=true;sync();}}
+  ['click','input','change'].forEach(function(n){root.addEventListener(n,use);});
+  $('calc-bar-buy').addEventListener('click',function(){$('calc-order').click();});
+  window.addEventListener('scroll',place,{passive:true});window.addEventListener('resize',place);window.addEventListener('pageshow',sync);
+  sync();
 })();
 </script>
 </body>

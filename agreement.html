@@ -54,7 +54,7 @@ footer{padding:24px 0;border-top:1px solid var(--line);font-size:14px;color:var(
   .rv-res{flex-wrap:wrap;gap:6px 14px}
   .px-list{grid-template-columns:minmax(0,1fr)}
   .px-name{min-width:0;overflow-wrap:anywhere}
-  th,td{overflow-wrap:anywhere}
+  table:not(.cmp) :is(th,td){overflow-wrap:anywhere}
 }
 </style>
 </head>
