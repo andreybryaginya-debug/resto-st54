@@ -405,6 +405,7 @@ details .a{padding:0 0 22px;color:var(--ink-soft);max-width:760px}
 .mini-all{display:block;font-family:'Unbounded',sans-serif;font-size:25px;line-height:1.35}
 .mini-next{display:block;font-size:15px;font-weight:600}
 .mini-next:empty{display:none}
+.mini-sum .per{color:var(--signal);font-weight:800}
 .mini-small{font-size:12.5px;line-height:1.45;color:#B4BAD3;margin:6px 0 14px}
 .mini-acts{display:flex;flex-wrap:wrap;gap:10px}
 .mini-acts>*{flex:1 1 auto;justify-content:center;white-space:nowrap}
@@ -1284,7 +1285,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.qu
     pro.classList.toggle('is-off',!on);pro.querySelector('.mini-price').textContent=rub(m)+'/мес';Q.push('pro='+(on?1:0));
     if(on){sw=m;L.push([c.n+(c.per?' × '+kkt+offText(kkt):''),rub(m)+'/мес']);}
     $('mini-all').textContent=(eq+sw?'от ':'')+rub(eq+sw);
-    $('mini-next').textContent=sw?'Далее от '+rub(sw)+' в'+NB+'месяц':'';
+    $('mini-next').innerHTML=sw?'Далее от '+rub(sw)+' <span class="per">в'+NB+'месяц</span>':'';
     $('mini-small').textContent=!L.length?'Выберите хотя бы одну позицию.':(sw?(eq?'Оборудование и первый месяц ПО. ':'Первый месяц ПО. '):'')+(ask?'Терминал эквайринга в сумму не входит.':'');
     $('mini-order').disabled=!L.length;
     $('mini-more').href=c.page+'?'+Q.join('&')+'#calc';

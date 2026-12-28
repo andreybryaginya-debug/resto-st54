@@ -268,6 +268,7 @@ form .btn{width:100%;justify-content:center;margin-top:8px}
 .calc-all b{display:block;font-family:'Unbounded',sans-serif;font-size:25px;line-height:1.3}
 .calc-next{display:block;font-family:'Manrope',sans-serif;font-size:15px;font-weight:600;margin-top:4px}
 .calc-next:empty{display:none}
+.calc-sum .per{color:var(--signal);font-weight:800}
 .calc-small{font-family:'Manrope',sans-serif;font-size:12.5px;line-height:1.45;color:#B4BAD3;margin:6px 0 16px}
 .calc-sum .btn{font-family:'Manrope',sans-serif;width:100%;justify-content:center}
 .calc-sum .btn:disabled{background:#3A4677;color:#B4BAD3;cursor:default}
@@ -466,7 +467,7 @@ form .btn{width:100%;justify-content:center;margin-top:8px}
         <ul class="calc-list" id="calc-list"></ul>
         <div class="calc-total" aria-live="polite">
           <div><span>Оборудование, разово</span><b id="calc-eq"></b></div>
-          <div><span>ПО, в месяц</span><b id="calc-sw"></b></div>
+          <div><span>ПО, <span class="per">в&nbsp;месяц</span></span><b id="calc-sw"></b></div>
           <div class="calc-all">ОБЩАЯ СУММА<b id="calc-all"></b><span class="calc-next" id="calc-next"></span></div>
         </div>
         <p class="calc-small" id="calc-small"></p>
@@ -840,7 +841,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.qu
   var rows=function(s){return [].slice.call(root.querySelectorAll(s));};
   function rub(n){return String(n).replace(/\B(?=(\d{3})+$)/g,NB)+NB+'₽';}
   function qty(r){var v=parseInt(r.querySelector('input').value,10);return isNaN(v)?0:Math.max(0,Math.min(99,v));}
-  function add(name,val,cap){var li=document.createElement('li');if(cap)li.className='calc-cap';var s=document.createElement('span');s.textContent=name;li.appendChild(s);if(val){var b=document.createElement('b');b.textContent=val;li.appendChild(b);}$('calc-list').appendChild(li);}
+  function add(name,val,cap){var li=document.createElement('li');if(cap)li.className='calc-cap';var s=document.createElement('span');s.textContent=name;li.appendChild(s);if(val){var b=document.createElement('b');b.innerHTML=val.replace(/мес$/,'<span class="per">мес</span>');li.appendChild(b);}$('calc-list').appendChild(li);}
   /* скидка iiko на все кассы (iiko.ru/pricing, 28.12.2026): 2 — 22,5%, 3–49 — 35%, 50–99 — 37,5% */
   function off(n){return n>49?37.5:n>2?35:n>1?22.5:0;}
   function offText(n){return off(n)?', скидка '+String(off(n)).replace('.',',')+'%':'';}
@@ -863,7 +864,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.qu
     var none=!E.length&&!W.length;if(none)add('Пока ничего не выбрано');
     $('calc-eq').textContent=(eq?'от ':'')+rub(eq);$('calc-sw').textContent=(sw?'от ':'')+rub(sw);
     $('calc-all').textContent=(eq+sw?'от ':'')+rub(eq+sw);
-    $('calc-next').textContent=sw?'Далее от '+rub(sw)+' в'+NB+'месяц':'';
+    $('calc-next').innerHTML=sw?'Далее от '+rub(sw)+' <span class="per">в'+NB+'месяц</span>':'';
     $('calc-small').textContent=none?'Выберите хотя бы одну позицию.':(sw?(eq?'Оборудование и первый месяц ПО. ':'Первый месяц ПО. '):'')+(more?'Позиции «по запросу» в сумму не входят. ':ask?'Терминал эквайринга в сумму не входит. ':'')+'Точную цену подтвердим в расчёте.';
     $('calc-order').disabled=none;
     return {topic:'Комплект «'+root.dataset.fmt+'»',items:E.map(function(x){return [x[2]?x[0].replace(' × ',' ('+x[2]+') × '):x[0],x[1]];}).concat(W),sum:$('calc-all').textContent,next:$('calc-next').textContent};
