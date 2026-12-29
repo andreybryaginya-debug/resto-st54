@@ -423,20 +423,24 @@ form .btn{width:100%;justify-content:center;margin-top:8px}
             <span class="calc-name">Онлайн-касса</span><span class="calc-model">АТОЛ 27Ф с ФН на 15 месяцев</span><span class="calc-unit">от 53&nbsp;000&nbsp;₽ за штуку</span>
             <div class="calc-line"><span class="calc-qty"><button type="button" data-d="-1" aria-label="Онлайн-касса: убрать одну">−</button><input type="number" min="0" max="99" step="1" value="1" inputmode="numeric" aria-label="Онлайн-касса: количество"><button type="button" data-d="1" aria-label="Онлайн-касса: добавить одну">+</button></span><span class="calc-price">от 53&nbsp;000&nbsp;₽</span></div>
           </div>
-          <div class="calc-row" data-eq="acq" data-name="Терминал эквайринга" data-price="0">
-            <span class="calc-name">Терминал эквайринга</span><span class="calc-unit">цену уточним при расчёте</span>
-            <div class="calc-line"><span class="calc-qty"><button type="button" data-d="-1" aria-label="Терминал эквайринга: убрать одну">−</button><input type="number" min="0" max="99" step="1" value="1" inputmode="numeric" aria-label="Терминал эквайринга: количество"><button type="button" data-d="1" aria-label="Терминал эквайринга: добавить одну">+</button></span><span class="calc-price">по запросу</span></div>
-          </div>
           <div class="calc-row" data-eq="printer" data-name="Принтер чеков" data-price="11500" data-model="АТОЛ Jett">
             <span class="calc-name">Принтер чеков</span><span class="calc-model">АТОЛ Jett</span><span class="calc-unit">от 11&nbsp;500&nbsp;₽ за штуку</span>
             <div class="calc-line"><span class="calc-qty"><button type="button" data-d="-1" aria-label="Принтер чеков: убрать одну">−</button><input type="number" min="0" max="99" step="1" value="1" inputmode="numeric" aria-label="Принтер чеков: количество"><button type="button" data-d="1" aria-label="Принтер чеков: добавить одну">+</button></span><span class="calc-price">от 11&nbsp;500&nbsp;₽</span></div>
+          </div>
+          <div class="calc-row" data-eq="drawer" data-name="Денежный ящик" data-price="4750" data-model="STI 410, 41 × 42 см">
+            <span class="calc-name">Денежный ящик</span><span class="calc-model">STI 410, 41 × 42 см</span><span class="calc-unit">от 4&nbsp;750&nbsp;₽ за штуку</span>
+            <div class="calc-line"><span class="calc-qty"><button type="button" data-d="-1" aria-label="Денежный ящик: убрать одну">−</button><input type="number" min="0" max="99" step="1" value="1" inputmode="numeric" aria-label="Денежный ящик: количество"><button type="button" data-d="1" aria-label="Денежный ящик: добавить одну">+</button></span><span class="calc-price">от 4&nbsp;750&nbsp;₽</span></div>
+          </div>
+          <div class="calc-row" data-eq="scanner" data-name="Сканер штрихкодов" data-price="4100" data-model="АТОЛ SB 2108 Plus rev.2, 2D">
+            <span class="calc-name">Сканер штрихкодов</span><span class="calc-model">АТОЛ SB 2108 Plus rev.2, 2D</span><span class="calc-unit">от 4&nbsp;100&nbsp;₽ за штуку</span>
+            <div class="calc-line"><span class="calc-qty"><button type="button" data-d="-1" aria-label="Сканер штрихкодов: убрать одну">−</button><input type="number" min="0" max="99" step="1" value="1" inputmode="numeric" aria-label="Сканер штрихкодов: количество"><button type="button" data-d="1" aria-label="Сканер штрихкодов: добавить одну">+</button></span><span class="calc-price">от 4&nbsp;100&nbsp;₽</span></div>
           </div>
       </div>
       <div class="calc-col calc-soft">
         <h3>ПО</h3>
         <p class="calc-note">Оплачивается каждый месяц</p>
-          <div class="calc-row" data-sw="pro" data-name="iiko Тариф Pro" data-price="9000" data-per="kkt">
-            <label class="calc-opt"><input type="checkbox" checked><span><span class="calc-name">iiko Тариф Pro</span><span class="calc-unit">9&nbsp;000&nbsp;₽ за кассу</span></span><span class="calc-price">9&nbsp;000&nbsp;₽/мес</span></label>
+          <div class="calc-row" data-sw="pro" data-name="iiko Тариф Pro" data-price="9000" data-per="pos">
+            <label class="calc-opt"><input type="checkbox" checked><span><span class="calc-name">iiko Тариф Pro</span><span class="calc-unit">9&nbsp;000&nbsp;₽ за моноблок</span></span><span class="calc-price">9&nbsp;000&nbsp;₽/мес</span></label>
           </div>
           <div class="calc-row is-off" data-sw="cust" data-name="Экран покупателя" data-price="800">
             <label class="calc-opt"><input type="checkbox"><span><span class="calc-name">Экран покупателя</span><span class="calc-unit">к кассе</span></span><span class="calc-price">800&nbsp;₽/мес</span></label>
@@ -842,21 +846,21 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.qu
   function rub(n){return String(n).replace(/\B(?=(\d{3})+$)/g,NB)+NB+'₽';}
   function qty(r){var v=parseInt(r.querySelector('input').value,10);return isNaN(v)?0:Math.max(0,Math.min(99,v));}
   function add(name,val,cap){var li=document.createElement('li');if(cap)li.className='calc-cap';var s=document.createElement('span');s.textContent=name;li.appendChild(s);if(val){var b=document.createElement('b');b.innerHTML=val.replace(/мес$/,'<span class="per">мес</span>');li.appendChild(b);}$('calc-list').appendChild(li);}
-  /* скидка iiko на все кассы (iiko.ru/pricing, 28.12.2026): 2 — 22,5%, 3–49 — 35%, 50–99 — 37,5% */
+  /* тариф умножается на число моноблоков (30.12.2026). Скидка iiko на все кассы, кроме строк data-flat (iiko.ru/pricing, 28.12.2026): 2 — 22,5%, 3–49 — 35%, 50–99 — 37,5% */
   function off(n){return n>49?37.5:n>2?35:n>1?22.5:0;}
   function offText(n){return off(n)?', скидка '+String(off(n)).replace('.',',')+'%':'';}
   function calc(){
-    var eq=0,sw=0,ask=false,more=false,E=[],W=[];
+    var eq=0,sw=0,more=false,E=[],W=[];
     rows('[data-eq]').forEach(function(r){
       var q=qty(r),p=+r.dataset.price,t;r.classList.toggle('is-off',!q);
       t=p?(q?'от ':'')+rub(p*q):(q?'по запросу':rub(0));
       r.querySelector('.calc-price').textContent=t;
-      if(q){eq+=p*q;if(!p)ask=true;E.push([r.dataset.name+' × '+q,t,r.dataset.model]);}
+      if(q){eq+=p*q;E.push([r.dataset.name+' × '+q,t,r.dataset.model]);}
     });
     rows('[data-sw]').forEach(function(r){
-      var on=r.querySelector('input').checked,z=!+r.dataset.price,n=r.dataset.per?Math.max(1,qty(root.querySelector('[data-eq='+r.dataset.per+']'))):1,p=Math.round(r.dataset.price*n*(1-off(n)/100)),lv=r.querySelector('[aria-pressed=true]'),t=z?'по запросу':(r.hasAttribute('data-from')?'от ':'')+rub(p)+'/мес';
-      r.classList.toggle('is-off',!on);r.querySelector('.calc-price').textContent=t;if(r.dataset.per)r.querySelector('.calc-unit').textContent=rub(+r.dataset.price)+' за кассу'+offText(n);
-      if(on){sw+=p;if(z)more=true;W.push([r.dataset.name+(lv?', '+lv.textContent:'')+(r.dataset.per?' × '+n+offText(n):''),t]);}
+      var on=r.querySelector('input').checked,z=!+r.dataset.price,n=r.dataset.per?Math.max(1,qty(root.querySelector('[data-eq='+r.dataset.per+']'))):1,d=r.hasAttribute('data-flat')?1:n,p=Math.round(r.dataset.price*n*(1-off(d)/100)),lv=r.querySelector('[aria-pressed=true]'),t=z?'по запросу':(r.hasAttribute('data-from')?'от ':'')+rub(p)+'/мес';
+      r.classList.toggle('is-off',!on);r.querySelector('.calc-price').textContent=t;if(r.dataset.per)r.querySelector('.calc-unit').textContent=rub(+r.dataset.price)+' за моноблок'+offText(d);
+      if(on){sw+=p;if(z)more=true;W.push([r.dataset.name+(lv?', '+lv.textContent:'')+(r.dataset.per?' × '+n+offText(d):''),t]);}
     });
     $('calc-list').innerHTML='';
     if(E.length){add('ОБОРУДОВАНИЕ','',true);E.forEach(function(x){add(x[0],x[1]);});}
@@ -865,7 +869,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.qu
     $('calc-eq').textContent=(eq?'от ':'')+rub(eq);$('calc-sw').textContent=(sw?'от ':'')+rub(sw);
     $('calc-all').textContent=(eq+sw?'от ':'')+rub(eq+sw);
     $('calc-next').innerHTML=sw?'Далее от '+rub(sw)+' <span class="per">в'+NB+'месяц</span>':'';
-    $('calc-small').textContent=none?'Выберите хотя бы одну позицию.':(sw?(eq?'Оборудование и первый месяц ПО. ':'Первый месяц ПО. '):'')+(more?'Позиции «по запросу» в сумму не входят. ':ask?'Терминал эквайринга в сумму не входит. ':'')+'Точную цену подтвердим в расчёте.';
+    $('calc-small').textContent=none?'Выберите хотя бы одну позицию.':(sw?(eq?'Оборудование и первый месяц ПО. ':'Первый месяц ПО. '):'')+(more?'Позиции «по запросу» в сумму не входят. ':'')+'Точную цену подтвердим в расчёте.';
     $('calc-order').disabled=none;
     return {topic:'Комплект «'+root.dataset.fmt+'»',items:E.map(function(x){return [x[2]?x[0].replace(' × ',' ('+x[2]+') × '):x[0],x[1]];}).concat(W),sum:$('calc-all').textContent,next:$('calc-next').textContent};
   }
@@ -880,9 +884,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.qu
   /* комплект, набранный на главной: ?pos=2&kkt=1&…&pro=1 */
   if(location.search){var got=false;
     location.search.slice(1).split('&').forEach(function(x){
-      var m=/^(pos|kkt|acq|printer|pro)=(\d{1,2})$/.exec(x);if(!m)return;got=true;
+      var m=/^(pos|kkt|printer|drawer|scanner|label|scale|pro)=(\d{1,2})$/.exec(x);if(!m)return;got=true;
       if(m[1]==='pro')root.querySelector('[data-sw=pro] input').checked=m[2]!=='0';
-      else root.querySelector('[data-eq='+m[1]+'] input').value=+m[2];
+      else{var i=root.querySelector('[data-eq='+m[1]+'] input');if(i)i.value=+m[2];}
     });
     if(got)try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}
   }
